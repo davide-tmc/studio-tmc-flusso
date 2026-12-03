@@ -1,0 +1,1007 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<title>Studio TMC al lavoro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=VT323&display=swap">
+<style>
+/* Layout: un open space isometrico al centro, il tabellone sopra, la tessera di lato, il registro sotto. Un solo look: l'ufficio di sera. */
+:root{
+  --bg:#191b29; --panel:#22253a; --panel2:#2b2f49; --ink:#efe9dc; --muted:#a6a9c6; --line:#3a3f5e;
+  --capire:#6fa8dc; --decidere:#b892e6; --scrivere:#7cc79c; --disegnare:#eba862; --consegnare:#5ec4c8; --davide:#f07470; --led:#8af2a6;
+  --f-display:"Pixelify Sans", "Courier New", monospace;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"VT323", ui-monospace, "Cascadia Mono", monospace;
+  color-scheme:dark;
+}
+html,body{background:var(--bg)}
+body{color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5}
+.wrap{max-width:1320px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left,0px));padding-right:max(16px, env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4vw,44px);line-height:1;margin:0;letter-spacing:.5px;text-wrap:balance}
+.sub{color:var(--muted);margin:6px 0 0;max-width:62ch}
+.sub b{color:var(--ink)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-family:var(--f-display);font-size:15px;line-height:1}
+.btn:hover{border-color:var(--muted)}
+.btn:focus-visible,.chip:focus-visible,.zl:focus-visible,.op:focus-visible,.seg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:var(--panel);border:0;padding:7px 10px;font-family:var(--f-display);font-size:14px;line-height:1;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--panel2);color:var(--ink)}
+.seg .lab{padding:7px 10px;font-size:12px;color:var(--muted);background:var(--bg);text-transform:uppercase;letter-spacing:.08em;align-self:center}
+
+.board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cell{background:var(--panel);padding:10px 12px;min-width:0}
+.cell .k{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.cell .v{font-family:var(--f-display);font-size:22px;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .n{font-size:12px;color:var(--muted)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:0}
+
+.timeline{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);border-radius:6px;padding:6px 8px 5px;min-width:64px;text-align:left;border-top:3px solid var(--c,var(--line))}
+.chip .cn{font-family:var(--f-display);font-size:14px}
+.chip .ct{font-size:11px;color:var(--muted);display:block;white-space:nowrap}
+.chip.dav{border-color:var(--davide);border-top-color:var(--davide)}
+.chip.on{background:var(--panel2);outline:2px solid var(--c,var(--ink));outline-offset:-2px}
+.chip.done{opacity:.62}
+
+.main{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:16px;align-items:start}
+.stage{position:relative;background:#141623;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+.ov{position:absolute;inset:0;pointer-events:none}
+.zl{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;background:rgba(25,27,41,.86);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:11.5px;line-height:1.3;white-space:nowrap;color:var(--ink)}
+.zl:hover{border-color:var(--ink)}
+.zl i{font-style:normal;display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;background:var(--c)}
+.mtag{position:absolute;transform:translate(-50%,-100%);font-family:var(--f-mono);font-size:15px;line-height:1;padding:2px 5px;border-radius:3px;white-space:nowrap}
+.mtag.on{background:var(--disegnare);color:#1b1407}
+.mtag.off{background:#3a3d52;color:#b9bbd0;text-decoration:line-through}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:#fbf7ee;color:#1d1f2e;border-radius:6px;padding:3px 7px;font-size:11.5px;line-height:1.3;max-width:180px;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.35);transition:opacity .2s}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-top-color:#fbf7ee;border-bottom:0}
+.bubble.dav{background:var(--davide);color:#1d0f0f}
+.bubble.dav::after{border-top-color:var(--davide)}
+.dim{position:absolute;inset:0;pointer-events:none;transition:opacity .4s}
+.stamp{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);pointer-events:auto;background:var(--davide);color:#1d0f0f;border:0;border-radius:8px;padding:10px 16px;font-family:var(--f-display);font-size:17px;box-shadow:0 3px 0 #8f3633}
+.stamp small{display:block;font-family:var(--f-body);font-size:11px;opacity:.85}
+
+.side{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.side .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--c,var(--muted))}
+.side h2{font-family:var(--f-display);font-size:24px;line-height:1.1;margin:0;text-wrap:balance}
+.side .role{color:var(--muted);margin:0}
+.side dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 12px;font-size:14px}
+.side dt{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding-top:3px}
+.side dd{margin:0;min-width:0}
+.side .improve{border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+.side .improve b{font-family:var(--f-display);font-weight:500;color:var(--disegnare)}
+.side .back{align-self:flex-start;background:none;border:0;padding:0;color:var(--muted);font-size:13px;text-decoration:underline}
+.side ul{margin:0;padding-left:18px}
+.side li{margin:2px 0}
+code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0 4px;border-radius:3px;word-break:break-word}
+
+.ops{display:flex;flex-wrap:wrap;gap:6px}
+.op{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 10px 4px 8px;font-size:13px}
+.op i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--c)}
+
+.log{background:#10121c;border:1px solid var(--line);border-radius:10px;padding:10px 14px;height:190px;overflow-y:auto;font-family:var(--f-mono);font-size:18px;line-height:1.25;color:#cfd2e6}
+.log div{white-space:pre-wrap;word-break:break-word}
+.log .s{color:var(--muted)}
+.log .stop{color:var(--davide)}
+.log .bk{color:#d8c4f4}
+.log .rb{color:var(--scrivere)}
+.log .mo{color:var(--disegnare)}
+.loghead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:-8px}
+.loghead h3,.info h3{font-family:var(--f-display);font-size:18px;margin:0;font-weight:500}
+.loghead span{font-size:12px;color:var(--muted)}
+
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0;font-size:14px}
+.card p{margin:0}
+.card ol,.card ul{margin:0;padding-left:18px}
+.card li{margin:3px 0}
+.tag{display:inline-block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;padding:1px 6px;border-radius:3px;background:var(--panel2);color:var(--muted);margin-left:4px;vertical-align:1px}
+.tag.stop{background:var(--davide);color:#1d0f0f}
+.split{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:2px 0}
+.split span{flex:1}
+.foot{color:var(--muted);font-size:12.5px}
+
+.skills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.skills .lab{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:4px}
+.sk{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 10px;font-size:13px;color:var(--muted);transition:border-color .3s,color .3s}
+.sk .led{width:10px;height:10px;border-radius:50%;background:#2e3249;box-shadow:inset 0 0 0 1px #4a4f6e;transition:background .3s,box-shadow .3s}
+.sk.on{border-color:var(--led);color:var(--ink)}
+.sk.on .led{background:var(--led);box-shadow:0 0 0 2px rgba(138,242,166,.18),0 0 10px var(--led)}
+.sk:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.log .fr{color:var(--ink);font-weight:700}
+.side .frase{margin:0;font-family:var(--f-display);font-size:17px;line-height:1.3;color:var(--ink);border-left:3px solid var(--c,var(--line));padding-left:10px}
+@media (max-width:1040px){.main{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:repeat(2,minmax(0,1fr))}.board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.scroller,.world{position:relative}
+.hint{display:none}
+@media (max-width:640px){
+  .wrap{padding-block:14px 40px;gap:12px}
+  .sub{font-size:14px}
+  .btn,.seg button{min-height:40px;padding:9px 12px}
+  .seg .lab{padding:9px 8px}
+  .board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell{padding:8px 10px}
+  .cell .v{font-size:18px}
+  .chip{min-height:44px}
+  .scroller{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .scroller::-webkit-scrollbar{display:none}
+  .world{width:820px}
+  .hint{display:block;position:absolute;right:8px;top:8px;background:rgba(25,27,41,.9);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:11px;color:var(--muted);pointer-events:none}
+  .side{padding:14px}
+  .side dl{grid-template-columns:minmax(0,1fr);gap:2px}
+  .side dd{margin-bottom:6px}
+  .op{padding:8px 12px 8px 10px}
+  .info{grid-template-columns:minmax(0,1fr)}
+  .log{font-size:16px;height:160px}
+  .loghead span{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bubble,.dim,.sk,.sk .led{transition:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Studio TMC al lavoro</h1>
+      <p class="sub">Il flusso delle Meta Ads in <b>12 passi</b>, com'è oggi: ogni ufficio fa il suo mestiere con le sue skill, la <b>Regia</b> convoca e controlla, gli script misurano e a ogni passo si consulta la <b>memoria</b>. Replay su un refresh <b>Pontoni · Nuance Black Friday</b>, senza mostrare le creative.</p>
+    </div>
+    <div class="controls">
+      <button class="btn primary" id="play" type="button">Pausa</button>
+      <div class="seg" role="group" aria-label="Velocità">
+        <button type="button" data-sp="1" aria-pressed="true">1×</button>
+        <button type="button" data-sp="2" aria-pressed="false">2×</button>
+        <button type="button" data-sp="4" aria-pressed="false">4×</button>
+      </div>
+      <button class="btn" id="restart" type="button">Ricomincia</button>
+      <div class="seg" role="group" aria-label="Motore immagini">
+        <span class="lab">Motore</span>
+        <button type="button" data-en="higgsfield" aria-pressed="true">Higgsfield</button>
+        <button type="button" data-en="openai" aria-pressed="false">API OpenAI</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="board" aria-label="Tabellone del set">
+    <div class="cell"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Richiesta</div></div>
+    <div class="cell"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
+    <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--decidere)"></span>5 Foreplay · <span class="dot" style="background:var(--consegnare)"></span>5 libere</div></div>
+    <div class="cell"><div class="k">Immagini</div><div class="v" id="b-img">0 / 10</div><div class="n">le rigenera solo Davide</div></div>
+    <div class="cell"><div class="k">Crediti</div><div class="v" id="b-cr">0</div><div class="n" id="b-crn">3,5 a creativa su Higgsfield</div></div>
+    <div class="cell"><div class="k">Controlli a macchina</div><div class="v" id="b-ck">0 / 9</div><div class="n">senza AI, costo zero</div></div>
+  </section>
+
+  <nav class="timeline" id="timeline" aria-label="Passi del flusso"></nav>
+
+  <section class="skills" id="skills" aria-label="Skill attive">
+    <span class="lab">🧠 Skill attive</span>
+  </section>
+
+  <div class="main">
+    <div class="stage" id="stage">
+      <div class="scroller" id="scroller"><div class="world">
+      <canvas id="cv" width="560" height="372" role="img" aria-label="Ufficio isometrico in pixel art: Regia al centro, scrivanie degli agenti, biblioteca della memoria, officina degli script, sala render e ufficio di Davide"></canvas>
+      <div class="dim" id="dim" style="opacity:0"></div>
+      <div class="ov" id="ov"></div>
+      </div></div>
+      <span class="hint" aria-hidden="true">↔ scorri l'ufficio</span>
+      <button class="stamp" id="stamp" type="button" hidden>Timbra<small id="stampsub">testi validati</small></button>
+    </div>
+    <aside class="side" id="side" aria-live="polite"></aside>
+  </div>
+
+  <div class="ops" id="ops" aria-label="Operatori"></div>
+
+  <div class="loghead"><h3>Registro dell'ufficio</h3><span>ogni riga è un'azione del flusso vero</span></div>
+  <div class="log" id="log" aria-label="Registro eventi"></div>
+
+  <section class="info">
+    <div class="card">
+      <h3>Quando entra Davide</h3>
+      <ol>
+        <li><b>Passo 1</b> · chiede il refresh: cliente, progetto, numero <span class="tag">richiesta</span></li>
+        <li><b>Passo 2</b> · dice chi ha vinto e chi non ha speso <span class="tag">domanda</span></li>
+        <li><b>Passo 8</b> · valida i testi e i riferimenti, unico stop prima delle immagini <span class="tag stop">stop</span></li>
+        <li><b>Passo 12</b> · valida in cartella e decide le rigenerazioni <span class="tag stop">stop</span></li>
+      </ol>
+      <p class="foot">Ogni sua correzione diventa una regola nella memoria o uno script, così nel set dopo lo stesso errore non si ripete.</p>
+    </div>
+    <div class="card">
+      <h3>Quante immagini</h3>
+      <div class="split" aria-hidden="true"><span style="background:var(--decidere)"></span><span style="background:var(--consegnare)"></span></div>
+      <ul>
+        <li><b>10 a set</b>: Davide dice il numero all'inizio.</li>
+        <li><b>5 da Foreplay</b>: lo scout porta le 5 ads più diverse, lo stratega le assegna come ispirazione.</li>
+        <li><b>5 libere</b>: testi del copywriter, immagine dell'art director su Fable, senza riferimento.</li>
+        <li>Nessuna rigenerazione in autonomia: si lavora sui testi e sui prompt prima del giro.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Due Fable nel flusso</h3>
+      <p>Lo <b>stratega</b> decide cosa colpire: persona, angolo e direzione, cioè problema, soluzione o problema con la sua soluzione.</p>
+      <p>L'<b>art director</b> decide com'è fatta ogni immagine. La direzione gli dà l'aura: il problema chiede una luce, la soluzione un'altra.</p>
+    </div>
+    <div class="card">
+      <h3>Un ufficio, 13 clienti</h3>
+      <p>Il flusso è lo stesso per tutti. Cambia il cassetto che la Regia apre nell'archivio: regole 🔒, testi validati, logo, errori frequenti.</p>
+      <p>Su Pontoni Black Friday, per esempio, «sconto» e «-20%» valgono solo in quel progetto. Tutte le altre regole del cliente restano.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+"use strict";
+const W = 560, H = 372, TW = 32, TH = 16, OX = 250, OY = 96;
+const cv = document.getElementById("cv"), g = cv.getContext("2d");
+g.imageSmoothingEnabled = false;
+const P = (x, y, z = 0) => ({ x: OX + (x - y) * TW / 2, y: OY + (x + y) * TH / 2 - z });
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- colori ---------- */
+function hex(c){ c = c.replace("#",""); return [0,2,4].map(i => parseInt(c.substr(i,2),16)); }
+function shade(c,k){ const [r,gg,b] = hex(c); const f = v => Math.max(0,Math.min(255,Math.round(v*k))); return `rgb(${f(r)},${f(gg)},${f(b)})`; }
+function poly(pts, fill){ g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(Math.round(p.x), Math.round(p.y)) : g.moveTo(Math.round(p.x), Math.round(p.y))); g.closePath(); g.fillStyle = fill; g.fill(); }
+function box(x,y,w,d,h,col,z=0){
+  poly([P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)], shade(col,.8));
+  poly([P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)], shade(col,.64));
+  poly([P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)], col);
+}
+const faceY = (x0,x1,yc,z0,z1,col) => poly([P(x0,yc,z1),P(x1,yc,z1),P(x1,yc,z0),P(x0,yc,z0)], col);
+const faceX = (xc,y0,y1,z0,z1,col) => poly([P(xc,y0,z1),P(xc,y1,z1),P(xc,y1,z0),P(xc,y0,z0)], col);
+
+/* ---------- dati veri ---------- */
+const AREAS = [
+  { nome:"Cliente 🔒", col:"#f07470", n:"13 schede + 7 memorie", chi:"Tutti, prima di lavorare", cosa:"Una scheda per cliente: regole protette, marchio, testi, cosa funziona." },
+  { nome:"Settore", col:"#6fa8dc", n:"13 memorie", chi:"Stratega, copywriter, art director", cosa:"Eventi, musei, corsi, B2B: cosa funziona in ogni mercato." },
+  { nome:"Anti AI-slop 🔒", col:"#e46b9b", n:"33 memorie", chi:"Copywriter, controllo italiano, art director", cosa:"Le difese contro testi e immagini che sanno di IA." },
+  { nome:"Marketing", col:"#b892e6", n:"48 memorie", chi:"Stratega e Regia", cosa:"Il perché: persone, consapevolezza, varianza, vincenti." },
+  { nome:"Tecniche", col:"#7cc79c", n:"45 memorie", chi:"Copywriter e art director", cosa:"Il come: headline, leve, frase, impaginazione, video." },
+  { nome:"Flusso e macchina", col:"#eba862", n:"87 memorie", chi:"Regia", cosa:"Chi fa cosa, cartelle, motore, validazioni di Davide." },
+];
+const ROBOTS = [
+  { id:"landing", nome:"confronta-landing.py", cosa:"cosa è cambiato nella landing dall'ultimo set" },
+  { id:"esiti",  nome:"esiti-cliente.py", cosa:"raccoglie gli esiti del giro prima" },
+  { id:"abbina", nome:"abbina-riferimenti.py", cosa:"abbina creativa e riferimento, motivando coi numeri" },
+  { id:"valida", nome:"valida-copy.mjs + slop-lint.py", cosa:"promessa verificata sulla landing e segni da IA" },
+  { id:"guard",  nome:"guardrail.py", cosa:"parole vietate del cliente" },
+  { id:"prompt", nome:"valida-prompt.mjs", cosa:"prompt validato: testo uguale al copy, OVVIA e ANCORA sulle libere" },
+  { id:"ocr",    nome:"controlla-testo.py", cosa:"legge il testo sull'immagine con l'OCR" },
+  { id:"logo",   nome:"incolla-logo.py", cosa:"logo vero ed export 1440×1800" },
+  { id:"check",  nome:"controlla-logo + controlla-impaginazione", cosa:"grandezza del logo, corpo minimo, livelli, margini" },
+];
+const PEOPLE = {
+  regia:   { nome:"Regia", ruolo:"orchestratore", col:"#5ec4c8", home:[8.2,6.15], shirt:"#5ec4c8", hair:"#2b2233", skin:"#f1c7a1", acc:"headset" },
+  ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#6fa8dc", home:[3.1,4.25], shirt:"#6fa8dc", hair:"#7a4a2a", skin:"#e0ac86", acc:"headphones", obj:"cuffie" },
+  scout:   { nome:"Scout", ruolo:"Opus", col:"#b892e6", home:[3.1,9.25], shirt:"#b892e6", hair:"#1f1a1a", skin:"#c99472", acc:"cap", obj:"scatola" },
+  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.1,11.25], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
+  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[9.1,11.25], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina" },
+  italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#a5d6b8", home:[11.4,11.25], shirt:"#a5d6b8", hair:"#5a3a24", skin:"#b98262", acc:"glasses", obj:"vocabolario" },
+  ad:      { nome:"Art director", ruolo:"Fable", col:"#eba862", home:[11.1,4.25], shirt:"#eba862", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo" },
+  davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[15.85,10.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c", acc:"hood" },
+};
+const CARDS = {
+  regia: { eyebrow:"Direzione di produzione", c:"var(--consegnare)", nome:"Regia", role:"Orchestratore: creative strategist lead e responsabile di produzione",
+    rows:[["Modello","Claude Opus"],["Passi","2, 5, 7, 11, 12"],["Quando","Sempre: apre il set, convoca, controlla e chiude."],["Riceve","La richiesta di Davide, la scheda del cliente, la landing, gli esiti."],["Consegna","Il brief completo, le convocazioni, i controlli dei prompt, il set finito col nome inserzione."],["Mai","Fare il lavoro degli altri uffici. Generare prima che Davide validi i testi. Rigenerare immagini da sola."],["Memoria","È l'unica a vederla intera."]],
+    improve:"Su Nuance Plus W47 l'art director ha iniziato a lavorare prima che la Regia leggesse il PDF compilato da Davide: ora i testi validati passano dal ritorno del PDF prima di convocarlo." },
+  ascolto: { eyebrow:"Passo 4, solo quando serve", c:"var(--capire)", nome:"Ascolto del mercato", role:"Ricercatore di mercato e social listening",
+    rows:[["Modello","Claude Sonnet"],["Quando","Al primo set di una campagna, poi ogni due mesi circa o dopo due refresh senza vincenti."],["Riceve","Brief, landing, documenti del cliente."],["Consegna","voce-dei-clienti.md: solo frasi vere, ognuna con la sua fonte."],["Mai","Riassumere a parole sue. Scrivere copy o strategia."],["Tetti","12 ricerche, 10 pagine: costa poco."]],
+    improve:"In errori.md questa stanza ha zero errori registrati." },
+  scout: { eyebrow:"Passo 3", c:"var(--decidere)", nome:"Scout dei riferimenti", role:"Creative researcher con occhio da designer e impaginatore di ads",
+    rows:[["Modello","Claude Opus"],["Quando","A ogni set, prima dello stratega."],["Riceve","Solo il numero di creative da Foreplay. Niente strategia, così pesca lontano."],["Consegna","0-riferimenti.md: le 5 ads più diverse fra loro, parole contate una per una."],["Guarda","Solo il design: lunghezza del testo, spazio, impaginazione, famiglia."],["Mai","Cercare per settore. Decidere quale riferimento va a quale creativa."]],
+    improve:"Zero errori registrati: è la stanza più stabile." },
+  stratega: { eyebrow:"Passo 4", c:"var(--decidere)", nome:"Stratega", role:"Head of strategy a risposta diretta",
+    rows:[["Modello","Claude Fable"],["Quando","A ogni set, dopo lo scout."],["Riceve","Brief completo, esiti del giro prima, archivio, riferimenti già scelti, voce dei clienti."],["Decide","Persona, angolo e DIREZIONE di ogni creativa: problema, soluzione o problema → soluzione. E il riferimento da cui prendere ispirazione, con le parole ±30%."],["Consegna","0-griglia.md a 12 colonne, il contratto per tutti."],["Mai","Scrivere il copy, pescare riferimenti, scegliere la grafica."]],
+    improve:"Su Nuance Plus W47 ha proposto un angolo assente dalla landing («linee morbide e femminili»)." },
+  copy: { eyebrow:"Passo 6", c:"var(--scrivere)", nome:"Copywriter", role:"Senior copywriter italiano a risposta diretta",
+    rows:[["Modello","Claude Opus"],["Quando","Una volta per set, in una sola passata."],["Scrive","Tutti i testi del set: le 5 Foreplay e le 5 libere."],["Come","Prima i confini, poi l'OVVIA e 8 ingressi su angolo e direzione veri, poi 3 testi per creativa."],["Consegna","2-copy.md · 2-copy-libere.md con la riga IDEA VISIVA."],["Mai","Scegliere concept, font, colori o posizioni."]],
+    improve:"Pontoni E1: testi più lunghi di quanto il riferimento regga. Su Nuance Plus W47 una fake story rifatta 3 volte." },
+  italiano: { eyebrow:"Passo 7", c:"var(--scrivere)", nome:"Controllo dell'italiano", role:"Editor di lingua italiana",
+    rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post, Foreplay e libere."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, col motivo e la riscrittura."],["Mai","Giudicare il marketing."]],
+    improve:"Una ripetizione di suono («novità… novità») in un testo di Davide è passata senza segnalazione (Nuance Plus W47)." },
+  ad: { eyebrow:"Passi 9 e 10", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social: stile e contenuto insieme",
+    rows:[["Modello","Claude Fable"],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
+    improve:"Troppi elementi e livelli in una colonna stretta (EDPI W47). Colori cupi e testo bianco su fondo scuro (Musei W47)." },
+  officina: { eyebrow:"Senza AI", c:"var(--scrivere)", nome:"Officina degli script", role:"Controlli a macchina: misurano in pochi secondi, a costo zero",
+    rows:[["Chi","37 script Python e Node"],["Passi","2, 5, 7, 10, 11"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
+    list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`),
+    improve:"Con «cut out» nel prompt il motore ha restituito PNG trasparenti e l'OCR non leggeva il testo (Nuance BF W48). Regola: un errore misurabile diventa uno script già alla prima volta." },
+  motore: { eyebrow:"Passo 11", c:"var(--disegnare)", nome:"Sala render", role:"GPT Image 2.6 · 1536×1920 · qualità xhigh",
+    rows:[["Oggi","Higgsfield via MCP: 3,5 crediti a creativa, lotti fino a 12 in parallelo."],["Prima","API OpenAI, fino al 26/11/2026."],["Riceve","Solo prompt già validati e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Rigenerare da sola: le rigenerazioni le decide Davide. Qualità media."]],
+    improve:"Su Higgsfield mancano ancora i ritocchi a riquadro (markup e complexity): si prova la maschera." },
+  davide: { eyebrow:"Chi decide", c:"var(--davide)", nome:"Davide", role:"Direttore creativo",
+    rows:[["Passi","1 (richiesta), 2 (esiti), 8 e 12 (stop)"],["Riceve","Il PDF dei testi diviso in due e la cartella del set finito."],["Consegna","✓, ✗ o la sua riscrittura. Le rigenerazioni le decide solo lui."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
+    improve:"Due stop per set: tutto il resto gira da solo." },
+  brain: { eyebrow:"Second brain", c:"var(--decidere)", nome:"La memoria", role:"Oltre 230 file in 6 aree. Ogni file tiene solo la regola attuale; le 🔒 non si cancellano mai.",
+    list: AREAS.map(a => `<b style="color:${a.col}">${a.nome}</b> · ${a.n}. ${a.cosa} <span style="color:var(--muted)">Legge: ${a.chi}.</span>`),
+    improve:"Il lint della memoria cerca link rotti, regole doppie e contraddizioni tra due regole attive." },
+  archivio: { eyebrow:"Archivio clienti", c:"var(--davide)", nome:"Il cassetto Pontoni", role:"13 cassetti, uno per cliente. Il flusso è lo stesso, cambia il cassetto.",
+    list:["<code>_cliente.md</code> le 🔒 dalle linee guida del cliente: tono sanitario, mai prezzi degli apparecchi, mai «prova gratuita» né «30 giorni», mai «amplificatori»",
+      "<code>_progetto.md</code> Black Friday: «sconto» e «-20%» ammessi solo qui, le altre regole restano",
+      "<code>_errori-frequenti.md</code> E1 testo troppo lungo per il riferimento · E2 logo sbagliato per il progetto",
+      "<code>_copy-validati.md</code> e il foglio «Testi creative - PONTONI»: i testi approvati da Davide",
+      "<code>_logo-riferimento.json</code> Black Friday: senza logo"],
+    improve:"Una regola vive in un posto solo: quelle trovate fuori scheda si spostano subito nel _progetto.md." },
+  foreplay: { eyebrow:"Fonte dei riferimenti", c:"var(--decidere)", nome:"Foreplay #validate", role:"La board delle ads salvate e validate a mano da Davide",
+    rows:[["Come","Lo scout pesca a strascico da momenti di salvataggio lontani tra loro, mai ads salvate vicine."],["Quante","Una per creativa da Foreplay: le più diverse fra loro."],["Perché","Varianza e ispirazione: la composizione viene da lì, il resto lo fa l'art director."]] },
+  skill: { eyebrow:"Pannello skill", c:"var(--led)", nome:"Le skill del flusso", role:"Si accendono nel passo in cui lavorano.",
+    list:["<b>discovery</b> · l'orchestrazione: ordine dei passi, chi fa cosa, dove ci si ferma. Sempre accesa.",
+      "<b>pensiero-laterale</b> · l'OVVIA da battere e 8 ingressi con leve diverse, ancorati ad angolo, direzione e prodotto. Passi 6 e 9.",
+      "<b>anti-slop</b> · i segni della scrittura da IA, con il controllo slop-lint.py. Passi 6 e 7.",
+      "<b>design-gate</b> · le leggi con cui una creativa passa o si rifà, con il controllo dell'impaginazione. Passi 9, 10 e 11."] },
+};
+
+/* ---------- mondo ---------- */
+const people = {};
+for (const [id, p] of Object.entries(PEOPLE)) people[id] = Object.assign({ id, x:p.home[0], y:p.home[1], path:[], carry:false, working:false, bubble:null, arr:null }, p);
+const deskOf = id => { const [hx,hy] = PEOPLE[id].home; return { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:13 }; };
+const visitOf = id => { const [hx,hy] = PEOPLE[id].home; return [hx+1.0, hy-0.1]; };
+const robots = ROBOTS.map((r,k) => Object.assign({ x:9.2+k*0.4, y:0.85, state:"idle", bubble:null }, r));
+const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
+const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
+const world = { archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
+let particles = [];
+
+/* ---------- motore del tempo (pausa, velocità, salti) ---------- */
+let RUN = 0, paused = RM, speed = 1, NOW = 0, ended = false;
+const CANCEL = { cancel:true };
+let waiters = [];
+function sleep(ms){ return new Promise((res, rej) => waiters.push({ left:ms, res, rej })); }
+function walk(p, pts){ return new Promise((res, rej) => { p.path = pts.map(([x,y]) => ({x,y})); p.arr = { res, rej }; }); }
+function fly(from, to, col){ return new Promise((res, rej) => particles.push({ from, to, col, t:0, res, rej })); }
+let stampWait = null;
+function cancelAll(){
+  RUN++;
+  waiters.forEach(w => w.rej(CANCEL)); waiters = [];
+  Object.values(people).forEach(p => { if (p.arr) p.arr.rej(CANCEL); p.arr = null; p.path = []; });
+  particles.forEach(pt => pt.rej(CANCEL)); particles = [];
+  if (stampWait) { stampWait.rej(CANCEL); stampWait = null; }
+}
+
+/* ---------- registro, fumetti, tabellone ---------- */
+const logEl = document.getElementById("log");
+let curStep = 0;
+function log(text, cls=""){
+  const d = document.createElement("div");
+  d.className = cls;
+  d.textContent = `[${STEPS[curStep].n.padStart(2,"0")}] ${text}`;
+  logEl.appendChild(d);
+  while (logEl.children.length > 80) logEl.firstChild.remove();
+  logEl.scrollTop = logEl.scrollHeight;
+}
+function say(who, text, ms=1800){ who.bubble = { text, until: NOW + ms }; }
+const $ = id => document.getElementById(id);
+const OTHER = { officina:["Officina script","senza AI"], motore:["Sala render","GPT Image 2.6"] };
+/* sul telefono l'ufficio si scorre di lato e la vista segue chi sta lavorando */
+const scroller = $("scroller");
+let focusId = "regia", userPan = -1e9;
+["touchstart","wheel","pointerdown"].forEach(ev => scroller.addEventListener(ev, () => { userPan = performance.now(); }, { passive:true }));
+function follow(){
+  const max = scroller.scrollWidth - scroller.clientWidth;
+  if (max <= 2 || performance.now() - userPan < 4000) return;
+  const a = people[focusId];
+  const p = a ? P(a.x, a.y, 16) : focusId === "officina" ? P(10.9,1.7) : focusId === "motore" ? P(15.6,1.0) : P(8.2,6.2);
+  const target = Math.max(0, Math.min(max, p.x / W * scroller.scrollWidth - scroller.clientWidth / 2));
+  const d = target - scroller.scrollLeft;
+  if (Math.abs(d) > 1) scroller.scrollLeft += RM ? d : d * 0.08;
+}
+function setWho(id){ focusId = id; const p = people[id], o = OTHER[id]; $("b-who").textContent = p ? p.nome : o[0]; $("b-whon").textContent = p ? p.ruolo : (id === "motore" ? (world.engine === "higgsfield" ? "Higgsfield" : "API OpenAI") : o[1]); }
+function refreshBoard(){
+  $("b-img").textContent = `${world.frames} / 10`;
+  $("b-cr").textContent = world.engine === "higgsfield" ? String(world.credits).replace(".",",") : "a consumo";
+  $("b-crn").textContent = world.engine === "higgsfield" ? "3,5 a creativa su Higgsfield" : "API OpenAI, fatturata a parte";
+  $("b-ck").textContent = `${robots.filter(r => r.state === "ok").length} / ${robots.length}`;
+}
+
+/* ---------- azioni del flusso ---------- */
+const R = () => people.regia;
+const EXIT = [9.9, 6.15], CORR = 8.4;
+async function regiaTo(pt){ await walk(R(), [EXIT, [EXIT[0],CORR], [pt[0],CORR], pt]); }
+async function regiaHome(from){ await walk(R(), [[from[0],CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home]); }
+async function convoca(id, why){
+  const v = visitOf(id), p = people[id];
+  setWho("regia");
+  log(`Regia convoca ${p.nome}: convoca.py ${id === "copy" ? "copywriter" : id === "ad" ? "art-director" : id === "italiano" ? "controllo-italiano" : id === "stratega" ? "stratega-dr" : id === "scout" ? "riferimenti" : "ascolto-mercato"}`, "s");
+  R().carry = true; R().carryCol = "#5ec4c8";
+  await regiaTo(v);
+  R().carry = false;
+  say(R(), why || "ecco la convocazione", 1500);
+  await sleep(700);
+  regiaHome(v).catch(() => {});
+  setWho(id);
+}
+async function read(id, books){
+  const who = id === "regia" ? R() : people[id];
+  for (const [a, title] of books){
+    const isArch = a === "arch";
+    const from = isArch ? P(8.1,0.8,30) : P(SHELF(a).x+0.5, 0.55, 32);
+    const to = P(who.x, who.y, 18);
+    const col = isArch ? "#f07470" : AREAS[a].col;
+    say(who, "consulto: " + title, 1700);
+    log(`${who.nome} consulta ${isArch ? "il cassetto Pontoni" : "la memoria · " + AREAS[a].nome}: ${title}`, "bk");
+    await fly(from, to, col);
+    await sleep(380);
+  }
+}
+async function apre(id, text, ms=2000){
+  const who = id === "regia" ? R() : people[id];
+  setWho(id); say(who, text, ms);
+  log(`${who.nome}: «${text}»`, "fr");
+  await sleep(Math.min(ms, 1500));
+}
+async function work(id, text, ms=1700){ const who = id === "regia" ? R() : people[id]; who.working = true; say(who, text, ms); await sleep(ms); who.working = false; }
+async function deliver(id, file){
+  const p = people[id], v = visitOf(id), drop = [9.9, 6.7];
+  p.carry = true; p.carryCol = p.col;
+  await walk(p, [v, [v[0],CORR], [drop[0],CORR], drop]);
+  p.carry = false;
+  say(p, file, 1500); say(R(), "ricevuto", 1200);
+  log(`${p.nome} consegna alla Regia: ${file}`);
+  await sleep(500);
+  walk(p, [[drop[0],CORR], [v[0],CORR], v, PEOPLE[id].home]).catch(() => {});
+  await sleep(500);
+}
+async function robot(id, text, logText){
+  const r = robotById[id];
+  setWho("officina");
+  r.state = "run"; say(r, text, 1500);
+  log(`Officina · ${r.nome}: ${logText || text}`, "rb");
+  await sleep(1300);
+  r.state = "ok"; refreshBoard();
+  await sleep(250);
+}
+const DAV_IN = [14.5, 10.15];
+async function toDavide(){ await walk(R(), [EXIT, [EXIT[0],CORR], [12.5,CORR], [12.5,10.15], DAV_IN]); }
+async function fromDavide(){ await walk(R(), [[12.5,10.15], [12.5,CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home]); }
+async function askDavide(q, a){
+  setWho("regia");
+  await toDavide();
+  say(R(), q, 1700); log(`Regia chiede a Davide: ${q}`, "stop");
+  await sleep(1300);
+  setWho("davide");
+  say(people.davide, a, 1900); log(`Davide: ${a}`, "stop");
+  await sleep(1500);
+  fromDavide().catch(() => {});
+  await sleep(600);
+}
+async function davideStop(what, verdict, sub){
+  setWho("regia");
+  R().carry = true; R().carryCol = "#f07470";
+  await toDavide();
+  R().carry = false;
+  say(R(), what, 2200);
+  setWho("davide");
+  world.davLit = true; showDim(true);
+  log(`STOP · l'ufficio aspetta Davide: ${what}`, "stop");
+  const st = $("stamp"); $("stampsub").textContent = sub; st.hidden = false;
+  const pr = new Promise((res, rej) => { stampWait = { res, rej }; });
+  sleep(9000).then(() => doStamp(), () => {});
+  await pr;
+  st.hidden = true; showDim(false); world.davLit = false;
+  say(people.davide, verdict, 2000);
+  log(`Davide timbra: ${verdict}`, "stop");
+  await sleep(1200);
+  fromDavide().catch(() => {});
+  await sleep(500);
+}
+function doStamp(){ if (stampWait){ const s = stampWait; stampWait = null; s.res(); } }
+$("stamp").addEventListener("click", doStamp);
+
+/* ---------- i passi (dalla skill discovery) ---------- */
+const STEPS = [
+  { n:"1", f:"capire", t:"Richiesta", chi:"Davide", dav:true, frase:"Procedi con un refresh di 10 creative del progetto Nuance Black Friday di Pontoni",
+    cosa:"Tutto parte da una frase: cliente, progetto e numero di creative. Se manca qualcosa, la Regia lo chiede in un solo messaggio.", entra:"la richiesta di Davide", esce:"cliente · progetto · numero", sk:[],
+    run: async () => {
+      await apre("davide", STEPS[0].frase, 2600);
+      setWho("regia"); await toDavide();
+      say(R(), "ricevuto: Pontoni · Nuance Black Friday · 10", 1500); log("Regia: richiesta ricevuta, si apre il set W49");
+      await sleep(1100); fromDavide().catch(() => {}); await sleep(700);
+    } },
+  { n:"2", f:"capire", t:"Riprendere e capire", chi:"Regia", frase:"Dove eravamo rimasti su Nuance Black Friday?",
+    cosa:"La Regia riprende dallo stato del set, studia cliente e progetto, rilegge la landing, raccoglie gli esiti del giro prima e scrive il brief completo: regole del cliente per prime, tipo di refresh, cosa colpire.", entra:"STATO.md · _cliente.md · _progetto.md · landing · registro", esce:"0-brief.md · landing-source.md · 0-esiti.md", sk:[],
+    run: async () => {
+      await apre("regia", STEPS[1].frase);
+      await work("regia", "2.1 · leggo STATO.md: da dove ripartire", 1400);
+      log("2.1 · Regia: stato del set letto, nessun passo da rifare");
+      await walk(R(), [EXIT, [9.9,3.0], [8.1,3.0], [8.1,1.4]]);
+      world.archOpen = true;
+      log("2.2 · Regia studia Pontoni e Nuance Black Friday nell'archivio clienti");
+      await read("regia", [["arch","🔒 Pontoni: tono sanitario, mai prezzi degli apparecchi"],["arch","Nuance Black Friday: «sconto» e «-20%» solo qui"],["arch","testi validati e logo del progetto"]]);
+      await walk(R(), [[8.1,3.0], [9.9,3.0], EXIT, PEOPLE.regia.home]);
+      await work("regia", "2.3 · rileggo la landing di Nuance Black Friday", 1500);
+      log("2.3 · landing-source.md aggiornato: date, prezzi, offerta di oggi, FRASI GIÀ PRONTE");
+      await robot("landing", "cosa è cambiato?", "2.4 · confronta la landing di oggi con l'ultimo set di Nuance Black Friday");
+      log("2.5 · Regia apre il registro di W48 Nuance Black Friday");
+      await askDavide("Com'è andato W48 Nuance Black Friday?", "Coppia vince, Prezzo non ha speso");
+      await robot("esiti", "esiti in fila", "2.5 · mette in fila gli esiti di Pontoni: angoli che vincono, angoli in pausa");
+      await work("regia", "2.6 · scrivo il brief: regole 🔒 in testa, tipo di refresh, cosa colpire", 2000);
+      log("2.6 · 0-brief.md: refresh per scalare «Coppia», si prova la soluzione dove il problema non ha speso");
+    } },
+  { n:"3", f:"decidere", t:"Scout", chi:"Scout", frase:"Vado a prendere un po' di ispirazione creativa",
+    cosa:"Lo scout guarda solo il design. Pesca a strascico dalla board Foreplay #validate, conta le parole e consegna le 5 ads più diverse fra loro: lunghezze, impaginazioni e famiglie diverse.", entra:"solo il numero di creative da Foreplay", esce:"0-riferimenti.md · 5 riferimenti", sk:[],
+    run: async () => {
+      await convoca("scout", "5 creative da Foreplay");
+      await apre("scout", STEPS[2].frase);
+      const s = people.scout;
+      await walk(s, [[2.2,9.1], [0.75,9.1]]);
+      world.boardFlash = 1;
+      await work("scout", "3.1 · pesca a strascico: momenti lontani fra loro", 1700);
+      world.boardFlash = 0;
+      await walk(s, [[2.2,9.1], PEOPLE.scout.home]);
+      await work("scout", "3.2 · guardo ogni ad e conto le parole", 1500);
+      await work("scout", "3.3 · tengo le 5 più diverse: poche e tante parole", 1600);
+      await work("scout", "3.4 · descrivo testo, spazio e impaginazione", 1300);
+      await deliver("scout", "0-riferimenti.md · 5 riferimenti");
+      log("3.5 · Regia controlla la pesca: link veri, lunghezze varie, 2 che non sembrano ads");
+    } },
+  { n:"4", f:"decidere", t:"Stratega", chi:"Stratega", frase:"Stiamo preparando i contenuti su misura per te",
+    cosa:"Lo stratega parte dal brief e dal refresh precedente, consulta persone e angoli, e decide per ogni creativa persona, angolo, DIREZIONE (problema, soluzione o problema → soluzione) e il riferimento da cui prendere ispirazione.", entra:"brief · esiti · archivio · riferimenti", esce:"0-griglia.md · 12 colonne", sk:[],
+    run: async () => {
+      await convoca("stratega");
+      await apre("stratega", STEPS[3].frase);
+      await work("stratega", "4.1 · leggo il brief di Nuance Black Friday", 1300);
+      await work("stratega", "4.2 · studio il refresh precedente: W48", 1300);
+      await read("stratega", [[3,"⭐ includi gli inconsapevoli"],[3,"⭐ livelli di consapevolezza"]]);
+      log("4.3 · Stratega consulta persone e angoli di Nuance");
+      log("4.4 · voce dei clienti di Pontoni ancora fresca: Ascolto resta al suo posto", "s");
+      await work("stratega", "4.5 · un riferimento a creativa: ispirazione, parole ±30%", 1600);
+      await work("stratega", "4.6 · DIREZIONE: problema, soluzione o problema → soluzione", 1700);
+      await deliver("stratega", "0-griglia.md · 5 Foreplay + 5 libere");
+    } },
+  { n:"5", f:"decidere", t:"Cancelli", chi:"Regia e uno script", frase:"Controllo che tutto torni prima di scrivere",
+    cosa:"La Regia passa la griglia ai cancelli: regole del cliente, nessuna combinazione già lanciata, varianza, metà del set libera. Lo script abbina creativa e riferimento motivando coi numeri.", entra:"0-griglia.md", esce:"0-abbinamento.md", sk:[],
+    run: async () => {
+      await apre("regia", STEPS[4].frase);
+      await work("regia", "5.1 · cancelli G0-G9", 1400);
+      log("5.1 · G9: 5 righe LIBERA su 10, il set passa");
+      await robot("abbina", "parole contro parole", "5.2 · abbinamento giustificato in numeri in 0-abbinamento.md");
+    } },
+  { n:"6", f:"scrivere", t:"Copywriter", chi:"Copywriter", frase:"Scrivendo testi che convertono",
+    cosa:"Tutti i testi del set, Foreplay e libere. Prima fissa i confini (regole del cliente, promesse ammesse, errori frequenti, parole del riferimento), poi l'idea OVVIA e 8 ingressi su angolo e direzione veri, poi 3 testi per creativa.", entra:"brief · griglia · abbinamento · testi validati", esce:"2-copy.md · 2-copy-libere.md", sk:["pensiero-laterale","anti-slop"],
+    run: async () => {
+      await convoca("copy");
+      await apre("copy", STEPS[5].frase);
+      await work("copy", "6.1 · leggo brief e griglia", 1200);
+      await read("copy", [["arch","6.2 · confini: parole vietate di Pontoni"],["arch","6.2 · E1: testo più lungo del riferimento"]]);
+      await read("copy", [["arch","6.3 · testi validati di Pontoni"]]);
+      await work("copy", "6.4 · OVVIA + 8 ingressi, sempre su angolo e direzione", 1900);
+      await work("copy", "6.5 · scelgo quella che si capisce in due secondi", 1300);
+      await work("copy", "6.6 · 3 testi a creativa · 6.8 anche le 5 libere", 1900);
+      await deliver("copy", "2-copy.md · 2-copy-libere.md");
+    } },
+  { n:"7", f:"scrivere", t:"Controlli testi", chi:"Script e controllo italiano", frase:"ATTENZIONE: Polizia dei contenuti al lavoro!",
+    cosa:"Gli script verificano promesse, segni da IA e parole vietate; il controllo italiano rilegge ogni riga. Sono la rete di sicurezza: se il copywriter ha lavorato dentro i confini, trovano poco.", entra:"2-copy.md · 2-copy-libere.md", esce:"testi puliti", sk:["anti-slop"],
+    run: async () => {
+      await apre("regia", STEPS[6].frase);
+      await robot("valida", "promesse e segni da IA", "7.1 · ogni numero e ogni promessa trovati in landing-source.md");
+      await robot("guard", "parole vietate Pontoni", "7.2 · fuori «prova gratuita», «30 giorni», «amplificatori»");
+      await convoca("italiano");
+      await read("italiano", [[2,"🔒 controllo italiano, sempre"],[2,"🔒 ordine piano, mai dislocazioni"]]);
+      await work("italiano", "7.3 · si dice così?", 1500);
+      await deliver("italiano", "verdetti riga per riga");
+    } },
+  { n:"8", f:"scrivere", t:"Validazione testi", chi:"Davide", dav:true, frase:"Human-in-the-loop: controllo con criterio i testi e il riferimento creativo validato",
+    cosa:"L'unico stop prima delle immagini. Davide legge il PDF dei testi diviso in due: creative con riferimento visivo e creative libere con l'idea grafica a parole. Poi il copywriter verifica che i testi validati reggano il brief.", entra:"PDF dei testi da validare", esce:"_copy-validati.md", sk:[],
+    run: async () => {
+      await davideStop("PDF dei testi: 5 con riferimento · 5 libere", "✓ testi validati", "testi validati");
+      await apre("davide", STEPS[7].frase, 2400);
+      log("I testi corretti da Davide diventano intoccabili");
+      await work("copy", "8.1 · prova del 9: i testi reggono il brief?", 1500);
+      log("8.1 · Copywriter: REGGE");
+    } },
+  { n:"9", f:"disegnare", t:"Creative libere", chi:"Art director", frase:"Creative libere in produzione",
+    cosa:"L'art director su Fable progetta per prime le 5 libere, senza riferimento: l'immagine OVVIA da battere, 8 ingressi su angolo e direzione, la scelta. La direzione gli dà l'aura: il problema chiede una luce, la soluzione un'altra.", entra:"testi validati · IDEA VISIVA · scheda cliente", esce:"5 prompt delle libere", sk:["pensiero-laterale","design-gate"],
+    run: async () => {
+      await convoca("ad", "libere per prime");
+      await apre("ad", STEPS[8].frase);
+      await read("ad", [[4,"⭐ creativa a livelli"],[2,"⭐ spettacolo, varianza, imperfetto"]]);
+      await work("ad", "ANCORA: Coppia · soluzione · Nuance Audio", 1500);
+      await work("ad", "OVVIA + 8 ingressi sull'immagine", 1800);
+      await work("ad", "direzione = aura: luce e color correction", 1600);
+      log("9 · 5 libere progettate: formati nativi diversi fra loro e dalle Foreplay");
+    } },
+  { n:"10", f:"disegnare", t:"Art director", chi:"Art director", frase:"Disegnando immagini d'impatto",
+    cosa:"Poi le 5 creative da Foreplay: prende la composizione dal riferimento e la rende nostra con impaginazione, colori e color correction, coerenti col messaggio. Ogni prompt arriva alla generazione già validato.", entra:"testi validati · riferimenti", esce:"concept-doc.md · prompt validati", sk:["design-gate"],
+    run: async () => {
+      await apre("ad", STEPS[9].frase);
+      await read("ad", [[4,"🔒 mai grazie, sempre sans"],[2,"logo PNG reale, mai disegnato"],["arch","Nuance Black Friday: senza logo"]]);
+      await work("ad", "composizione dal riferimento, colori e color correction miei", 1900);
+      await deliver("ad", "concept-doc.md · 10 prompt");
+      await robot("prompt", "prompt = testo validato", "10.3 · testo del prompt uguale al copy validato, OVVIA e ANCORA sulle libere");
+    } },
+  { n:"11", f:"consegnare", t:"Produzione", chi:"Sala render e officina", frase:"Creatività in produzione",
+    cosa:"Il set intero in un solo giro. Poi i controlli a macchina: testo letto con l'OCR, foto e logo reali, impaginazione. Una creativa che non passa non si rigenera: va a Davide con il motivo.", entra:"prompt validati · reference reali", esce:"10 PNG 1440×1800", sk:["design-gate"],
+    run: async () => {
+      await apre("regia", STEPS[10].frase);
+      R().carry = true; R().carryCol = "#eba862";
+      await walk(R(), [EXIT, [15.1,6.15], [15.1,3.5]]);
+      R().carry = false;
+      setWho("motore");
+      world.machineRun = true;
+      const hf = world.engine === "higgsfield";
+      log(hf ? "11.1 · Regia carica su Higgsfield i 10 prompt · gpt_image_2_6 · 1536×1920 · xhigh" : "11.1 · API OpenAI · gpt-image-2.6 · 1536×1920 · xhigh", "mo");
+      say(R(), hf ? "un solo giro su Higgsfield" : "un solo giro su API OpenAI", 1800);
+      for (let k = 0; k < 10; k++){
+        await sleep(400);
+        world.frames = k + 1;
+        if (world.engine === "higgsfield") world.credits = +(world.credits + 3.5).toFixed(1);
+        refreshBoard();
+      }
+      world.machineRun = false;
+      walk(R(), [[15.1,6.15], EXIT, PEOPLE.regia.home]).catch(() => {});
+      await robot("ocr", "OCR contro il testo", "11.2 · testo sull'immagine uguale al validato");
+      log("11.2 · C07 da guardare: va a Davide col motivo, non si rigenera da sola", "stop");
+      await robot("logo", "foto e logo reali", "11.3 · foto reali incollate, export 1440×1800");
+      await robot("check", "logo e impaginazione", "11.4 · Black Friday senza logo: AVVISO previsto · corpo minimo, livelli e margini OK");
+    } },
+  { n:"12", f:"consegnare", t:"Consegna", chi:"Regia e Davide", frase:"Rinominando e consegnando il lavoro finito",
+    cosa:"Nome inserzione e cartella del set. Davide valida in cartella e decide lui le rigenerazioni. Poi Canva, foglio dei testi, regole nuove e Drive del cliente.", entra:"il set finito", esce:"output/W49 · Canva · foglio testi · Drive", sk:[],
+    run: async () => {
+      await apre("regia", STEPS[11].frase);
+      await work("regia", "12.1 · W49 - Pontoni - Nuance Black Friday - Coppia - 3", 1800);
+      log("12.1 · salvate in pontoni/meta-ads-nuance-audio-black-friday/output/W49/");
+      await davideStop("Cartella output/W49", "validate · C07 da rifare in W49-v2", "verdetto in cartella");
+      log("12.2 · Davide decide: si rifà solo C07, solo quello che non va, in W49-v2", "stop");
+      await work("regia", "12.3 · su Canva le validate, così come sono", 1500);
+      log("12.4 · testi approvati nel foglio «Testi creative - PONTONI», correzioni di Davide in memoria", "bk");
+      await fly(P(15.85,10.2,20), P(SHELF(5).x+0.5,0.55,32), AREAS[5].col);
+      await fly(P(15.85,10.2,20), P(8.1,0.8,30), "#f07470");
+      await work("regia", "12.5 · nel Drive di Pontoni: Nuance Black Friday › Creative Ads", 1500);
+      await apre("davide", "Lancio il set", 1600);
+      log("12.6 · Al prossimo refresh si riparte dal passo 1");
+    } },
+];
+const FASE = { capire:"var(--capire)", decidere:"var(--decidere)", scrivere:"var(--scrivere)", disegnare:"var(--disegnare)", consegnare:"var(--consegnare)" };
+const ROBOT_STEP = { landing:"2", esiti:"2", abbina:"5", valida:"7", guard:"7", prompt:"10", ocr:"11", logo:"11", check:"11" };
+const idx = n => STEPS.findIndex(s => s.n === n);
+
+/* ---------- regia del replay ---------- */
+function resetTo(i){
+  cancelAll();
+  for (const p of Object.values(people)){ [p.x,p.y] = p.home; p.carry = false; p.working = false; p.bubble = null; }
+  robots.forEach(r => { r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; });
+  world.archOpen = i > 0; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
+  world.frames = i > idx("11") ? 10 : 0;
+  world.credits = world.engine === "higgsfield" ? world.frames * 3.5 : 0;
+  refreshBoard();
+}
+async function play(from){
+  ended = false;
+  resetTo(from);
+  const my = RUN;
+  for (let i = from; i < STEPS.length; i++){
+    if (my !== RUN) return;
+    setStep(i);
+    try { await STEPS[i].run(); } catch (e) { if (e === CANCEL || (e && e.cancel)) return; console.error(e); }
+    if (my !== RUN) return;
+    log(`Regia aggiorna lo stato del set: passo ${STEPS[i].n} fatto`, "s");
+    try { await sleep(500); } catch (e) { return; }
+  }
+  ended = true; paused = true; syncPlay();
+  log("Set consegnato. Premi Ricomincia per rivedere il giro.", "s");
+}
+function jumpTo(i){ paused = false; syncPlay(); play(i); }
+
+/* ---------- interfaccia ---------- */
+const tl = $("timeline");
+STEPS.forEach((s,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "chip" + (s.dav ? " dav" : "");
+  b.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
+  b.innerHTML = `<span class="cn">${s.n}</span><span class="ct">${s.t}</span>`;
+  b.setAttribute("aria-label", `Vai al passo ${s.n}: ${s.t}`);
+  b.addEventListener("click", () => jumpTo(i));
+  tl.appendChild(b);
+});
+let sideMode = "step";
+function setStep(i){
+  curStep = i;
+  [...tl.children].forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); if (k === i) tl.scrollLeft = c.offsetLeft - tl.offsetLeft - tl.clientWidth/2 + c.clientWidth/2; });
+  const s = STEPS[i];
+  $("b-step").textContent = s.n; $("b-stepn").textContent = s.t;
+  syncSkills(s);
+  log(`── Passo ${s.n} · ${s.t} · ${s.chi}`, "s");
+  (s.sk || []).forEach(k => log(`🧠 si accende la skill ${k}`, "bk"));
+  if (sideMode === "step") renderStepCard();
+}
+const side = $("side");
+function renderStepCard(){
+  sideMode = "step";
+  const s = STEPS[curStep];
+  side.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
+  side.innerHTML = `<div class="eyebrow">Passo ${s.n} · ${s.f}</div><h2>${s.t}</h2><p class="role">${s.chi}</p>
+    <p class="frase">«${s.frase}»</p>
+    <p>${s.cosa}</p>
+    <dl><dt>Skill</dt><dd>${["discovery", ...(s.sk || [])].map(k => "🧠 " + k).join(" · ")}</dd></dl><dl><dt>Entra</dt><dd>${s.entra}</dd><dt>Esce</dt><dd><code>${s.esce}</code></dd></dl>
+    <p class="foot">Clicca una scrivania o un operatore qui sotto per aprire la sua tessera.</p>`;
+}
+function openCard(id){
+  const c = CARDS[id]; if (!c) return;
+  sideMode = "card";
+  side.style.setProperty("--c", c.c);
+  side.innerHTML = `<button class="back" type="button" id="back">← torna al passo in corso</button>
+    <div class="eyebrow">${c.eyebrow}</div><h2>${c.nome}</h2><p class="role">${c.role}</p>
+    ${c.rows ? `<dl>${c.rows.map(([k,v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>` : ""}
+    ${c.list ? `<ul>${c.list.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}
+    ${c.improve ? `<p class="improve"><b>Dove migliorare</b><br>${c.improve}</p>` : ""}`;
+  $("back").addEventListener("click", renderStepCard);
+}
+
+/* pannello skill: il LED si accende nel passo in cui la skill lavora */
+const SKILLS = ["discovery","pensiero-laterale","anti-slop","design-gate"];
+const skEl = $("skills");
+const skBtn = {};
+SKILLS.forEach(k => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "sk";
+  b.innerHTML = `<span class="led" aria-hidden="true"></span>🧠 ${k}`;
+  b.addEventListener("click", () => openCard("skill"));
+  skEl.appendChild(b); skBtn[k] = b;
+});
+function syncSkills(s){
+  const on = new Set(["discovery", ...(s.sk || [])]);
+  SKILLS.forEach(k => { skBtn[k].classList.toggle("on", on.has(k)); skBtn[k].setAttribute("aria-pressed", String(on.has(k))); });
+}
+
+/* operatori (anche per tastiera e telefono) */
+const OPS = [["regia","Regia","#5ec4c8"],["ascolto","Ascolto","#6fa8dc"],["scout","Scout","#b892e6"],["stratega","Stratega","#9b7fd8"],["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"],["ad","Art director","#eba862"],["officina","Officina script","#7cc79c"],["motore","Sala render","#eba862"],["davide","Davide","#f07470"],["brain","Second brain","#b892e6"],["archivio","Cassetto Pontoni","#f07470"],["foreplay","Foreplay","#b892e6"]];
+const opsEl = $("ops");
+OPS.forEach(([id,n,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op"; b.style.setProperty("--c", c); b.innerHTML = `<i></i>${n}`; b.addEventListener("click", () => openCard(id)); opsEl.appendChild(b); });
+
+/* etichette sul pavimento */
+const ov = $("ov");
+const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
+const LABELS = [
+  ["brain","Second brain",P(4.2,0.3,60),"#b892e6"],["archivio","Archivio clienti",P(8.1,0.4,46),"#f07470"],["officina","Officina script",P(10.9,1.7,24),"#7cc79c"],
+  ["motore","Sala render",P(15.6,1.0,62),"#eba862"],["davide","Davide",P(15.9,10.6,42),"#f07470"],["foreplay","Foreplay #validate",P(0,9.8,50),"#b892e6"],
+  ["regia","Regia",P(8.3,6.9,36),"#5ec4c8"],
+  ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
+];
+LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
+const mtagO = document.createElement("span"), mtagH = document.createElement("span");
+mtagO.className = "mtag"; mtagH.className = "mtag";
+mtagO.style.cssText = pct(P(14.35,1.25,44)); mtagH.style.cssText = pct(P(16.75,1.25,44));
+ov.append(mtagO, mtagH);
+function syncEngine(){
+  const hf = world.engine === "higgsfield";
+  mtagO.textContent = hf ? "API OpenAI · fino al 26/11" : "API OpenAI · attiva";
+  mtagH.textContent = hf ? "Higgsfield · attiva" : "Higgsfield · spenta";
+  mtagO.className = "mtag " + (hf ? "off" : "on"); mtagH.className = "mtag " + (hf ? "on" : "off");
+  document.querySelectorAll("[data-en]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.en === world.engine)));
+  refreshBoard();
+}
+document.querySelectorAll("[data-en]").forEach(b => b.addEventListener("click", () => {
+  if (world.engine === b.dataset.en) return;
+  world.engine = b.dataset.en;
+  if (world.engine === "openai") world.credits = 0; else world.credits = world.frames * 3.5;
+  syncEngine();
+  log(world.engine === "higgsfield" ? "Cambio macchina: Higgsfield. Il resto dell'ufficio resta com'è." : "Cambio macchina: API OpenAI, come fino al 26/11. Il resto dell'ufficio resta com'è.", "mo");
+  if (sideMode === "card") openCard("motore");
+}));
+
+/* bolle */
+const bubbleEls = new Map();
+function syncBubbles(){
+  const actors = [...Object.values(people), ...robots];
+  for (const a of actors){
+    let el = bubbleEls.get(a);
+    const live = a.bubble && a.bubble.until > NOW;
+    if (!live){ if (el){ el.remove(); bubbleEls.delete(a); } continue; }
+    if (!el){ el = document.createElement("div"); el.className = "bubble" + (a.id === "davide" ? " dav" : ""); ov.appendChild(el); bubbleEls.set(a, el); }
+    if (el.textContent !== a.bubble.text) el.textContent = a.bubble.text;
+    const p = P(a.x, a.y, a.nome && !a.cosa ? 24 : 16);
+    el.style.left = (p.x/W*100) + "%"; el.style.top = (p.y/H*100) + "%";
+  }
+}
+const dim = $("dim");
+function showDim(on){
+  const p = P(15.6, 10.8, 10);
+  dim.style.background = `radial-gradient(circle at ${(p.x/W*100).toFixed(1)}% ${(p.y/H*100).toFixed(1)}%, transparent 0 14%, rgba(8,9,16,.62) 26%)`;
+  dim.style.opacity = on ? "1" : "0";
+}
+
+/* controlli */
+const playBtn = $("play");
+function syncPlay(){ playBtn.textContent = paused ? (ended ? "Rivedi" : "Play") : "Pausa"; }
+playBtn.addEventListener("click", () => { if (ended){ jumpTo(0); return; } paused = !paused; syncPlay(); });
+$("restart").addEventListener("click", () => { logEl.innerHTML = ""; jumpTo(0); });
+document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { speed = +b.dataset.sp; document.querySelectorAll("[data-sp]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
+
+/* ---------- disegno ---------- */
+function zone(i,j){
+  if (i >= 13 && j < 5) return (i+j)%2 ? "#3c4357" : "#373e51";
+  if (i >= 13 && j >= 8) return (i+j)%2 ? "#4a3040" : "#452c3b";
+  if (i >= 6 && i <= 10 && j >= 5 && j <= 8) return (i+j)%2 ? "#38456a" : "#344064";
+  return (i+j)%2 ? "#5b4636" : "#554131";
+}
+function drawFloorWalls(){
+  g.fillStyle = "#141623"; g.fillRect(0,0,W,H);
+  // pareti
+  faceX(0,0,14,0,58,"#2b3050"); faceY(0,18,0,0,58,"#333a5c");
+  faceY(13,18,0,0,58,"#3a4160");
+  poly([P(0,0,58),P(18,0,58),P(18,0,61),P(0,0,61)],"#4a5178");
+  poly([P(0,0,58),P(0,14,58),P(0,14,61),P(0,0,61)],"#41476c");
+  // finestre di sera sulla parete sinistra
+  for (const [a,b] of [[1.2,3.0],[4.6,6.4]]){
+    faceX(0,a,b,18,46,"#1f2a4a"); faceX(0,a+0.06,b-0.06,20,44,"#18213d");
+    faceX(0,(a+b)/2-0.03,(a+b)/2+0.03,18,46,"#2b3050");
+    g.fillStyle = "#f6e7a8";
+    for (let k=0;k<5;k++){ const s = P(0, a+0.2+((k*0.37)%(b-a-0.3)), 24+((k*7)%18)); g.fillRect(Math.round(s.x),Math.round(s.y),1,1); }
+  }
+  const moon = P(0,5.9,40); g.fillStyle = "#f3e9c8"; g.fillRect(Math.round(moon.x)-2,Math.round(moon.y)-2,4,4);
+  // bacheca Foreplay
+  faceX(0,8.4,11.2,16,46,"#8a6a45"); faceX(0,8.5,11.1,17,45,"#b48b5c");
+  for (let k=0;k<10;k++){
+    const y0 = 8.65+(k%5)*0.48, z0 = 20+Math.floor(k/5)*12;
+    const lit = world.boardFlash && Math.floor(NOW/220+k)%3 === 0;
+    faceX(0,y0,y0+0.34,z0,z0+9, lit ? "#fff6d6" : ["#e9e2d0","#cfe0f1","#f2d4d4","#d9ecd9","#e8dcf5"][k%5]);
+  }
+  // pavimento
+  for (let i=0;i<18;i++) for (let j=0;j<14;j++) poly([P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)], zone(i,j));
+  // orologio
+  const ck = P(11.2,0,44); g.fillStyle="#e8e2d2"; g.fillRect(Math.round(ck.x)-3,Math.round(ck.y)-3,7,7); g.fillStyle="#22253a"; g.fillRect(Math.round(ck.x),Math.round(ck.y)-2,1,3); g.fillRect(Math.round(ck.x),Math.round(ck.y),2,1);
+}
+function drawShelf(i){
+  const s = SHELF(i), a = AREAS[i];
+  box(s.x,s.y,s.w,s.d,46,"#6b4e36");
+  for (let r=0;r<3;r++){
+    const z0 = 6+r*13;
+    faceY(s.x+0.06,s.x+s.w-0.06,s.y+s.d,z0,z0+10,"#3a2a1e");
+    for (let k=0;k<7;k++){
+      const x0 = s.x+0.09+k*0.12, hgt = 7+((k*5+r*3)%3);
+      faceY(x0,x0+0.09,s.y+s.d+0.001,z0,z0+hgt, k%3===1 ? shade(a.col,.75) : (k%3===2 ? shade(a.col,1.12) : a.col));
+    }
+  }
+}
+function drawDesk(id){
+  const d = deskOf(id), p = people[id];
+  box(d.x,d.y,d.w,d.d,d.h,"#a27a52");
+  box(d.x+0.08,d.y+0.7,0.1,0.08,d.h,"#6d5238"); box(d.x+d.w-0.18,d.y+0.7,0.1,0.08,d.h,"#6d5238");
+  // schermo
+  box(d.x+d.w-0.45,d.y+0.06,0.36,0.14,10,"#2c2f44",d.h);
+  faceY(d.x+d.w-0.42,d.x+d.w-0.12,d.y+0.2,d.h+2,d.h+9, p.working ? (Math.floor(NOW/160)%2 ? p.col : shade(p.col,1.2)) : "#3d4466");
+  // oggetto che lo riconosce
+  const o = PEOPLE[id].obj;
+  if (o === "cuffie"){ box(d.x+0.15,d.y+0.35,0.25,0.2,2,"#d9534f",d.h); }
+  if (o === "scatola"){ box(d.x+0.12,d.y+0.3,0.35,0.3,5,"#c9a36b",d.h); faceY(d.x+0.16,d.x+0.42,d.y+0.6,d.h+5,d.h+8,"#fff6d6"); }
+  if (o === "macchina"){ box(d.x+0.15,d.y+0.3,0.4,0.3,4,"#3a3f5e",d.h); box(d.x+0.2,d.y+0.22,0.3,0.06,6,"#f4efe2",d.h+2); }
+  if (o === "vocabolario"){ box(d.x+0.15,d.y+0.35,0.3,0.22,4,"#b8433f",d.h); }
+  if (o === "tavolo"){ box(d.x+0.1,d.y+0.25,0.55,0.4,1,"#fff3cf",d.h); }
+}
+function drawPerson(p){
+  const s = P(p.x,p.y); const x = Math.round(s.x); let y = Math.round(s.y);
+  const walking = p.path.length > 0, t = NOW/1000;
+  const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
+  y -= bob;
+  g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(x-4,Math.round(s.y)-1,9,2);
+  const lg = walking ? Math.floor(t*8)%2 : 0;
+  g.fillStyle = "#2b2d42"; g.fillRect(x-3,y-4-(lg?1:0),2,4); g.fillRect(x+1,y-4-(lg?0:1),2,4);
+  g.fillStyle = p.shirt; g.fillRect(x-4,y-10,8,6);
+  g.fillStyle = shade(p.shirt,.78); g.fillRect(x-5,y-9,1,4); g.fillRect(x+4,y-9,1,4); g.fillRect(x-4,y-5,8,1);
+  g.fillStyle = p.skin; g.fillRect(x-3,y-16,6,6); g.fillRect(x-5,y-5,1,1); g.fillRect(x+4,y-5,1,1);
+  g.fillStyle = p.hair; g.fillRect(x-3,y-17,6,2); g.fillRect(x-3,y-15,1,2);
+  g.fillStyle = "#1c1c28"; g.fillRect(x-2,y-13,1,1); g.fillRect(x+1,y-13,1,1);
+  g.fillStyle = "#c9826a"; g.fillRect(x-1,y-11,2,1);
+  switch (p.acc){
+    case "headset": g.fillStyle="#22253a"; g.fillRect(x+3,y-15,1,3); g.fillRect(x+1,y-11,3,1); break;
+    case "headphones": g.fillStyle="#2b2d42"; g.fillRect(x-4,y-18,8,1); g.fillStyle="#d9534f"; g.fillRect(x-4,y-15,1,3); g.fillRect(x+3,y-15,1,3); break;
+    case "cap": g.fillStyle="#6c4fb0"; g.fillRect(x-3,y-18,6,2); g.fillRect(x+2,y-17,3,1); break;
+    case "tie": g.fillStyle="#c94f4f"; g.fillRect(x,y-10,1,4); break;
+    case "pencil": g.fillStyle="#f2c94c"; g.fillRect(x+3,y-19,1,4); break;
+    case "glasses": g.fillStyle="#1c1c28"; g.fillRect(x-3,y-13,6,1); g.fillStyle="#cfe8ff"; g.fillRect(x-2,y-13,1,1); g.fillRect(x+1,y-13,1,1); break;
+    case "beret": g.fillStyle="#d14d4d"; g.fillRect(x-4,y-18,7,2); g.fillRect(x-1,y-19,1,1); break;
+    case "hood": g.fillStyle=shade(p.shirt,.85); g.fillRect(x-4,y-16,1,6); g.fillRect(x+3,y-16,1,6); break;
+  }
+  if (p.carry){ g.fillStyle="#fffaf0"; g.fillRect(x-2,y-25,6,7); g.fillStyle=p.carryCol||"#999"; g.fillRect(x-1,y-23,4,1); g.fillRect(x-1,y-21,3,1); }
+}
+function drawRobot(r){
+  const s = P(r.x,r.y); const x = Math.round(s.x); let y = Math.round(s.y);
+  const run = r.state === "run";
+  if (run) y -= Math.floor(NOW/120)%2;
+  g.fillStyle="rgba(0,0,0,.25)"; g.fillRect(x-3,Math.round(s.y)-1,7,2);
+  g.fillStyle="#8d93ad"; g.fillRect(x-3,y-7,6,6);
+  g.fillStyle="#b3b9d1"; g.fillRect(x-3,y-12,6,5);
+  g.fillStyle="#22253a"; g.fillRect(x-2,y-10,4,2);
+  g.fillStyle= run ? (Math.floor(NOW/150)%2 ? "#f2c94c" : "#fff2b0") : (r.state === "ok" ? "#7cc79c" : "#5b6078");
+  g.fillRect(x-2,y-10,1,1); g.fillRect(x+1,y-10,1,1);
+  g.fillStyle="#b3b9d1"; g.fillRect(x,y-14,1,2);
+  g.fillStyle= r.state === "ok" ? "#7cc79c" : (run ? "#f2c94c" : "#5b6078"); g.fillRect(x-1,y-15,2,1);
+}
+function drawMachine(x, on, run, col){
+  box(x,0.5,1.7,1.5,38, on ? "#4a5170" : "#3a3e52");
+  faceY(x+0.2,x+1.5,2.0,14,32,"#12141f");
+  if (on){
+    const t = Math.floor(NOW/(run ? 90 : 400));
+    for (let k=0;k<5;k++){ const w = run ? ((t+k*3)%7)/7 : 0.4+((k*2)%3)/10; faceY(x+0.28,x+0.28+1.1*w,2.001,16+k*3,17.5+k*3, k%2 ? col : shade(col,1.25)); }
+    const led = P(x+1.55,2.0,35); g.fillStyle = run && Math.floor(NOW/200)%2 ? "#fff2b0" : col; g.fillRect(Math.round(led.x),Math.round(led.y),2,2);
+  } else {
+    faceY(x+0.6,x+1.1,2.001,22,24,"#2a2d3d");
+  }
+  box(x+0.3,2.0,1.1,0.3,8,"#2c3045");
+}
+function drawFrames(){
+  for (let k=0;k<world.frames;k++){
+    const s = P(13.5+(k%5)*0.85, 3.2+Math.floor(k/5)*0.75, 0);
+    const x = Math.round(s.x), y = Math.round(s.y);
+    g.fillStyle="rgba(0,0,0,.3)"; g.fillRect(x-3,y-1,8,2);
+    g.fillStyle="#f6f1e4"; g.fillRect(x-3,y-11,7,10);
+    g.fillStyle= k < 5 ? "#b892e6" : "#5ec4c8"; g.fillRect(x-3,y-11,7,2);
+    g.fillStyle="#d8d2c2"; g.fillRect(x-2,y-7,5,1); g.fillRect(x-2,y-5,3,1);
+  }
+}
+function plant(x,y){ box(x,y,0.4,0.4,6,"#a0573f"); const s=P(x+0.2,y+0.2,12); g.fillStyle="#4f9a63"; g.fillRect(Math.round(s.x)-4,Math.round(s.y)-4,9,6); g.fillStyle="#6fbf7f"; g.fillRect(Math.round(s.x)-2,Math.round(s.y)-7,5,4); }
+
+function render(){
+  drawFloorWalls();
+  const items = [];
+  const add = (d, fn) => items.push({ d, fn });
+  for (let i=0;i<6;i++){ const s = SHELF(i); add(s.x+0.5+0.3, () => drawShelf(i)); }
+  add(8.1+0.5, () => { box(7.6,0.1,1.0,0.7,36,"#5b6a8a"); for (let r=0;r<3;r++) faceY(7.7,8.5,0.8,6+r*10,13+r*10,"#6d7ea3"); if (world.archOpen){ box(7.7,0.8,0.8,0.45,7,"#f07470",17); } });
+  add(10.75+1.6+0.6, () => { box(9.0,1.2,3.6,0.8,12,"#6f7896"); faceY(9.1,12.5,2.0,2,10,"#565e7a"); });
+  robots.forEach(r => add(r.x+r.y, () => drawRobot(r)));
+  // sala render: pareti di vetro a segmenti
+  for (let j=0;j<5;j++) add(13+j+0.5-0.2, () => faceX(13,j,j+1,0,26,"rgba(150,190,230,.16)"));
+  for (const [a,b] of [[13,14.5],[15.7,18]]) for (let i=a;i<b;i+=1){ const e = Math.min(b,i+1); add(i+5+(e-i)/2+0.1, () => faceY(i,e,5,0,26,"rgba(150,190,230,.16)")); }
+  add(13.5+1.25+1.0, () => drawMachine(13.5, world.engine === "openai", world.machineRun && world.engine === "openai", "#9fb3d9"));
+  add(15.9+1.25+1.0, () => drawMachine(15.9, world.engine === "higgsfield", world.machineRun && world.engine === "higgsfield", "#eba862"));
+  add(18.5, drawFrames);
+  // ufficio di Davide
+  for (let j=8;j<14;j+=1){ const a=j, b=j+1; if (b <= 9.6 || a >= 10.8) add(13+(a+b)/2-0.2, () => faceX(13,a,b,0,30,"rgba(240,116,112,.14)")); else { if (a < 9.6) add(13+(a+9.6)/2-0.2, () => faceX(13,a,9.6,0,30,"rgba(240,116,112,.14)")); if (b > 10.8) add(13+(10.8+b)/2-0.2, () => faceX(13,10.8,b,0,30,"rgba(240,116,112,.14)")); } }
+  for (let i=13;i<18;i++) add(i+0.5+8-0.3, () => faceY(i,i+1,8,0,30,"rgba(240,116,112,.14)"));
+  add(15.2+0.75+10.45+0.45, () => { box(15.2,10.45,1.5,0.9,14, world.davLit ? "#c98a5c" : "#a27a52"); box(16.3,10.55,0.36,0.14,10,"#2c2f44",14); box(15.4,10.8,0.3,0.25,4,"#f07470",14); });
+  // regia
+  add(7.1+1.2+6.35+0.55, () => {
+    box(7.1,6.35,2.4,1.1,15,"#b58a5e");
+    for (let k=0;k<3;k++){ box(7.35+k*0.72,6.4,0.55,0.14,12,"#2c2f44",15); faceY(7.39+k*0.72,7.86+k*0.72,6.54,17,26, ["#5ec4c8","#b892e6","#eba862"][k]); }
+  });
+  ["ascolto","scout","stratega","copy","italiano","ad"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
+  add(4.7+11.6+0.4, () => { box(4.7,11.5,0.12,0.9,30,"#e8e2d2"); faceY(4.72,4.8,12.4,14,28,"#f8f6f0"); });
+  add(0.8+13.0, () => plant(0.6,12.9)); add(12.3+7.1, () => plant(12.2,6.9)); add(17.4+13.4, () => plant(17.3,13.3));
+  Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
+  items.sort((a,b) => a.d - b.d).forEach(it => it.fn());
+  // libri e fogli in volo
+  for (const pt of particles){
+    const t = pt.t, e = t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+    const x = pt.from.x+(pt.to.x-pt.from.x)*e, y = pt.from.y+(pt.to.y-pt.from.y)*e - Math.sin(Math.PI*t)*34;
+    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(Math.round(x)-3, Math.round(pt.from.y+(pt.to.y-pt.from.y)*e)+2, 6, 1);
+    g.fillStyle = pt.col; g.fillRect(Math.round(x)-3,Math.round(y)-3,7,5);
+    g.fillStyle = "#fbf7ee"; g.fillRect(Math.round(x)-2,Math.round(y)-2,5,1);
+    g.fillStyle = shade(pt.col,.6); g.fillRect(Math.round(x)-3,Math.round(y)-3,1,5);
+  }
+}
+
+/* ---------- ciclo ---------- */
+function update(dt){
+  if (paused) return;
+  const k = dt*speed;
+  if (waiters.length){ const done = []; waiters.forEach(w => { w.left -= k; if (w.left <= 0) done.push(w); }); waiters = waiters.filter(w => !done.includes(w)); done.forEach(w => w.res()); }
+  for (const p of Object.values(people)){
+    if (!p.path.length) continue;
+    let step = k*0.0034;
+    while (step > 0 && p.path.length){
+      const tg = p.path[0], dx = tg.x-p.x, dy = tg.y-p.y, dist = Math.hypot(dx,dy);
+      if (dist <= step){ p.x = tg.x; p.y = tg.y; p.path.shift(); step -= dist; }
+      else { p.x += dx/dist*step; p.y += dy/dist*step; step = 0; }
+    }
+    if (!p.path.length && p.arr){ const a = p.arr; p.arr = null; a.res(); }
+  }
+  if (particles.length){ const done = []; particles.forEach(pt => { pt.t += k/850; if (pt.t >= 1) done.push(pt); }); particles = particles.filter(pt => !done.includes(pt)); done.forEach(pt => pt.res()); }
+}
+let last = performance.now();
+function frame(t){
+  const dt = Math.min(64, t-last); last = t;
+  if (!paused) NOW += dt*speed;
+  update(dt);
+  render();
+  syncBubbles();
+  follow();
+  requestAnimationFrame(frame);
+}
+syncEngine(); syncPlay();
+renderStepCard();
+play(0);
+requestAnimationFrame(frame);
+})();
+</script>
+
+</body></html>

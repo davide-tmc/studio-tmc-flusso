@@ -139,13 +139,70 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   .loghead span{display:none}
 }
 @media (prefers-reduced-motion:reduce){.bubble,.dim,.sk,.sk .led{transition:none}}
+
+/* intestazione: occhiello, titolo, apertura, sottotitolo, numeri */
+.head{max-width:760px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:8px}
+.live{width:8px;height:8px;border-radius:50%;background:#7ee08a;box-shadow:0 0 8px #7ee08a;animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.2}}
+.lead{font-family:var(--f-display);font-weight:500;font-size:clamp(19px,2.3vw,27px);line-height:1.22;margin:12px 0 0;max-width:34ch;text-wrap:balance}
+.head .sub{margin-top:8px}
+.nums{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.num{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;padding:7px 12px}
+.num b{font-family:var(--f-display);font-size:28px;line-height:1;color:var(--c);font-variant-numeric:tabular-nums}
+.num span{font-size:12.5px;line-height:1.2;color:var(--muted)}
+
+/* scena: didascalia, salta l'inizio, legenda */
+.stagecol{min-width:0;display:flex;flex-direction:column;gap:8px}
+.cap{position:absolute;left:8px;top:8px;background:rgba(25,27,41,.86);border:1px solid var(--line);border-radius:5px;padding:2px 7px;font-size:11.5px;color:var(--muted);pointer-events:none}
+.skip{position:absolute;right:8px;top:8px;background:rgba(25,27,41,.86);border:1px solid var(--line);border-radius:5px;padding:3px 9px;font-size:12px;color:var(--muted)}
+.skip:hover{color:var(--ink);border-color:var(--muted)}
+.skip:focus-visible,.go-step:focus-visible,.stamp:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.zl{transition:opacity .6s}
+.ov.dark .zl{opacity:.28}
+.zl.two{white-space:normal;text-align:center;line-height:1.15;padding:3px 7px}
+.stamp.go{background:#6fd68a;color:#0b2414;box-shadow:0 3px 0 #2f7a45;padding:10px 26px}
+.bubble.go{background:#7ee08a;color:#0b2414}
+.bubble.go::after{border-top-color:#7ee08a}
+.log .go{color:#7ee08a}
+.tag.go{background:#7ee08a;color:#0b2414}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;font-size:12.5px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.legend .rb{background:linear-gradient(90deg,#ff4d5e 50%,#4d7dff 50%)}
+.legend .gl{border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd24a 0 2px,#7ee08a 2px 3px,#3d7fc8 3px)}
+
+/* card in fondo: riquadri di misure diverse, colore della fase */
+.info{grid-template-columns:repeat(6,minmax(0,1fr))}
+.card{position:relative;border-top:3px solid var(--c,var(--line));background-color:var(--panel);background-image:radial-gradient(color-mix(in srgb,var(--c,#fff) 13%,transparent) 1px,transparent 1.3px);background-size:11px 11px;transition:transform .18s ease,box-shadow .18s ease}
+.card.w4{grid-column:span 4}.card.w2{grid-column:span 2}
+.card .ord{font-family:var(--f-mono);font-size:17px;line-height:1;color:var(--c)}
+.card h3{color:var(--ink)}
+.go-step{background:none;border:0;padding:0 0 0 4px;color:var(--c,var(--ink));font-size:13px;white-space:nowrap;text-decoration:underline;text-underline-offset:2px}
+.go-step:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.card:hover{transform:translateY(-5px) scale(1.012);box-shadow:0 12px 26px rgba(0,0,0,.38)}}
+@media (max-width:1040px){.info{grid-template-columns:repeat(2,minmax(0,1fr))}.card.w4{grid-column:span 2}.card.w2{grid-column:span 1}}
+@media (max-width:640px){
+  .info{grid-template-columns:minmax(0,1fr)}.card.w4,.card.w2{grid-column:auto}
+  .hint{left:8px;right:auto;top:auto;bottom:8px}
+  .num{padding:6px 10px}.num b{font-size:24px}
+  .skip{min-height:32px}
+}
+@media (prefers-reduced-motion:reduce){.live{animation:none}.zl,.card{transition:none}}
 </style>
 
 <div class="wrap">
   <header>
-    <div>
+    <div class="head">
+      <div class="kicker"><span class="live" aria-hidden="true"></span>Simulazione dal vivo · Meta Ads</div>
       <h1>Studio TMC al lavoro</h1>
-      <p class="sub">Il flusso delle Meta Ads in <b>12 passi</b>, com'è oggi: ogni ufficio fa il suo mestiere con le sue skill, la <b>Regia</b> convoca e controlla, gli script misurano e a ogni passo si consulta la <b>memoria</b>. Replay su un refresh <b>Pontoni · Nuance Black Friday</b>, senza mostrare le creative.</p>
+      <p class="lead">La bottega dove gli aiutanti preparano le Meta Ads dei clienti TMC, dalla richiesta al set pronto da lanciare.</p>
+      <p class="sub">Il potere resta sempre a <b>Davide</b>: approva testi e idee e valida il set finito. Tutto il resto lo fanno gli <b>aiutanti</b>.</p>
+      <div class="nums">
+        <div class="num" style="--c:var(--consegnare)"><b id="n-passi">12</b><span>passi<br>del flusso</span></div>
+        <div class="num" style="--c:var(--davide)"><b id="n-dec">4</b><span>decisioni<br>di Davide</span></div>
+        <div class="num" style="--c:var(--led)"><b>0</b><span>rigenerazioni<br>automatiche</span></div>
+      </div>
     </div>
     <div class="controls">
       <button class="btn primary" id="play" type="button">Pausa</button>
@@ -179,52 +236,65 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
   </section>
 
   <div class="main">
+    <div class="stagecol">
     <div class="stage" id="stage">
       <div class="scroller" id="scroller"><div class="world">
-      <canvas id="cv" width="560" height="372" role="img" aria-label="Ufficio isometrico in pixel art: Regia al centro, scrivanie degli agenti, biblioteca della memoria, officina degli script, sala render e ufficio di Davide"></canvas>
+      <canvas id="cv" width="560" height="372" role="img" aria-label="Bottega isometrica in pixel art: ingresso davanti, Regia al centro, scrivanie degli aiutanti, biblioteca della memoria, Polizia dei contenuti, sala render e ufficio di Davide"></canvas>
       <div class="dim" id="dim" style="opacity:0"></div>
       <div class="ov" id="ov"></div>
       </div></div>
-      <span class="hint" aria-hidden="true">↔ scorri l'ufficio</span>
-      <button class="stamp" id="stamp" type="button" hidden>Timbra<small id="stampsub">testi validati</small></button>
+      <span class="cap" aria-hidden="true">Replay · Pontoni · Nuance Black Friday</span>
+      <button class="skip" id="skip" type="button" hidden>Salta l'inizio ›</button>
+      <span class="hint" aria-hidden="true">↔ scorri la bottega</span>
+      <button class="stamp" id="stamp" type="button" hidden><span id="stamplab">Timbra</span><small id="stampsub">testi validati</small></button>
+    </div>
+    <p class="legend" aria-label="Legenda delle luci">
+      <span><i style="background:#ffd84a"></i>LED giallo: la produzione lavora</span>
+      <span><i class="rb"></i>rosso e blu: la polizia controlla</span>
+      <span><i class="gl"></i>lucine sul mappamondo: l'ascolto del mercato</span>
+    </p>
     </div>
     <aside class="side" id="side" aria-live="polite"></aside>
   </div>
 
-  <div class="ops" id="ops" aria-label="Operatori"></div>
+  <div class="ops" id="ops" aria-label="Tessere degli aiutanti e di Davide"></div>
 
   <div class="loghead"><h3>Registro dell'ufficio</h3><span>ogni riga è un'azione del flusso vero</span></div>
   <div class="log" id="log" aria-label="Registro eventi"></div>
 
-  <section class="info">
-    <div class="card">
+  <section class="info" aria-label="Come lavora la bottega">
+    <div class="card w4" id="card-dav" style="--c:var(--davide)">
+      <span class="ord">01</span>
       <h3>Quando entra Davide</h3>
       <ol>
-        <li><b>Passo 1</b> · chiede il refresh: cliente, progetto, numero <span class="tag">richiesta</span></li>
-        <li><b>Passo 2</b> · dice chi ha vinto e chi non ha speso <span class="tag">domanda</span></li>
-        <li><b>Passo 8</b> · valida i testi e i riferimenti, unico stop prima delle immagini <span class="tag stop">stop</span></li>
-        <li><b>Passo 12</b> · valida in cartella e decide le rigenerazioni <span class="tag stop">stop</span></li>
+        <li><b>Passo 1</b> · chiede il set e dà il via <span class="tag go">via</span><button class="go-step" type="button" data-step="1">guardalo ▸</button></li>
+        <li><b>Passo 2</b> · dice chi ha vinto e chi non ha speso <span class="tag">domanda</span><button class="go-step" type="button" data-step="2">guardalo ▸</button></li>
+        <li><b>Passo 8</b> · valida i testi e i riferimenti, unico stop prima delle immagini <span class="tag stop">stop</span><button class="go-step" type="button" data-step="8">guardalo ▸</button></li>
+        <li><b>Passo 12</b> · valida in cartella e decide le rigenerazioni <span class="tag stop">stop</span><button class="go-step" type="button" data-step="12">guardalo ▸</button></li>
       </ol>
       <p class="foot">Ogni sua correzione diventa una regola nella memoria o uno script, così nel set dopo lo stesso errore non si ripete.</p>
     </div>
-    <div class="card">
+    <div class="card w2" style="--c:var(--consegnare)">
+      <span class="ord">02</span>
       <h3>Quante immagini</h3>
       <div class="split" aria-hidden="true"><span style="background:var(--decidere)"></span><span style="background:var(--consegnare)"></span></div>
       <ul>
         <li><b>10 a set</b>: Davide dice il numero all'inizio.</li>
-        <li><b>5 da Foreplay</b>: lo scout porta le 5 ads più diverse, lo stratega le assegna come ispirazione.</li>
-        <li><b>5 libere</b>: testi del copywriter, immagine dell'art director su Fable, senza riferimento.</li>
-        <li>Nessuna rigenerazione in autonomia: si lavora sui testi e sui prompt prima del giro.</li>
+        <li><b>5 da Foreplay</b>: le 5 ads più diverse, pescate dallo scout nel <b>passo 3</b>.<button class="go-step" type="button" data-step="3">guardalo ▸</button></li>
+        <li><b>5 libere</b>: immagine dell'art director senza riferimento, nel <b>passo 9</b>.<button class="go-step" type="button" data-step="9">guardalo ▸</button></li>
+        <li>Un solo giro di immagini nel <b>passo 11</b>, nessuna rigenerazione in autonomia.<button class="go-step" type="button" data-step="11">guardalo ▸</button></li>
       </ul>
     </div>
-    <div class="card">
+    <div class="card w2" style="--c:var(--decidere)">
+      <span class="ord">03</span>
       <h3>Due Fable nel flusso</h3>
-      <p>Lo <b>stratega</b> decide cosa colpire: persona, angolo e direzione, cioè problema, soluzione o problema con la sua soluzione.</p>
-      <p>L'<b>art director</b> decide com'è fatta ogni immagine. La direzione gli dà l'aura: il problema chiede una luce, la soluzione un'altra.</p>
+      <p>Lo <b>stratega</b> decide cosa colpire nel <b>passo 4</b>: persona, angolo e direzione, cioè problema, soluzione o problema con la sua soluzione.<button class="go-step" type="button" data-step="4">guardalo ▸</button></p>
+      <p>L'<b>art director</b> decide com'è fatta ogni immagine nei <b>passi 9 e 10</b>. La direzione gli dà l'aura: il problema chiede una luce, la soluzione un'altra.<button class="go-step" type="button" data-step="10">guardalo ▸</button></p>
     </div>
-    <div class="card">
-      <h3>Un ufficio, 13 clienti</h3>
-      <p>Il flusso è lo stesso per tutti. Cambia il cassetto che la Regia apre nell'archivio: regole 🔒, testi validati, logo, errori frequenti.</p>
+    <div class="card w4" style="--c:var(--capire)">
+      <span class="ord">04</span>
+      <h3>Una bottega, 13 clienti</h3>
+      <p>Il flusso è lo stesso per tutti. Cambia il cassetto che la Regia apre nell'archivio nel <b>passo 2</b>: regole 🔒, testi validati, logo, errori frequenti.<button class="go-step" type="button" data-step="2">guardalo ▸</button></p>
       <p>Su Pontoni Black Friday, per esempio, «sconto» e «-20%» valgono solo in quel progetto. Tutte le altre regole del cliente restano.</p>
     </div>
   </section>
@@ -238,11 +308,13 @@ const cv = document.getElementById("cv"), g = cv.getContext("2d");
 g.imageSmoothingEnabled = false;
 const P = (x, y, z = 0) => ({ x: OX + (x - y) * TW / 2, y: OY + (x + y) * TH / 2 - z });
 const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 /* ---------- colori ---------- */
 function hex(c){ c = c.replace("#",""); return [0,2,4].map(i => parseInt(c.substr(i,2),16)); }
 function shade(c,k){ const [r,gg,b] = hex(c); const f = v => Math.max(0,Math.min(255,Math.round(v*k))); return `rgb(${f(r)},${f(gg)},${f(b)})`; }
-function poly(pts, fill){ g.beginPath(); pts.forEach((p,i) => i ? g.lineTo(Math.round(p.x), Math.round(p.y)) : g.moveTo(Math.round(p.x), Math.round(p.y))); g.closePath(); g.fillStyle = fill; g.fill(); }
+let G = g; /* contesto su cui si disegna: la scena o lo sfondo fisso */
+function poly(pts, fill){ G.beginPath(); pts.forEach((p,i) => i ? G.lineTo(Math.round(p.x), Math.round(p.y)) : G.moveTo(Math.round(p.x), Math.round(p.y))); G.closePath(); G.fillStyle = fill; G.fill(); }
 function box(x,y,w,d,h,col,z=0){
   poly([P(x,y+d,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x,y+d,z)], shade(col,.8));
   poly([P(x+w,y,z+h),P(x+w,y+d,z+h),P(x+w,y+d,z),P(x+w,y,z)], shade(col,.64));
@@ -250,6 +322,7 @@ function box(x,y,w,d,h,col,z=0){
 }
 const faceY = (x0,x1,yc,z0,z1,col) => poly([P(x0,yc,z1),P(x1,yc,z1),P(x1,yc,z0),P(x0,yc,z0)], col);
 const faceX = (xc,y0,y1,z0,z1,col) => poly([P(xc,y0,z1),P(xc,y1,z1),P(xc,y1,z0),P(xc,y0,z0)], col);
+const px = (x,y,w,h,c) => { G.fillStyle = c; G.fillRect(Math.round(x),Math.round(y),w,h); };
 
 /* ---------- dati veri ---------- */
 const AREAS = [
@@ -271,48 +344,49 @@ const ROBOTS = [
   { id:"logo",   nome:"incolla-logo.py", cosa:"logo vero ed export 1440×1800" },
   { id:"check",  nome:"controlla-logo + controlla-impaginazione", cosa:"grandezza del logo, corpo minimo, livelli, margini" },
 ];
+/* back: siede di spalle, rivolto verso chi guida il reparto · stand: lavora in piedi */
 const PEOPLE = {
   regia:   { nome:"Regia", ruolo:"orchestratore", col:"#5ec4c8", home:[8.2,6.15], shirt:"#5ec4c8", hair:"#2b2233", skin:"#f1c7a1", acc:"headset" },
   ascolto: { nome:"Ascolto del mercato", ruolo:"Sonnet", col:"#6fa8dc", home:[3.1,4.25], shirt:"#6fa8dc", hair:"#7a4a2a", skin:"#e0ac86", acc:"headphones", obj:"cuffie" },
   scout:   { nome:"Scout", ruolo:"Opus", col:"#b892e6", home:[3.1,9.25], shirt:"#b892e6", hair:"#1f1a1a", skin:"#c99472", acc:"cap", obj:"scatola" },
-  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.1,11.25], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"lavagna" },
-  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[9.1,11.25], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina" },
+  stratega:{ nome:"Stratega", ruolo:"Fable", col:"#9b7fd8", home:[6.1,11.25], shirt:"#8f78d0", hair:"#cfc8bb", skin:"#f0c9a8", acc:"tie", obj:"fogli", visit:[7.6,11.15] },
+  copy:    { nome:"Copywriter", ruolo:"Opus", col:"#7cc79c", home:[10.8,6.15], shirt:"#7cc79c", hair:"#d58a3a", skin:"#f3cfb0", acc:"pencil", obj:"macchina", back:true },
   italiano:{ nome:"Controllo italiano", ruolo:"Sonnet", col:"#a5d6b8", home:[11.4,11.25], shirt:"#a5d6b8", hair:"#5a3a24", skin:"#b98262", acc:"glasses", obj:"vocabolario" },
-  ad:      { nome:"Art director", ruolo:"Fable", col:"#eba862", home:[11.1,4.25], shirt:"#eba862", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo" },
+  ad:      { nome:"Art director", ruolo:"Fable", col:"#eba862", home:[11.5,3.6], shirt:"#eba862", hair:"#2a1d18", skin:"#ecbd98", acc:"beret", obj:"tavolo", stand:true, visit:[12.75,3.5] },
   davide:  { nome:"Davide", ruolo:"decide", col:"#f07470", home:[15.85,10.2], shirt:"#f07470", hair:"#3a2a20", skin:"#eec29c", acc:"hood" },
 };
 const CARDS = {
   regia: { eyebrow:"Direzione di produzione", c:"var(--consegnare)", nome:"Regia", role:"Orchestratore: creative strategist lead e responsabile di produzione",
-    rows:[["Modello","Claude Opus"],["Passi","2, 5, 7, 11, 12"],["Quando","Sempre: apre il set, convoca, controlla e chiude."],["Riceve","La richiesta di Davide, la scheda del cliente, la landing, gli esiti."],["Consegna","Il brief completo, le convocazioni, i controlli dei prompt, il set finito col nome inserzione."],["Mai","Fare il lavoro degli altri uffici. Generare prima che Davide validi i testi. Rigenerare immagini da sola."],["Memoria","È l'unica a vederla intera."]],
-    improve:"Su Nuance Plus W47 l'art director ha iniziato a lavorare prima che la Regia leggesse il PDF compilato da Davide: ora i testi validati passano dal ritorno del PDF prima di convocarlo." },
-  ascolto: { eyebrow:"Passo 4, solo quando serve", c:"var(--capire)", nome:"Ascolto del mercato", role:"Ricercatore di mercato e social listening",
-    rows:[["Modello","Claude Sonnet"],["Quando","Al primo set di una campagna, poi ogni due mesi circa o dopo due refresh senza vincenti."],["Riceve","Brief, landing, documenti del cliente."],["Consegna","voce-dei-clienti.md: solo frasi vere, ognuna con la sua fonte."],["Mai","Riassumere a parole sue. Scrivere copy o strategia."],["Tetti","12 ricerche, 10 pagine: costa poco."]],
+    rows:[["Modello","Claude Opus"],["Passi","2, 5, 7, 11, 12"],["Quando","Sempre: parte al via di Davide, convoca, controlla e chiude."],["Riceve","La richiesta di Davide, la scheda del cliente, la landing, gli esiti."],["Consegna","Il brief completo, le convocazioni, i controlli dei prompt, il set finito col nome inserzione."],["Mai","Partire senza il via di Davide. Fare il lavoro degli altri aiutanti. Generare prima che Davide validi i testi. Rigenerare immagini da sola."],["Memoria","È l'unica a vederla intera."]],
+    improve:"Su Nuance Plus W47 l'art director ha iniziato a lavorare prima che la Regia leggesse il PDF compilato da Davide: i testi validati passano dal ritorno del PDF prima di convocarlo." },
+  ascolto: { eyebrow:"Passo 4, solo quando serve", c:"var(--capire)", nome:"Ascolto del mercato", role:"Ricercatore di mercato e social listening. Lavora accanto al mappamondo, nella stanza dello stratega.",
+    rows:[["Modello","Claude Sonnet"],["Quando","Al primo set di una campagna, poi ogni due mesi circa o dopo due refresh senza vincenti. Negli altri set controlla che la voce dei clienti sia ancora fresca."],["Riceve","Brief, landing, documenti del cliente."],["Consegna","voce-dei-clienti.md: solo frasi vere, ognuna con la sua fonte."],["Mai","Riassumere a parole sue. Scrivere copy o strategia."],["Tetti","12 ricerche, 10 pagine: costa poco."]],
     improve:"In errori.md questa stanza ha zero errori registrati." },
   scout: { eyebrow:"Passo 3", c:"var(--decidere)", nome:"Scout dei riferimenti", role:"Creative researcher con occhio da designer e impaginatore di ads",
     rows:[["Modello","Claude Opus"],["Quando","A ogni set, prima dello stratega."],["Riceve","Solo il numero di creative da Foreplay. Niente strategia, così pesca lontano."],["Consegna","0-riferimenti.md: le 5 ads più diverse fra loro, parole contate una per una."],["Guarda","Solo il design: lunghezza del testo, spazio, impaginazione, famiglia."],["Mai","Cercare per settore. Decidere quale riferimento va a quale creativa."]],
     improve:"Zero errori registrati: è la stanza più stabile." },
-  stratega: { eyebrow:"Passo 4", c:"var(--decidere)", nome:"Stratega", role:"Head of strategy a risposta diretta",
+  stratega: { eyebrow:"Passo 4", c:"var(--decidere)", nome:"Stratega", role:"Head of strategy a risposta diretta. Scrive la griglia sulla lavagna della sua stanza.",
     rows:[["Modello","Claude Fable"],["Quando","A ogni set, dopo lo scout."],["Riceve","Brief completo, esiti del giro prima, archivio, riferimenti già scelti, voce dei clienti."],["Decide","Persona, angolo e DIREZIONE di ogni creativa: problema, soluzione o problema → soluzione. E il riferimento da cui prendere ispirazione, con le parole ±30%."],["Consegna","0-griglia.md a 12 colonne, il contratto per tutti."],["Mai","Scrivere il copy, pescare riferimenti, scegliere la grafica."]],
     improve:"Su Nuance Plus W47 ha proposto un angolo assente dalla landing («linee morbide e femminili»)." },
-  copy: { eyebrow:"Passo 6", c:"var(--scrivere)", nome:"Copywriter", role:"Senior copywriter italiano a risposta diretta",
+  copy: { eyebrow:"Passo 6 · reparto creativo", c:"var(--scrivere)", nome:"Copywriter", role:"Senior copywriter italiano a risposta diretta. Siede davanti all'art director, rivolto verso di lui.",
     rows:[["Modello","Claude Opus"],["Quando","Una volta per set, in una sola passata."],["Scrive","Tutti i testi del set: le 5 Foreplay e le 5 libere."],["Come","Prima i confini, poi l'OVVIA e 8 ingressi su angolo e direzione veri, poi 3 testi per creativa."],["Consegna","2-copy.md · 2-copy-libere.md con la riga IDEA VISIVA."],["Mai","Scegliere concept, font, colori o posizioni."]],
     improve:"Pontoni E1: testi più lunghi di quanto il riferimento regga. Su Nuance Plus W47 una fake story rifatta 3 volte." },
   italiano: { eyebrow:"Passo 7", c:"var(--scrivere)", nome:"Controllo dell'italiano", role:"Editor di lingua italiana",
     rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post, Foreplay e libere."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, col motivo e la riscrittura."],["Mai","Giudicare il marketing."]],
     improve:"Una ripetizione di suono («novità… novità») in un testo di Davide è passata senza segnalazione (Nuance Plus W47)." },
-  ad: { eyebrow:"Passi 9 e 10", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social: stile e contenuto insieme",
+  ad: { eyebrow:"Passi 9 e 10 · capo del reparto creativo", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social: stile e contenuto insieme. Lavora in piedi al tavolo luminoso, davanti alla finestra.",
     rows:[["Modello","Claude Fable"],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
     improve:"Troppi elementi e livelli in una colonna stretta (EDPI W47). Colori cupi e testo bianco su fondo scuro (Musei W47)." },
-  officina: { eyebrow:"Senza AI", c:"var(--scrivere)", nome:"Officina degli script", role:"Controlli a macchina: misurano in pochi secondi, a costo zero",
+  officina: { eyebrow:"Senza AI", c:"var(--scrivere)", nome:"Polizia dei contenuti", role:"Controlli a macchina: misurano in pochi secondi, a costo zero. Quando viene chiamata si accendono le sue luci rosse e blu.",
     rows:[["Chi","37 script Python e Node"],["Passi","2, 5, 7, 10, 11"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`),
     improve:"Con «cut out» nel prompt il motore ha restituito PNG trasparenti e l'OCR non leggeva il testo (Nuance BF W48). Regola: un errore misurabile diventa uno script già alla prima volta." },
-  motore: { eyebrow:"Passo 11", c:"var(--disegnare)", nome:"Sala render", role:"GPT Image 2.6 · 1536×1920 · qualità xhigh",
+  motore: { eyebrow:"Passo 11", c:"var(--disegnare)", nome:"Sala render", role:"GPT Image 2.6 · 1536×1920 · qualità xhigh. Il nastro di LED gialli scorre quando la produzione lavora.",
     rows:[["Oggi","Higgsfield via MCP: 3,5 crediti a creativa, lotti fino a 12 in parallelo."],["Prima","API OpenAI, fino al 26/11/2026."],["Riceve","Solo prompt già validati e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Rigenerare da sola: le rigenerazioni le decide Davide. Qualità media."]],
     improve:"Su Higgsfield mancano ancora i ritocchi a riquadro (markup e complexity): si prova la maschera." },
   davide: { eyebrow:"Chi decide", c:"var(--davide)", nome:"Davide", role:"Direttore creativo",
-    rows:[["Passi","1 (richiesta), 2 (esiti), 8 e 12 (stop)"],["Riceve","Il PDF dei testi diviso in due e la cartella del set finito."],["Consegna","✓, ✗ o la sua riscrittura. Le rigenerazioni le decide solo lui."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
-    improve:"Due stop per set: tutto il resto gira da solo." },
+    rows:[["Passi","1 (richiesta e via), 2 (esiti), 8 e 12 (stop)"],["Riceve","Il PDF dei testi diviso in due e la cartella del set finito."],["Consegna","Il via, poi ✓, ✗ o la sua riscrittura. Le rigenerazioni le decide solo lui."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
+    improve:"Fa partire il set e lo ferma due volte: tutto il resto lo fanno gli aiutanti." },
   brain: { eyebrow:"Second brain", c:"var(--decidere)", nome:"La memoria", role:"Oltre 230 file in 6 aree. Ogni file tiene solo la regola attuale; le 🔒 non si cancellano mai.",
     list: AREAS.map(a => `<b style="color:${a.col}">${a.nome}</b> · ${a.n}. ${a.cosa} <span style="color:var(--muted)">Legge: ${a.chi}.</span>`),
     improve:"Il lint della memoria cerca link rotti, regole doppie e contraddizioni tra due regole attive." },
@@ -334,19 +408,24 @@ const CARDS = {
 
 /* ---------- mondo ---------- */
 const people = {};
-for (const [id, p] of Object.entries(PEOPLE)) people[id] = Object.assign({ id, x:p.home[0], y:p.home[1], path:[], carry:false, working:false, bubble:null, arr:null }, p);
-const deskOf = id => { const [hx,hy] = PEOPLE[id].home; return { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:13 }; };
-const visitOf = id => { const [hx,hy] = PEOPLE[id].home; return [hx+1.0, hy-0.1]; };
-const robots = ROBOTS.map((r,k) => Object.assign({ x:9.2+k*0.4, y:0.85, state:"idle", bubble:null }, r));
+for (const [id, p] of Object.entries(PEOPLE)) people[id] = Object.assign({ id, x:p.home[0], y:p.home[1], path:[], carry:false, working:false, bubble:null, arr:null, out:false, sp:1 }, p);
+/* la scrivania sta davanti a chi ci lavora; chi siede di spalle ha la scrivania verso il capo reparto */
+const deskOf = id => { const p = PEOPLE[id], [hx,hy] = p.home; if (p.stand) return { x:hx-1.5, y:hy-0.25, w:1.0, d:0.8, h:11 }; return p.back ? { x:hx-0.55, y:hy-1.0, w:1.3, d:0.8, h:9 } : { x:hx-0.55, y:hy+0.2, w:1.3, d:0.8, h:9 }; };
+const visitOf = id => PEOPLE[id].visit || [PEOPLE[id].home[0]+1.0, PEOPLE[id].home[1]-0.1];
+const robots = ROBOTS.map((r,k) => Object.assign({ x:9.2+k*0.4, y:0.85, hx:9.2+k*0.4, hy:0.85, state:"idle", bubble:null, path:[], arr:null, out:false, sp:1 }, r));
 const robotById = Object.fromEntries(robots.map(r => [r.id, r]));
+/* l'aiutante della sala render */
+const renderBot = { id:"render", x:17.55, y:3.75, hx:17.55, hy:3.75, state:"idle", bubble:null, path:[], arr:null, out:false, sp:1, tint:"#ffd84a" };
+const MOVERS = [...Object.values(people), ...robots, renderBot];
 const SHELF = i => ({ x:1+i*1.08, y:0.05, w:1.0, d:0.5 });
-const world = { archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false };
+const world = { archOpen:false, boardFlash:0, engine:"higgsfield", machineRun:false, frames:0, credits:0, davLit:false,
+  lit:true, lightT:-1, police:false, wb:0, wbTarget:0, globeRot:0 };
 let particles = [];
 
 /* ---------- motore del tempo (pausa, velocità, salti) ---------- */
 let RUN = 0, paused = RM, speed = 1, NOW = 0, ended = false;
 const CANCEL = { cancel:true };
-let waiters = [];
+let waiters = [], visWaiters = [];
 function sleep(ms){ return new Promise((res, rej) => waiters.push({ left:ms, res, rej })); }
 function walk(p, pts){ return new Promise((res, rej) => { p.path = pts.map(([x,y]) => ({x,y})); p.arr = { res, rej }; }); }
 function fly(from, to, col){ return new Promise((res, rej) => particles.push({ from, to, col, t:0, res, rej })); }
@@ -354,10 +433,19 @@ let stampWait = null;
 function cancelAll(){
   RUN++;
   waiters.forEach(w => w.rej(CANCEL)); waiters = [];
-  Object.values(people).forEach(p => { if (p.arr) p.arr.rej(CANCEL); p.arr = null; p.path = []; });
+  visWaiters.forEach(w => w.rej(CANCEL)); visWaiters = [];
+  MOVERS.forEach(p => { if (p.arr) p.arr.rej(CANCEL); p.arr = null; p.path = []; });
   particles.forEach(pt => pt.rej(CANCEL)); particles = [];
   if (stampWait) { stampWait.rej(CANCEL); stampWait = null; }
 }
+/* l'inizio parte solo quando la scena è sullo schermo */
+const stage = document.getElementById("stage");
+let stageVisible = !("IntersectionObserver" in window);
+if (!stageVisible) new IntersectionObserver(es => {
+  stageVisible = es[es.length-1].isIntersecting;
+  if (stageVisible){ const w = visWaiters; visWaiters = []; w.forEach(x => x.res()); }
+}, { threshold:0.35 }).observe(stage);
+function waitVisible(){ return stageVisible ? Promise.resolve() : new Promise((res, rej) => visWaiters.push({ res, rej })); }
 
 /* ---------- registro, fumetti, tabellone ---------- */
 const logEl = document.getElementById("log");
@@ -370,10 +458,10 @@ function log(text, cls=""){
   while (logEl.children.length > 80) logEl.firstChild.remove();
   logEl.scrollTop = logEl.scrollHeight;
 }
-function say(who, text, ms=1800){ who.bubble = { text, until: NOW + ms }; }
+function say(who, text, ms=1800, cls="", z=0){ who.bubble = { text, until: NOW + ms, cls, z }; }
 const $ = id => document.getElementById(id);
-const OTHER = { officina:["Officina script","senza AI"], motore:["Sala render","GPT Image 2.6"] };
-/* sul telefono l'ufficio si scorre di lato e la vista segue chi sta lavorando */
+const OTHER = { officina:["Polizia dei contenuti","senza AI"], motore:["Sala render","GPT Image 2.6"] };
+/* sul telefono la bottega si scorre di lato e la vista segue chi sta lavorando */
 const scroller = $("scroller");
 let focusId = "regia", userPan = -1e9;
 ["touchstart","wheel","pointerdown"].forEach(ev => scroller.addEventListener(ev, () => { userPan = performance.now(); }, { passive:true }));
@@ -394,9 +482,62 @@ function refreshBoard(){
   $("b-ck").textContent = `${robots.filter(r => r.state === "ok").length} / ${robots.length}`;
 }
 
-/* ---------- azioni del flusso ---------- */
+/* ---------- l'ingresso e l'inizio della scena ---------- */
+const DOOR = [12.4, 14.35], DOOR_IN = [12.4, 13.2];
 const R = () => people.regia;
 const EXIT = [9.9, 6.15], CORR = 8.4;
+const DAV_IN = [14.5, 10.15];
+function entryPath(m){
+  const L = DOOR[0];
+  if (m.id === "davide") return [DOOR_IN, [L,10.15], DAV_IN, PEOPLE.davide.home];
+  if (m.id === "regia") return [DOOR_IN, [L,CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home];
+  if (m.id === "render") return [DOOR_IN, [L,CORR], [12.8,CORR], [12.8,6.3], [15.1,6.3], [15.1,4.4], [m.hx,4.4], [m.hx,m.hy]];
+  if (PEOPLE[m.id]) { const v = visitOf(m.id); return [DOOR_IN, [L,CORR], [v[0],CORR], v, PEOPLE[m.id].home]; }
+  return [DOOR_IN, [L,CORR], [12.8,CORR], [12.8,m.hy], [m.hx,m.hy]];
+}
+function enter(m, sp){ m.out = false; [m.x, m.y] = DOOR; m.sp = sp; return walk(m, entryPath(m)).then(() => { m.sp = 1; }); }
+const skipBtn = $("skip");
+async function intro(){
+  skipBtn.hidden = false;
+  setWho("davide");
+  log("La bottega è al buio: le stanze sono vuote", "s");
+  await waitVisible();
+  await sleep(3000);
+  world.lightT = 0; $("ov").classList.remove("dark");
+  log("Si accendono le luci, una lampada dopo l'altra", "s");
+  await sleep(1300);
+  log("Entra Davide e va alla sua scrivania", "s");
+  await enter(people.davide, 1.5);
+  log("Davide si siede", "s");
+  world.davLit = true; showDim(true);
+  await sleep(2000);
+  log("Entrano gli aiutanti in fila: Regia, uffici, Polizia dei contenuti, Sala render", "s");
+  const line = [..."regia ascolto scout stratega copy italiano ad".split(" ").map(id => people[id]), ...robots, renderBot];
+  const arrivals = [];
+  for (const m of line){ arrivals.push(enter(m, 1.8)); await sleep(230); }
+  await Promise.all(arrivals);
+  log("Tutti al loro posto", "s");
+  skipBtn.hidden = true;
+}
+/* stop verde: Davide chiede il set e il flusso aspetta il suo via */
+async function goStop(){
+  skipBtn.hidden = true;
+  setWho("davide");
+  world.davLit = true; showDim(true);
+  say(people.davide, STEPS[0].frase, 1e12, "go");
+  log(`Davide: «${STEPS[0].frase}»`, "go");
+  log("STOP verde · la bottega aspetta il via di Davide", "go");
+  const st = $("stamp"); st.className = "stamp go"; $("stamplab").textContent = "Via"; $("stampsub").textContent = "fai partire il set"; st.hidden = false;
+  await new Promise((res, rej) => { stampWait = { res, rej }; });
+  st.hidden = true; showDim(false); world.davLit = false;
+  say(people.davide, "Via!", 1500, "go"); log("Davide: «Via!»", "go");
+  await sleep(900);
+  setWho("regia"); say(R(), "Ricevuto: parto io", 1800); log("Regia: «Ricevuto: parto io»", "fr");
+  R().working = true; await sleep(1300); R().working = false;
+  log("Regia: richiesta ricevuta, si apre il set W49");
+}
+
+/* ---------- azioni del flusso ---------- */
 async function regiaTo(pt){ await walk(R(), [EXIT, [EXIT[0],CORR], [pt[0],CORR], pt]); }
 async function regiaHome(from){ await walk(R(), [[from[0],CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home]); }
 async function convoca(id, why){
@@ -430,7 +571,7 @@ async function apre(id, text, ms=2000){
   log(`${who.nome}: «${text}»`, "fr");
   await sleep(Math.min(ms, 1500));
 }
-async function work(id, text, ms=1700){ const who = id === "regia" ? R() : people[id]; who.working = true; say(who, text, ms); await sleep(ms); who.working = false; }
+async function work(id, text, ms=1700){ const who = id === "regia" ? R() : people[id]; who.working = true; say(who, text, ms); try { await sleep(ms); } finally { who.working = false; } }
 async function deliver(id, file){
   const p = people[id], v = visitOf(id), drop = [9.9, 6.7];
   p.carry = true; p.carryCol = p.col;
@@ -445,13 +586,14 @@ async function deliver(id, file){
 async function robot(id, text, logText){
   const r = robotById[id];
   setWho("officina");
+  world.police = true;
   r.state = "run"; say(r, text, 1500);
-  log(`Officina · ${r.nome}: ${logText || text}`, "rb");
+  log(`Polizia dei contenuti · ${r.nome}: ${logText || text}`, "rb");
   await sleep(1300);
   r.state = "ok"; refreshBoard();
   await sleep(250);
+  world.police = false;
 }
-const DAV_IN = [14.5, 10.15];
 async function toDavide(){ await walk(R(), [EXIT, [EXIT[0],CORR], [12.5,CORR], [12.5,10.15], DAV_IN]); }
 async function fromDavide(){ await walk(R(), [[12.5,10.15], [12.5,CORR], [EXIT[0],CORR], EXIT, PEOPLE.regia.home]); }
 async function askDavide(q, a){
@@ -473,8 +615,8 @@ async function davideStop(what, verdict, sub){
   say(R(), what, 2200);
   setWho("davide");
   world.davLit = true; showDim(true);
-  log(`STOP · l'ufficio aspetta Davide: ${what}`, "stop");
-  const st = $("stamp"); $("stampsub").textContent = sub; st.hidden = false;
+  log(`STOP · la bottega aspetta Davide: ${what}`, "stop");
+  const st = $("stamp"); st.className = "stamp"; $("stamplab").textContent = "Timbra"; $("stampsub").textContent = sub; st.hidden = false;
   const pr = new Promise((res, rej) => { stampWait = { res, rej }; });
   sleep(9000).then(() => doStamp(), () => {});
   await pr;
@@ -485,18 +627,16 @@ async function davideStop(what, verdict, sub){
   fromDavide().catch(() => {});
   await sleep(500);
 }
-function doStamp(){ if (stampWait){ const s = stampWait; stampWait = null; s.res(); } }
+function doStamp(){ if (stampWait){ const s = stampWait; stampWait = null; if (paused && !ended){ paused = false; syncPlay(); } s.res(); } }
 $("stamp").addEventListener("click", doStamp);
 
 /* ---------- i passi (dalla skill discovery) ---------- */
 const STEPS = [
-  { n:"1", f:"capire", t:"Richiesta", chi:"Davide", dav:true, frase:"Procedi con un refresh di 10 creative del progetto Nuance Black Friday di Pontoni",
-    cosa:"Tutto parte da una frase: cliente, progetto e numero di creative. Se manca qualcosa, la Regia lo chiede in un solo messaggio.", entra:"la richiesta di Davide", esce:"cliente · progetto · numero", sk:[],
-    run: async () => {
-      await apre("davide", STEPS[0].frase, 2600);
-      setWho("regia"); await toDavide();
-      say(R(), "ricevuto: Pontoni · Nuance Black Friday · 10", 1500); log("Regia: richiesta ricevuta, si apre il set W49");
-      await sleep(1100); fromDavide().catch(() => {}); await sleep(700);
+  { n:"1", f:"capire", t:"Richiesta e via", lungo:"Davide chiede il set e dà il via", chi:"Davide", dav:true, frase:"Procedi con un refresh di 10 creative del progetto Nuance Black Friday di Pontoni",
+    cosa:"Tutto parte da Davide. Chiede il set con cliente, progetto e numero di creative, poi la bottega aspetta il suo via. Se manca qualcosa, la Regia lo chiede in un solo messaggio.", entra:"la richiesta di Davide", esce:"cliente · progetto · numero · via", sk:[],
+    run: async (o) => {
+      if (o.intro) await intro();
+      await goStop();
     } },
   { n:"2", f:"capire", t:"Riprendere e capire", chi:"Regia", frase:"Dove eravamo rimasti su Nuance Black Friday?",
     cosa:"La Regia riprende dallo stato del set, studia cliente e progetto, rilegge la landing, raccoglie gli esiti del giro prima e scrive il brief completo: regole del cliente per prime, tipo di refresh, cosa colpire.", entra:"STATO.md · _cliente.md · _progetto.md · landing · registro", esce:"0-brief.md · landing-source.md · 0-esiti.md", sk:[],
@@ -536,17 +676,26 @@ const STEPS = [
       log("3.5 · Regia controlla la pesca: link veri, lunghezze varie, 2 che non sembrano ads");
     } },
   { n:"4", f:"decidere", t:"Stratega", chi:"Stratega", frase:"Stiamo preparando i contenuti su misura per te",
-    cosa:"Lo stratega parte dal brief e dal refresh precedente, consulta persone e angoli, e decide per ogni creativa persona, angolo, DIREZIONE (problema, soluzione o problema → soluzione) e il riferimento da cui prendere ispirazione.", entra:"brief · esiti · archivio · riferimenti", esce:"0-griglia.md · 12 colonne", sk:[],
+    cosa:"Lo stratega parte dal brief e dal refresh precedente, consulta persone e angoli, e decide per ogni creativa persona, angolo, DIREZIONE (problema, soluzione o problema → soluzione) e il riferimento da cui prendere ispirazione. La griglia prende forma sulla lavagna.", entra:"brief · esiti · archivio · riferimenti", esce:"0-griglia.md · 12 colonne", sk:[],
     run: async () => {
       await convoca("stratega");
       await apre("stratega", STEPS[3].frase);
-      await work("stratega", "4.1 · leggo il brief di Nuance Black Friday", 1300);
-      await work("stratega", "4.2 · studio il refresh precedente: W48", 1300);
+      world.wbTarget = 1; await work("stratega", "4.1 · leggo il brief di Nuance Black Friday", 1300);
+      world.wbTarget = 2; await work("stratega", "4.2 · studio il refresh precedente: W48", 1300);
       await read("stratega", [[3,"⭐ includi gli inconsapevoli"],[3,"⭐ livelli di consapevolezza"]]);
       log("4.3 · Stratega consulta persone e angoli di Nuance");
-      log("4.4 · voce dei clienti di Pontoni ancora fresca: Ascolto resta al suo posto", "s");
-      await work("stratega", "4.5 · un riferimento a creativa: ispirazione, parole ±30%", 1600);
-      await work("stratega", "4.6 · DIREZIONE: problema, soluzione o problema → soluzione", 1700);
+      const a = people.ascolto;
+      log("4.4 · Stratega chiede all'Ascolto se la voce dei clienti di Pontoni è ancora fresca", "s");
+      await walk(a, [visitOf("ascolto"), [4.1,CORR], [7.6,CORR], [7.6,10.2], GLOBE_SPOT]);
+      setWho("ascolto");
+      a.working = true; say(a, "4.4 · ascolto il mercato: la voce dei clienti è ancora fresca?", 2200, "", 38);
+      try { await sleep(2200); } finally { a.working = false; }
+      log("4.4 · Ascolto: voce dei clienti di Pontoni ancora fresca, nessuna ricerca nuova");
+      walk(a, [[7.6,10.2], [7.6,CORR], [4.1,CORR], visitOf("ascolto"), PEOPLE.ascolto.home]).catch(() => {});
+      setWho("stratega");
+      world.wbTarget = 4; await work("stratega", "4.5 · un riferimento a creativa: ispirazione, parole ±30%", 1700);
+      world.wbTarget = 5; await work("stratega", "4.6 · DIREZIONE: problema, soluzione o problema → soluzione", 1700);
+      world.wb = 5;
       await deliver("stratega", "0-griglia.md · 5 Foreplay + 5 libere");
     } },
   { n:"5", f:"decidere", t:"Cancelli", chi:"Regia e uno script", frase:"Controllo che tutto torni prima di scrivere",
@@ -570,8 +719,8 @@ const STEPS = [
       await work("copy", "6.6 · 3 testi a creativa · 6.8 anche le 5 libere", 1900);
       await deliver("copy", "2-copy.md · 2-copy-libere.md");
     } },
-  { n:"7", f:"scrivere", t:"Controlli testi", chi:"Script e controllo italiano", frase:"ATTENZIONE: Polizia dei contenuti al lavoro!",
-    cosa:"Gli script verificano promesse, segni da IA e parole vietate; il controllo italiano rilegge ogni riga. Sono la rete di sicurezza: se il copywriter ha lavorato dentro i confini, trovano poco.", entra:"2-copy.md · 2-copy-libere.md", esce:"testi puliti", sk:["anti-slop"],
+  { n:"7", f:"scrivere", t:"Controlli testi", chi:"Polizia dei contenuti e controllo italiano", frase:"ATTENZIONE: Polizia dei contenuti al lavoro!",
+    cosa:"La Polizia dei contenuti verifica promesse, segni da IA e parole vietate; il controllo italiano rilegge ogni riga. Sono la rete di sicurezza: se il copywriter ha lavorato dentro i confini, trovano poco.", entra:"2-copy.md · 2-copy-libere.md", esce:"testi puliti", sk:["anti-slop"],
     run: async () => {
       await apre("regia", STEPS[6].frase);
       await robot("valida", "promesse e segni da IA", "7.1 · ogni numero e ogni promessa trovati in landing-source.md");
@@ -610,7 +759,7 @@ const STEPS = [
       await deliver("ad", "concept-doc.md · 10 prompt");
       await robot("prompt", "prompt = testo validato", "10.3 · testo del prompt uguale al copy validato, OVVIA e ANCORA sulle libere");
     } },
-  { n:"11", f:"consegnare", t:"Produzione", chi:"Sala render e officina", frase:"Creatività in produzione",
+  { n:"11", f:"consegnare", t:"Produzione", chi:"Sala render e Polizia dei contenuti", frase:"Creatività in produzione",
     cosa:"Il set intero in un solo giro. Poi i controlli a macchina: testo letto con l'OCR, foto e logo reali, impaginazione. Una creativa che non passa non si rigenera: va a Davide con il motivo.", entra:"prompt validati · reference reali", esce:"10 PNG 1440×1800", sk:["design-gate"],
     run: async () => {
       await apre("regia", STEPS[10].frase);
@@ -655,25 +804,33 @@ const STEPS = [
 const FASE = { capire:"var(--capire)", decidere:"var(--decidere)", scrivere:"var(--scrivere)", disegnare:"var(--disegnare)", consegnare:"var(--consegnare)" };
 const ROBOT_STEP = { landing:"2", esiti:"2", abbina:"5", valida:"7", guard:"7", prompt:"10", ocr:"11", logo:"11", check:"11" };
 const idx = n => STEPS.findIndex(s => s.n === n);
+const titolo = s => s.lungo || s.t;
+$("n-passi").textContent = STEPS.length;
+$("n-dec").textContent = document.querySelectorAll("#card-dav li").length;
 
 /* ---------- regia del replay ---------- */
-function resetTo(i){
+function resetTo(i, intro){
   cancelAll();
-  for (const p of Object.values(people)){ [p.x,p.y] = p.home; p.carry = false; p.working = false; p.bubble = null; }
-  robots.forEach(r => { r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; });
-  world.archOpen = i > 0; world.boardFlash = 0; world.machineRun = false; world.davLit = false; showDim(false); $("stamp").hidden = true;
+  for (const p of Object.values(people)){ [p.x,p.y] = p.home; p.carry = false; p.working = false; p.bubble = null; p.out = intro; p.sp = 1; }
+  robots.forEach(r => { r.x = r.hx; r.y = r.hy; r.state = idx(ROBOT_STEP[r.id]) < i ? "ok" : "idle"; r.bubble = null; r.out = intro; r.sp = 1; });
+  renderBot.x = renderBot.hx; renderBot.y = renderBot.hy; renderBot.out = intro; renderBot.sp = 1;
+  world.archOpen = i > 0; world.boardFlash = 0; world.machineRun = false; world.davLit = false; world.police = false;
+  world.lit = !intro; world.lightT = -1;
+  $("ov").classList.toggle("dark", intro);
+  world.wb = world.wbTarget = (RM || i > idx("4")) ? 5 : 0;
+  showDim(false); $("stamp").hidden = true; skipBtn.hidden = !intro;
   world.frames = i > idx("11") ? 10 : 0;
   world.credits = world.engine === "higgsfield" ? world.frames * 3.5 : 0;
   refreshBoard();
 }
-async function play(from){
+async function play(from, opts = {}){
   ended = false;
-  resetTo(from);
+  resetTo(from, !!opts.intro);
   const my = RUN;
   for (let i = from; i < STEPS.length; i++){
     if (my !== RUN) return;
     setStep(i);
-    try { await STEPS[i].run(); } catch (e) { if (e === CANCEL || (e && e.cancel)) return; console.error(e); }
+    try { await STEPS[i].run(i === from ? opts : {}); } catch (e) { if (e === CANCEL || (e && e.cancel)) return; console.error(e); }
     if (my !== RUN) return;
     log(`Regia aggiorna lo stato del set: passo ${STEPS[i].n} fatto`, "s");
     try { await sleep(500); } catch (e) { return; }
@@ -681,7 +838,9 @@ async function play(from){
   ended = true; paused = true; syncPlay();
   log("Set consegnato. Premi Ricomincia per rivedere il giro.", "s");
 }
+/* un salto a un passo salta sempre l'inizio; il passo 1 porta allo stop verde con tutti al loro posto */
 function jumpTo(i){ paused = false; syncPlay(); play(i); }
+function fromTop(){ logEl.innerHTML = ""; paused = RM; syncPlay(); play(0, { intro:!RM }); }
 
 /* ---------- interfaccia ---------- */
 const tl = $("timeline");
@@ -690,18 +849,23 @@ STEPS.forEach((s,i) => {
   b.type = "button"; b.className = "chip" + (s.dav ? " dav" : "");
   b.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
   b.innerHTML = `<span class="cn">${s.n}</span><span class="ct">${s.t}</span>`;
-  b.setAttribute("aria-label", `Vai al passo ${s.n}: ${s.t}`);
+  b.setAttribute("aria-label", `Vai al passo ${s.n}: ${titolo(s)}`);
   b.addEventListener("click", () => jumpTo(i));
   tl.appendChild(b);
+});
+skipBtn.addEventListener("click", () => jumpTo(0));
+document.querySelectorAll(".go-step").forEach(b => {
+  b.setAttribute("aria-label", `Guarda il passo ${b.dataset.step} nella scena`);
+  b.addEventListener("click", () => { jumpTo(idx(b.dataset.step)); stage.scrollIntoView({ behavior: RM ? "auto" : "smooth", block:"center" }); });
 });
 let sideMode = "step";
 function setStep(i){
   curStep = i;
   [...tl.children].forEach((c,k) => { c.classList.toggle("on", k === i); c.classList.toggle("done", k < i); if (k === i) tl.scrollLeft = c.offsetLeft - tl.offsetLeft - tl.clientWidth/2 + c.clientWidth/2; });
   const s = STEPS[i];
-  $("b-step").textContent = s.n; $("b-stepn").textContent = s.t;
+  $("b-step").textContent = s.n; $("b-stepn").textContent = titolo(s);
   syncSkills(s);
-  log(`── Passo ${s.n} · ${s.t} · ${s.chi}`, "s");
+  log(s.lungo ? `── Passo ${s.n} · ${s.lungo}` : `── Passo ${s.n} · ${s.t} · ${s.chi}`, "s");
   (s.sk || []).forEach(k => log(`🧠 si accende la skill ${k}`, "bk"));
   if (sideMode === "step") renderStepCard();
 }
@@ -710,11 +874,11 @@ function renderStepCard(){
   sideMode = "step";
   const s = STEPS[curStep];
   side.style.setProperty("--c", s.dav ? "var(--davide)" : FASE[s.f]);
-  side.innerHTML = `<div class="eyebrow">Passo ${s.n} · ${s.f}</div><h2>${s.t}</h2><p class="role">${s.chi}</p>
+  side.innerHTML = `<div class="eyebrow">Passo ${s.n} · ${s.f}</div><h2>${titolo(s)}</h2><p class="role">${s.chi}</p>
     <p class="frase">«${s.frase}»</p>
     <p>${s.cosa}</p>
     <dl><dt>Skill</dt><dd>${["discovery", ...(s.sk || [])].map(k => "🧠 " + k).join(" · ")}</dd></dl><dl><dt>Entra</dt><dd>${s.entra}</dd><dt>Esce</dt><dd><code>${s.esce}</code></dd></dl>
-    <p class="foot">Clicca una scrivania o un operatore qui sotto per aprire la sua tessera.</p>`;
+    <p class="foot">Clicca una scrivania o una voce qui sotto per aprire la sua tessera.</p>`;
 }
 function openCard(id){
   const c = CARDS[id]; if (!c) return;
@@ -743,24 +907,25 @@ function syncSkills(s){
   SKILLS.forEach(k => { skBtn[k].classList.toggle("on", on.has(k)); skBtn[k].setAttribute("aria-pressed", String(on.has(k))); });
 }
 
-/* operatori (anche per tastiera e telefono) */
-const OPS = [["regia","Regia","#5ec4c8"],["ascolto","Ascolto","#6fa8dc"],["scout","Scout","#b892e6"],["stratega","Stratega","#9b7fd8"],["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"],["ad","Art director","#eba862"],["officina","Officina script","#7cc79c"],["motore","Sala render","#eba862"],["davide","Davide","#f07470"],["brain","Second brain","#b892e6"],["archivio","Cassetto Pontoni","#f07470"],["foreplay","Foreplay","#b892e6"]];
+/* tessere (anche per tastiera e telefono) */
+const OPS = [["regia","Regia","#5ec4c8"],["ascolto","Ascolto","#6fa8dc"],["scout","Scout","#b892e6"],["stratega","Stratega","#9b7fd8"],["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"],["ad","Art director","#eba862"],["officina","Polizia dei contenuti","#7cc79c"],["motore","Sala render","#eba862"],["davide","Davide","#f07470"],["brain","Second brain","#b892e6"],["archivio","Cassetto Pontoni","#f07470"],["foreplay","Foreplay","#b892e6"]];
 const opsEl = $("ops");
 OPS.forEach(([id,n,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op"; b.style.setProperty("--c", c); b.innerHTML = `<i></i>${n}`; b.addEventListener("click", () => openCard(id)); opsEl.appendChild(b); });
 
 /* etichette sul pavimento */
 const ov = $("ov");
 const pct = (p) => `left:${(p.x/W*100).toFixed(2)}%;top:${(p.y/H*100).toFixed(2)}%`;
+const LAB_AT = { stratega:P(6.0,12.75,4), copy:P(11.4,7.5,0), ad:P(11.55,4.25,30) };
 const LABELS = [
-  ["brain","Second brain",P(4.2,0.3,60),"#b892e6"],["archivio","Archivio clienti",P(8.1,0.4,46),"#f07470"],["officina","Officina script",P(10.9,1.7,24),"#7cc79c"],
+  ["brain","Second brain",P(4.2,0.3,60),"#b892e6"],["archivio","Archivio clienti",P(7.9,0.4,46),"#f07470"],["officina","Polizia<br>dei contenuti",P(11.7,0.15,60),"#7cc79c",true],
   ["motore","Sala render",P(15.6,1.0,62),"#eba862"],["davide","Davide",P(15.9,10.6,42),"#f07470"],["foreplay","Foreplay #validate",P(0,9.8,50),"#b892e6"],
   ["regia","Regia",P(8.3,6.9,36),"#5ec4c8"],
-  ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
+  ...["ascolto","scout","stratega","copy","italiano","ad"].map(id => [id, PEOPLE[id].nome, LAB_AT[id] || P(PEOPLE[id].home[0]+0.1, PEOPLE[id].home[1]+0.7, 30), PEOPLE[id].col]),
 ];
-LABELS.forEach(([id,t,p,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl"; b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
+LABELS.forEach(([id,t,p,c,two]) => { const b = document.createElement("button"); b.type = "button"; b.className = "zl" + (two ? " two" : ""); b.style.cssText = pct(p); b.style.setProperty("--c", c); b.innerHTML = `<i></i>${t}`; b.setAttribute("aria-label", "Tessera: " + t.replace("<br>"," ")); b.addEventListener("click", () => openCard(id)); ov.appendChild(b); });
 const mtagO = document.createElement("span"), mtagH = document.createElement("span");
 mtagO.className = "mtag"; mtagH.className = "mtag";
-mtagO.style.cssText = pct(P(14.35,1.25,44)); mtagH.style.cssText = pct(P(16.75,1.25,44));
+mtagO.style.cssText = pct(P(14.5,2.15,22)); mtagH.style.cssText = pct(P(16.8,2.15,22));
 ov.append(mtagO, mtagH);
 function syncEngine(){
   const hf = world.engine === "higgsfield";
@@ -775,7 +940,7 @@ document.querySelectorAll("[data-en]").forEach(b => b.addEventListener("click", 
   world.engine = b.dataset.en;
   if (world.engine === "openai") world.credits = 0; else world.credits = world.frames * 3.5;
   syncEngine();
-  log(world.engine === "higgsfield" ? "Cambio macchina: Higgsfield. Il resto dell'ufficio resta com'è." : "Cambio macchina: API OpenAI, come fino al 26/11. Il resto dell'ufficio resta com'è.", "mo");
+  log(world.engine === "higgsfield" ? "Cambio macchina: Higgsfield. Il resto della bottega resta com'è." : "Cambio macchina: API OpenAI, come fino al 26/11. Il resto della bottega resta com'è.", "mo");
   if (sideMode === "card") openCard("motore");
 }));
 
@@ -785,11 +950,13 @@ function syncBubbles(){
   const actors = [...Object.values(people), ...robots];
   for (const a of actors){
     let el = bubbleEls.get(a);
-    const live = a.bubble && a.bubble.until > NOW;
+    const live = a.bubble && a.bubble.until > NOW && !a.out;
     if (!live){ if (el){ el.remove(); bubbleEls.delete(a); } continue; }
-    if (!el){ el = document.createElement("div"); el.className = "bubble" + (a.id === "davide" ? " dav" : ""); ov.appendChild(el); bubbleEls.set(a, el); }
+    if (!el){ el = document.createElement("div"); ov.appendChild(el); bubbleEls.set(a, el); }
+    const cls = "bubble" + (a.bubble.cls ? " " + a.bubble.cls : (a.id === "davide" ? " dav" : ""));
+    if (el.className !== cls) el.className = cls;
     if (el.textContent !== a.bubble.text) el.textContent = a.bubble.text;
-    const p = P(a.x, a.y, a.nome && !a.cosa ? 24 : 16);
+    const p = P(a.x, a.y, a.bubble.z || (a.nome && !a.cosa ? 24 : 16));
     el.style.left = (p.x/W*100) + "%"; el.style.top = (p.y/H*100) + "%";
   }
 }
@@ -804,7 +971,7 @@ function showDim(on){
 const playBtn = $("play");
 function syncPlay(){ playBtn.textContent = paused ? (ended ? "Rivedi" : "Play") : "Pausa"; }
 playBtn.addEventListener("click", () => { if (ended){ jumpTo(0); return; } paused = !paused; syncPlay(); });
-$("restart").addEventListener("click", () => { logEl.innerHTML = ""; jumpTo(0); });
+$("restart").addEventListener("click", fromTop);
 document.querySelectorAll("[data-sp]").forEach(b => b.addEventListener("click", () => { speed = +b.dataset.sp; document.querySelectorAll("[data-sp]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
 
 /* ---------- disegno ---------- */
@@ -814,32 +981,48 @@ function zone(i,j){
   if (i >= 6 && i <= 10 && j >= 5 && j <= 8) return (i+j)%2 ? "#38456a" : "#344064";
   return (i+j)%2 ? "#5b4636" : "#554131";
 }
-function drawFloorWalls(){
-  g.fillStyle = "#141623"; g.fillRect(0,0,W,H);
-  // pareti
+function windowX(a,b){ /* finestra sulla parete sinistra */
+  faceX(0,a,b,18,46,"#1f2a4a"); faceX(0,a+0.06,b-0.06,20,44,"#18213d");
+  faceX(0,(a+b)/2-0.03,(a+b)/2+0.03,18,46,"#2b3050");
+  for (let k=0;k<5;k++){ const s = P(0, a+0.2+((k*0.37)%(b-a-0.3)), 24+((k*7)%18)); px(s.x,s.y,1,1,"#f6e7a8"); }
+}
+function windowY(a,b){ /* finestra sulla parete di fondo, alle spalle dell'art director */
+  faceY(a,b,0.001,18,48,"#3a4160"); faceY(a+0.06,b-0.06,0.002,20,46,"#18213d");
+  faceY((a+b)/2-0.03,(a+b)/2+0.03,0.003,20,46,"#3a4160"); faceY(a+0.06,b-0.06,0.003,32.5,33.5,"#3a4160");
+  for (let k=0;k<6;k++){ const s = P(a+0.18+((k*0.41)%(b-a-0.3)), 0, 23+((k*5)%20)); px(s.x,s.y,1,1,"#f6e7a8"); }
+  poly([P(a-0.05,0.02,17.5),P(b+0.05,0.02,17.5),P(b+0.05,0.18,17.5),P(a-0.05,0.18,17.5)],"#6d7396");
+}
+function foreplayCards(flash){
+  for (let k=0;k<10;k++){
+    const y0 = 8.65+(k%5)*0.48, z0 = 20+Math.floor(k/5)*12;
+    const lit = flash && Math.floor(NOW/220+k)%3 === 0;
+    faceX(0,y0,y0+0.34,z0,z0+9, lit ? "#fff6d6" : ["#e9e2d0","#cfe0f1","#f2d4d4","#d9ecd9","#e8dcf5"][k%5]);
+  }
+}
+/* sfondo fisso: pareti, finestre, pavimento, soglia e zerbino. Si disegna una volta sola. */
+const bg = document.createElement("canvas"); bg.width = W; bg.height = H;
+function buildBackground(){
+  G = bg.getContext("2d");
+  px(0,0,W,H,"#141623");
   faceX(0,0,14,0,58,"#2b3050"); faceY(0,18,0,0,58,"#333a5c");
   faceY(13,18,0,0,58,"#3a4160");
   poly([P(0,0,58),P(18,0,58),P(18,0,61),P(0,0,61)],"#4a5178");
   poly([P(0,0,58),P(0,14,58),P(0,14,61),P(0,0,61)],"#41476c");
-  // finestre di sera sulla parete sinistra
-  for (const [a,b] of [[1.2,3.0],[4.6,6.4]]){
-    faceX(0,a,b,18,46,"#1f2a4a"); faceX(0,a+0.06,b-0.06,20,44,"#18213d");
-    faceX(0,(a+b)/2-0.03,(a+b)/2+0.03,18,46,"#2b3050");
-    g.fillStyle = "#f6e7a8";
-    for (let k=0;k<5;k++){ const s = P(0, a+0.2+((k*0.37)%(b-a-0.3)), 24+((k*7)%18)); g.fillRect(Math.round(s.x),Math.round(s.y),1,1); }
-  }
-  const moon = P(0,5.9,40); g.fillStyle = "#f3e9c8"; g.fillRect(Math.round(moon.x)-2,Math.round(moon.y)-2,4,4);
-  // bacheca Foreplay
+  windowX(1.2,3.0); windowX(4.6,6.4);
+  windowY(10.55,12.45);
+  const moon = P(0,5.9,40); px(moon.x-2,moon.y-2,4,4,"#f3e9c8");
   faceX(0,8.4,11.2,16,46,"#8a6a45"); faceX(0,8.5,11.1,17,45,"#b48b5c");
-  for (let k=0;k<10;k++){
-    const y0 = 8.65+(k%5)*0.48, z0 = 20+Math.floor(k/5)*12;
-    const lit = world.boardFlash && Math.floor(NOW/220+k)%3 === 0;
-    faceX(0,y0,y0+0.34,z0,z0+9, lit ? "#fff6d6" : ["#e9e2d0","#cfe0f1","#f2d4d4","#d9ecd9","#e8dcf5"][k%5]);
-  }
-  // pavimento
+  foreplayCards(false);
   for (let i=0;i<18;i++) for (let j=0;j<14;j++) poly([P(i,j),P(i+1,j),P(i+1,j+1),P(i,j+1)], zone(i,j));
-  // orologio
-  const ck = P(11.2,0,44); g.fillStyle="#e8e2d2"; g.fillRect(Math.round(ck.x)-3,Math.round(ck.y)-3,7,7); g.fillStyle="#22253a"; g.fillRect(Math.round(ck.x),Math.round(ck.y)-2,1,3); g.fillRect(Math.round(ck.x),Math.round(ck.y),2,1);
+  const ck = P(12.85,0,50); px(ck.x-3,ck.y-3,7,7,"#e8e2d2"); px(ck.x,ck.y-2,1,3,"#22253a"); px(ck.x,ck.y,2,1,"#22253a");
+  for (let i=0;i<6;i++) drawShelf(i);
+  box(7.6,0.1,1.0,0.7,36,"#5b6a8a"); for (let r=0;r<3;r++) faceY(7.7,8.5,0.8,6+r*10,13+r*10,"#6d7ea3");
+  /* ingresso: soglia di pietra e zerbino */
+  box(11.75,13.72,1.3,0.3,2,"#9d9ca8");
+  for (let k=0;k<4;k++) poly([P(11.8+k*0.32,13.74,2),P(11.8+k*0.32+0.02,13.74,2),P(11.8+k*0.32+0.02,14.0,2),P(11.8+k*0.32,14.0,2)],"#8a8995");
+  box(12.0,12.95,0.8,0.62,1,"#7d3a33");
+  for (let k=0;k<3;k++) poly([P(12.06,13.08+k*0.17,1),P(12.74,13.08+k*0.17,1),P(12.74,13.13+k*0.17,1),P(12.06,13.13+k*0.17,1)],"#a14f45");
+  G = g;
 }
 function drawShelf(i){
   const s = SHELF(i), a = AREAS[i];
@@ -853,59 +1036,86 @@ function drawShelf(i){
     }
   }
 }
+/* sedia: dietro a chi guarda verso di noi, davanti a chi siede di spalle */
+function chairSeat(id){ const [hx,hy] = PEOPLE[id].home; box(hx-0.2,hy-0.18,0.4,0.36,5,"#3b3f58"); }
+function chairBack(id){ const [hx,hy] = PEOPLE[id].home, b = PEOPLE[id].back; box(hx-0.22, b ? hy+0.2 : hy-0.32, 0.44, 0.09, b ? 13 : 15, "#464b69"); }
+function monitorBack(mx,my,z,col,lit){ /* monitor visto da dietro: lo schermo guarda chi ci lavora */
+  box(mx+0.16,my+0.02,0.08,0.06,2,"#22253a",z);
+  box(mx,my,0.4,0.1,9,"#2c2f44",z+2);
+  poly([P(mx,my,z+11),P(mx+0.4,my,z+11),P(mx+0.4,my+0.1,z+11),P(mx,my+0.1,z+11)], lit ? col : "#3a3f5e");
+  if (lit){ poly([P(mx-0.1,my,z),P(mx+0.5,my,z),P(mx+0.5,my-0.5,z),P(mx-0.1,my-0.5,z)], "rgba(255,255,255,.10)"); }
+  const d = P(mx+0.2,my+0.1,z+7); px(d.x,d.y,1,1,lit ? col : "#4a4f6e");
+}
 function drawDesk(id){
-  const d = deskOf(id), p = people[id];
+  const d = deskOf(id), p = people[id], o = PEOPLE[id];
+  const lit = p.working && Math.floor(NOW/160)%2 === 0;
   box(d.x,d.y,d.w,d.d,d.h,"#a27a52");
-  box(d.x+0.08,d.y+0.7,0.1,0.08,d.h,"#6d5238"); box(d.x+d.w-0.18,d.y+0.7,0.1,0.08,d.h,"#6d5238");
-  // schermo
-  box(d.x+d.w-0.45,d.y+0.06,0.36,0.14,10,"#2c2f44",d.h);
-  faceY(d.x+d.w-0.42,d.x+d.w-0.12,d.y+0.2,d.h+2,d.h+9, p.working ? (Math.floor(NOW/160)%2 ? p.col : shade(p.col,1.2)) : "#3d4466");
-  // oggetto che lo riconosce
-  const o = PEOPLE[id].obj;
-  if (o === "cuffie"){ box(d.x+0.15,d.y+0.35,0.25,0.2,2,"#d9534f",d.h); }
-  if (o === "scatola"){ box(d.x+0.12,d.y+0.3,0.35,0.3,5,"#c9a36b",d.h); faceY(d.x+0.16,d.x+0.42,d.y+0.6,d.h+5,d.h+8,"#fff6d6"); }
-  if (o === "macchina"){ box(d.x+0.15,d.y+0.3,0.4,0.3,4,"#3a3f5e",d.h); box(d.x+0.2,d.y+0.22,0.3,0.06,6,"#f4efe2",d.h+2); }
-  if (o === "vocabolario"){ box(d.x+0.15,d.y+0.35,0.3,0.22,4,"#b8433f",d.h); }
-  if (o === "tavolo"){ box(d.x+0.1,d.y+0.25,0.55,0.4,1,"#fff3cf",d.h); }
+  box(d.x+0.08,d.y+d.d-0.1,0.1,0.08,d.h,"#6d5238"); box(d.x+d.w-0.18,d.y+d.d-0.1,0.1,0.08,d.h,"#6d5238");
+  if (o.back){
+    /* di spalle: vediamo lo schermo che guarda chi scrive */
+    box(d.x+d.w-0.55,d.y+0.06,0.42,0.12,10,"#2c2f44",d.h);
+    faceY(d.x+d.w-0.52,d.x+d.w-0.16,d.y+0.181,d.h+2,d.h+9, p.working ? (lit ? p.col : shade(p.col,1.2)) : "#3d4466");
+  } else if (!o.stand){
+    monitorBack(d.x+d.w-0.52, d.y+d.d-0.22, d.h, p.col, p.working);
+  }
+  if (o.obj === "cuffie"){ box(d.x+0.15,d.y+0.3,0.25,0.2,2,"#d9534f",d.h); }
+  if (o.obj === "scatola"){ box(d.x+0.12,d.y+0.25,0.35,0.3,5,"#c9a36b",d.h); faceY(d.x+0.16,d.x+0.42,d.y+0.55,d.h+5,d.h+8,"#fff6d6"); }
+  if (o.obj === "macchina"){ box(d.x+0.15,d.y+0.3,0.42,0.3,3,"#3a3f5e",d.h); box(d.x+0.22,d.y+0.24,0.28,0.06,5,"#f4efe2",d.h+2); }
+  if (o.obj === "vocabolario"){ box(d.x+0.15,d.y+0.25,0.3,0.22,4,"#b8433f",d.h); box(d.x+0.18,d.y+0.22,0.24,0.04,4,"#f4efe2",d.h); }
+  if (o.obj === "fogli"){ box(d.x+0.15,d.y+0.25,0.4,0.3,1,"#f4efe2",d.h); box(d.x+0.2,d.y+0.3,0.3,0.06,1,"#9b7fd8",d.h+1); }
+  if (o.obj === "tavolo"){ /* tavolo luminoso con le tavole dell'art director */
+    poly([P(d.x+0.08,d.y+0.08,d.h),P(d.x+d.w-0.08,d.y+0.08,d.h),P(d.x+d.w-0.08,d.y+d.d-0.08,d.h),P(d.x+0.08,d.y+d.d-0.08,d.h)], p.working ? (lit ? "#fff8dc" : "#ffeeb8") : "#f1e4c0");
+    box(d.x+0.18,d.y+0.18,0.36,0.28,0.5,"#eba862",d.h); box(d.x+0.65,d.y+0.3,0.4,0.3,0.5,"#9fc6e8",d.h); box(d.x+0.3,d.y+0.52,0.3,0.18,0.5,"#e47b74",d.h);
+  }
 }
 function drawPerson(p){
+  if (p.out) return;
   const s = P(p.x,p.y); const x = Math.round(s.x); let y = Math.round(s.y);
   const walking = p.path.length > 0, t = NOW/1000;
-  const bob = walking ? Math.floor(t*8)%2 : (p.working ? Math.floor(t*5)%2 : 0);
+  const atHome = Math.abs(p.x-p.home[0]) < 0.05 && Math.abs(p.y-p.home[1]) < 0.05;
+  const back = p.back && atHome && !walking;
+  const bob = walking ? Math.floor(t*8*(p.sp||1))%2 : (p.working ? Math.floor(t*5)%2 : 0);
   y -= bob;
-  g.fillStyle = "rgba(0,0,0,.28)"; g.fillRect(x-4,Math.round(s.y)-1,9,2);
-  const lg = walking ? Math.floor(t*8)%2 : 0;
-  g.fillStyle = "#2b2d42"; g.fillRect(x-3,y-4-(lg?1:0),2,4); g.fillRect(x+1,y-4-(lg?0:1),2,4);
-  g.fillStyle = p.shirt; g.fillRect(x-4,y-10,8,6);
-  g.fillStyle = shade(p.shirt,.78); g.fillRect(x-5,y-9,1,4); g.fillRect(x+4,y-9,1,4); g.fillRect(x-4,y-5,8,1);
-  g.fillStyle = p.skin; g.fillRect(x-3,y-16,6,6); g.fillRect(x-5,y-5,1,1); g.fillRect(x+4,y-5,1,1);
-  g.fillStyle = p.hair; g.fillRect(x-3,y-17,6,2); g.fillRect(x-3,y-15,1,2);
-  g.fillStyle = "#1c1c28"; g.fillRect(x-2,y-13,1,1); g.fillRect(x+1,y-13,1,1);
-  g.fillStyle = "#c9826a"; g.fillRect(x-1,y-11,2,1);
-  switch (p.acc){
-    case "headset": g.fillStyle="#22253a"; g.fillRect(x+3,y-15,1,3); g.fillRect(x+1,y-11,3,1); break;
-    case "headphones": g.fillStyle="#2b2d42"; g.fillRect(x-4,y-18,8,1); g.fillStyle="#d9534f"; g.fillRect(x-4,y-15,1,3); g.fillRect(x+3,y-15,1,3); break;
-    case "cap": g.fillStyle="#6c4fb0"; g.fillRect(x-3,y-18,6,2); g.fillRect(x+2,y-17,3,1); break;
-    case "tie": g.fillStyle="#c94f4f"; g.fillRect(x,y-10,1,4); break;
-    case "pencil": g.fillStyle="#f2c94c"; g.fillRect(x+3,y-19,1,4); break;
-    case "glasses": g.fillStyle="#1c1c28"; g.fillRect(x-3,y-13,6,1); g.fillStyle="#cfe8ff"; g.fillRect(x-2,y-13,1,1); g.fillRect(x+1,y-13,1,1); break;
-    case "beret": g.fillStyle="#d14d4d"; g.fillRect(x-4,y-18,7,2); g.fillRect(x-1,y-19,1,1); break;
-    case "hood": g.fillStyle=shade(p.shirt,.85); g.fillRect(x-4,y-16,1,6); g.fillRect(x+3,y-16,1,6); break;
+  px(x-4,Math.round(s.y)-1,9,2,"rgba(0,0,0,.28)");
+  const lg = walking ? Math.floor(t*8*(p.sp||1))%2 : 0;
+  px(x-3,y-4-(lg?1:0),2,4,"#2b2d42"); px(x+1,y-4-(lg?0:1),2,4,"#2b2d42");
+  px(x-4,y-10,8,6,p.shirt);
+  px(x-5,y-9,1,4,shade(p.shirt,.78)); px(x+4,y-9,1,4,shade(p.shirt,.78)); px(x-4,y-5,8,1,shade(p.shirt,.78));
+  if (back){
+    px(x-3,y-16,6,6,p.hair); px(x-3,y-17,6,1,p.hair); px(x-4,y-14,1,2,p.skin); px(x+3,y-14,1,2,p.skin);
+    if (p.acc === "pencil") px(x+3,y-19,1,4,"#f2c94c");
+    if (p.carry){ px(x-2,y-25,6,7,"#fffaf0"); }
+    return;
   }
-  if (p.carry){ g.fillStyle="#fffaf0"; g.fillRect(x-2,y-25,6,7); g.fillStyle=p.carryCol||"#999"; g.fillRect(x-1,y-23,4,1); g.fillRect(x-1,y-21,3,1); }
+  px(x-3,y-16,6,6,p.skin); px(x-5,y-5,1,1,p.skin); px(x+4,y-5,1,1,p.skin);
+  px(x-3,y-17,6,2,p.hair); px(x-3,y-15,1,2,p.hair);
+  px(x-2,y-13,1,1,"#1c1c28"); px(x+1,y-13,1,1,"#1c1c28");
+  px(x-1,y-11,2,1,"#c9826a");
+  switch (p.acc){
+    case "headset": px(x+3,y-15,1,3,"#22253a"); px(x+1,y-11,3,1,"#22253a"); break;
+    case "headphones": px(x-4,y-18,8,1,"#2b2d42"); px(x-4,y-15,1,3,"#d9534f"); px(x+3,y-15,1,3,"#d9534f"); break;
+    case "cap": px(x-3,y-18,6,2,"#6c4fb0"); px(x+2,y-17,3,1,"#6c4fb0"); break;
+    case "tie": px(x,y-10,1,4,"#c94f4f"); break;
+    case "pencil": px(x+3,y-19,1,4,"#f2c94c"); break;
+    case "glasses": px(x-3,y-13,6,1,"#1c1c28"); px(x-2,y-13,1,1,"#cfe8ff"); px(x+1,y-13,1,1,"#cfe8ff"); break;
+    case "beret": px(x-4,y-18,7,2,"#d14d4d"); px(x-1,y-19,1,1,"#d14d4d"); break;
+    case "hood": px(x-4,y-16,1,6,shade(p.shirt,.85)); px(x+3,y-16,1,6,shade(p.shirt,.85)); break;
+  }
+  if (p.carry){ px(x-2,y-25,6,7,"#fffaf0"); px(x-1,y-23,4,1,p.carryCol||"#999"); px(x-1,y-21,3,1,p.carryCol||"#999"); }
 }
 function drawRobot(r){
+  if (r.out) return;
   const s = P(r.x,r.y); const x = Math.round(s.x); let y = Math.round(s.y);
-  const run = r.state === "run";
+  const run = r.state === "run" || (r.path && r.path.length > 0 && Math.floor(NOW/120)%2 === 0);
   if (run) y -= Math.floor(NOW/120)%2;
-  g.fillStyle="rgba(0,0,0,.25)"; g.fillRect(x-3,Math.round(s.y)-1,7,2);
-  g.fillStyle="#8d93ad"; g.fillRect(x-3,y-7,6,6);
-  g.fillStyle="#b3b9d1"; g.fillRect(x-3,y-12,6,5);
-  g.fillStyle="#22253a"; g.fillRect(x-2,y-10,4,2);
-  g.fillStyle= run ? (Math.floor(NOW/150)%2 ? "#f2c94c" : "#fff2b0") : (r.state === "ok" ? "#7cc79c" : "#5b6078");
-  g.fillRect(x-2,y-10,1,1); g.fillRect(x+1,y-10,1,1);
-  g.fillStyle="#b3b9d1"; g.fillRect(x,y-14,1,2);
-  g.fillStyle= r.state === "ok" ? "#7cc79c" : (run ? "#f2c94c" : "#5b6078"); g.fillRect(x-1,y-15,2,1);
+  px(x-3,Math.round(s.y)-1,7,2,"rgba(0,0,0,.25)");
+  px(x-3,y-7,6,6,"#8d93ad");
+  px(x-3,y-12,6,5,"#b3b9d1");
+  px(x-2,y-10,4,2,"#22253a");
+  const eye = r.state === "run" ? (Math.floor(NOW/150)%2 ? "#f2c94c" : "#fff2b0") : (r.state === "ok" ? "#7cc79c" : (r.tint && world.machineRun ? r.tint : "#5b6078"));
+  px(x-2,y-10,1,1,eye); px(x+1,y-10,1,1,eye);
+  px(x,y-14,1,2,"#b3b9d1");
+  px(x-1,y-15,2,1, r.tint || (r.state === "ok" ? "#7cc79c" : (r.state === "run" ? "#f2c94c" : "#5b6078")));
 }
 function drawMachine(x, on, run, col){
   box(x,0.5,1.7,1.5,38, on ? "#4a5170" : "#3a3e52");
@@ -913,7 +1123,7 @@ function drawMachine(x, on, run, col){
   if (on){
     const t = Math.floor(NOW/(run ? 90 : 400));
     for (let k=0;k<5;k++){ const w = run ? ((t+k*3)%7)/7 : 0.4+((k*2)%3)/10; faceY(x+0.28,x+0.28+1.1*w,2.001,16+k*3,17.5+k*3, k%2 ? col : shade(col,1.25)); }
-    const led = P(x+1.55,2.0,35); g.fillStyle = run && Math.floor(NOW/200)%2 ? "#fff2b0" : col; g.fillRect(Math.round(led.x),Math.round(led.y),2,2);
+    const led = P(x+1.55,2.0,35); px(led.x,led.y,2,2, run && Math.floor(NOW/200)%2 ? "#fff2b0" : col);
   } else {
     faceY(x+0.6,x+1.1,2.001,22,24,"#2a2d3d");
   }
@@ -921,53 +1131,219 @@ function drawMachine(x, on, run, col){
 }
 function drawFrames(){
   for (let k=0;k<world.frames;k++){
-    const s = P(13.5+(k%5)*0.85, 3.2+Math.floor(k/5)*0.75, 0);
+    const s = P(13.5+(k%5)*0.8, 3.6+Math.floor(k/5)*0.7, 0);
     const x = Math.round(s.x), y = Math.round(s.y);
-    g.fillStyle="rgba(0,0,0,.3)"; g.fillRect(x-3,y-1,8,2);
-    g.fillStyle="#f6f1e4"; g.fillRect(x-3,y-11,7,10);
-    g.fillStyle= k < 5 ? "#b892e6" : "#5ec4c8"; g.fillRect(x-3,y-11,7,2);
-    g.fillStyle="#d8d2c2"; g.fillRect(x-2,y-7,5,1); g.fillRect(x-2,y-5,3,1);
+    px(x-3,y-1,8,2,"rgba(0,0,0,.3)");
+    px(x-3,y-11,7,10,"#f6f1e4");
+    px(x-3,y-11,7,2, k < 5 ? "#b892e6" : "#5ec4c8");
+    px(x-2,y-7,5,1,"#d8d2c2"); px(x-2,y-5,3,1,"#d8d2c2");
   }
 }
-function plant(x,y){ box(x,y,0.4,0.4,6,"#a0573f"); const s=P(x+0.2,y+0.2,12); g.fillStyle="#4f9a63"; g.fillRect(Math.round(s.x)-4,Math.round(s.y)-4,9,6); g.fillStyle="#6fbf7f"; g.fillRect(Math.round(s.x)-2,Math.round(s.y)-7,5,4); }
+function plant(x,y){ box(x,y,0.4,0.4,6,"#a0573f"); const s=P(x+0.2,y+0.2,12); px(s.x-4,s.y-4,9,6,"#4f9a63"); px(s.x-2,s.y-7,5,4,"#6fbf7f"); }
 
+/* paletti: rosso e blu intorno alla polizia, puntino giallo intorno alle macchine */
+const POLICE_POSTS = [8.95,9.45,9.95,10.45,10.95,11.45,11.95,12.45].map((x,k) => [x, 2.45, k%2 ? "#4d7dff" : "#ff4d5e"]);
+const RENDER_POSTS = [13.45,14.0,14.55,15.65,16.25,16.85,17.45].map(x => [x, 2.95, "#ffd84a"]);
+function post([x,y,cap]){ box(x-0.05,y-0.05,0.1,0.1,7,"#c3c6d4"); const c = P(x,y,8); px(c.x-1,c.y-1,2,2,cap); }
+const GLOWS = new Map();
+function glow(p, col, r, a){
+  const key = col + r; let c = GLOWS.get(key);
+  if (!c){ c = document.createElement("canvas"); c.width = c.height = 2*r; const x = c.getContext("2d"), gr = x.createRadialGradient(r,r,0,r,r,r); gr.addColorStop(0,col); gr.addColorStop(1,"rgba(0,0,0,0)"); x.fillStyle = gr; x.fillRect(0,0,2*r,2*r); GLOWS.set(key, c); }
+  G.globalAlpha = a; G.drawImage(c, Math.round(p.x-r), Math.round(p.y-r)); G.globalAlpha = 1;
+}
+function drawPoliceBench(){
+  box(9.0,1.2,3.6,0.8,12,"#6f7896"); faceY(9.1,12.5,2.0,2,8,"#565e7a");
+  /* due lampeggianti separati, su due paletti: uno rosso, uno blu, si alternano quando la polizia lavora */
+  const on = world.police, redOn = on && Math.floor(NOW/260)%2 === 0, blueOn = on && !redOn;
+  for (const [bx, col, lit, off] of [[9.1,"#ff4d5e",redOn,"#6a2a30"],[12.3,"#4d7dff",blueOn,"#28345a"]]){
+    box(bx+0.05,1.35,0.06,0.06,10,"#8d93ad",12);
+    box(bx,1.3,0.16,0.16,4, lit ? col : off, 22);
+    poly([P(bx,1.3,26),P(bx+0.16,1.3,26),P(bx+0.16,1.46,26),P(bx,1.46,26)], lit ? "#ffffff" : shade(off,1.3));
+    if (lit) glow(P(bx+0.08,1.38,24), col, 22, .55);
+  }
+}
+function drawPoliceStrip(){ /* striscia di LED rossi e blu sul pavimento: ferma e spenta finché la polizia non viene chiamata */
+  const on = world.police, ph = Math.floor(NOW/140);
+  for (let k=0;k<16;k++){
+    const xa = 8.85+k*0.24, red = k%2 === 0, bright = on && (k+ph)%2 === 0;
+    const c = on ? (bright ? (red ? "#ff5a68" : "#5a8aff") : (red ? "#a8364a" : "#3a55a8")) : (red ? "#4a2c36" : "#2c3452");
+    poly([P(xa,2.2,0.5),P(xa+0.15,2.2,0.5),P(xa+0.15,2.3,0.5),P(xa,2.3,0.5)], c);
+  }
+}
+function drawRenderStrip(){ /* nastro di LED gialli intorno alle macchine: scorre quando la produzione lavora */
+  const run = world.machineRun, ph = Math.floor(NOW/90);
+  const seg = (x0,y0,x1,y1,n,base) => { for (let k=0;k<n;k++){ const a = k/n, b = (k+0.55)/n;
+    const xa = x0+(x1-x0)*a, ya = y0+(y1-y0)*a, xb = x0+(x1-x0)*b, yb = y0+(y1-y0)*b, i = base+k;
+    const c = run ? ((i+ph)%4 < 2 ? "#ffe866" : "#9a7f26") : "#4f4529";
+    poly([P(xa,ya,0.5),P(xb,yb,0.5),P(xb+0.07,yb+0.07,0.5),P(xa+0.07,ya+0.07,0.5)], c); } };
+  seg(13.25,0.3,13.25,2.6,9,0); seg(13.25,2.6,17.85,2.6,18,9); seg(17.85,2.6,17.85,0.3,9,27);
+}
+/* lavagna dello stratega: la penna volante scrive la griglia, la scrittura resta nei passi dopo */
+const WB = { x0:4.4, x1:7.25, y:9.8, z0:12, z1:41 };
+const WB_COL = ["#6fa8dc","#b892e6","#f07470","#eba862","#7cc79c"];
+const WB_SEG = [[[0,.28],[.34,.62],[.7,.92]],[[0,.4],[.47,.8]],[[0,.22],[.28,.55],[.61,.74],[.8,1]],[[0,.5],[.57,.86]],[[0,.3],[.37,.66],[.72,.95]]];
+function drawWhiteboard(){
+  const { x0, x1, y, z0, z1 } = WB;
+  box(x0+0.06,y-0.25,0.08,0.5,1.5,"#5b3d24"); box(x1-0.14,y-0.25,0.08,0.5,1.5,"#5b3d24");
+  box(x0+0.07,y-0.04,0.06,0.06,z0,"#6d4a2c"); box(x1-0.13,y-0.04,0.06,0.06,z0,"#6d4a2c");
+  faceY(x0,x1,y,z0,z1,"#9a6b40");
+  poly([P(x0,y-0.07,z1),P(x1,y-0.07,z1),P(x1,y,z1),P(x0,y,z1)],"#c08a56");
+  faceY(x0+0.08,x1-0.08,y+0.002,z0+2,z1-2,"#eef1ee");
+  box(x0+0.3,y,x1-x0-0.6,0.12,1.5,"#7a5636",z0+0.5);
+  [["#d9534f",0.5],["#3d7fc8",0.75],["#4f9a63",1.0]].forEach(([c,o]) => box(x0+o,y+0.02,0.16,0.06,1,c,z0+2));
+  const tx0 = x0+0.22, tx1 = x1-0.2, L = tx1-tx0, T = 0.42;
+  const writing = world.wb < world.wbTarget && people.stratega.working && !RM;
+  let pen = null;
+  for (let k=0;k<5;k++){
+    const f = clamp(world.wb-k,0,1); if (!f) break;
+    const z = z1-6-k*4.6;
+    const tf = Math.min(1, f/0.3);
+    poly([P(tx0,y+0.003,z),P(tx0+T*tf,y+0.003,z),P(tx0+T*tf,y+0.003,z-2.4),P(tx0,y+0.003,z-2.4)], WB_COL[k]);
+    const sf = clamp((f-0.3)/0.7,0,1), end = tx0+T+0.1+(L-T-0.1)*sf;
+    for (const [a,b] of WB_SEG[k]){
+      const sa = tx0+T+0.1+(L-T-0.1)*a, sb = Math.min(end, tx0+T+0.1+(L-T-0.1)*b);
+      if (sa >= end) break;
+      poly([P(sa,y+0.003,z-0.5),P(sb,y+0.003,z-0.5),P(sb,y+0.003,z-1.8),P(sa,y+0.003,z-1.8)], "#3a3f5e");
+    }
+    if (f < 1) pen = { x: f < 0.3 ? tx0+T*tf : end, z };
+  }
+  if (writing && pen){
+    const pp = P(pen.x, y+0.05, pen.z+1), b = Math.floor(NOW/90)%2;
+    px(pp.x,pp.y-7-b,2,6,"#3d7fc8"); px(pp.x,pp.y-1-b,2,1,"#1d1f2e"); px(pp.x,pp.y-8-b,2,1,"#e8e2d2");
+    for (let s=0;s<3;s++){ const a = NOW/110 + s*2.1; px(pp.x+1+Math.round(Math.cos(a)*5), pp.y-5+Math.round(Math.sin(a*1.3)*4), 1, 1, s%2 ? "#fff6a0" : "#ffd24a"); }
+  } else {
+    box(x0+1.3,y+0.02,0.3,0.06,1,"#3d7fc8",z0+2);
+  }
+}
+/* mappamondo dell'ascolto del mercato: gira e si accende quando l'ascolto lavora */
+const GLOBE = { x:6.1, y:10.45 }, GLOBE_SPOT = [6.95, 10.2];
+const GM = []; for (let dy=-5; dy<=5; dy++) for (let dx=-5; dx<=5; dx++) if (dx*dx+dy*dy <= 27) GM.push([dx,dy]);
+const LAND = ["0001110000001100","0011111000011110","0111110000111111","0011100001111110","0001100000111100","0000110000011000","0000111000001100","0000011000000110","0000010000000100","0000000000000000","0000000000000000"];
+const GLIGHTS = [[3,-2,"#ff6b6b"],[7,1,"#ffd24a"],[11,-1,"#7ee08a"],[13,2,"#6fd3ff"],[5,3,"#d38bff"]];
+function drawGlobe(){
+  const on = people.ascolto.working;
+  if (on) drawGlobeNow(true); else spr("globe"+world.globeRot.toFixed(2), () => drawGlobeNow(false));
+}
+function drawGlobeNow(on){
+  box(GLOBE.x-0.13,GLOBE.y-0.13,0.26,0.26,2,"#5b3d24");
+  box(GLOBE.x-0.035,GLOBE.y-0.035,0.07,0.07,12,"#7a5636",2);
+  if (on) world.globeRot = NOW/130;
+  const c = P(GLOBE.x, GLOBE.y, 21), cx = Math.round(c.x) + (on ? Math.round(Math.sin(NOW/380)) : 0), cy = Math.round(c.y);
+  const rot = world.globeRot;
+  for (const [dx,dy] of GM){
+    const u = ((Math.floor(dx*1.2 + rot) % 16) + 16) % 16, land = LAND[dy+5][u] === "1";
+    let col = land ? (on ? "#6fbf7f" : "#34503e") : (on ? "#3d7fc8" : "#253a58");
+    if (dx >= 4 || dy >= 4) col = shade(col, .78);
+    px(cx+dx, cy+dy, 1, 1, col);
+  }
+  for (let dy=-5; dy<=5; dy++) px(cx+6, cy+dy, 1, 1, "#c9a86a");
+  px(cx-1,cy-6,3,1,"#c9a86a"); px(cx-1,cy+6,3,1,"#c9a86a");
+  if (on){
+    GLIGHTS.forEach(([u0,dy,col],k) => {
+      const dx = (((u0 - rot/1.2) % 16) + 16) % 16 - 8;
+      if (Math.abs(dx) > 4 || Math.floor(NOW/200+k)%3 === 0) return;
+      px(cx+Math.round(dx), cy+dy, 1, 1, col);
+      glow({ x:cx+dx, y:cy+dy }, col, 4, .55);
+    });
+  }
+}
+/* ingresso: due stipiti e architrave di pietra */
+function doorJamb(x){ box(x,13.74,0.16,0.26,34,"#a7a6b2"); box(x-0.03,13.71,0.22,0.32,2,"#8f8e9a"); }
+function doorLintel(){ box(11.66,13.7,1.48,0.33,5,"#b6b5c0",34); faceY(11.7,13.1,14.031,35,36,"#8f8e9a"); }
+/* luci: le lampade si accendono una dopo l'altra */
+const LAMPS = [[15.6,11.0],[11.6,11.9],[6.0,11.4],[2.6,9.6],[8.3,6.8],[11.2,5.0],[3.0,4.6],[4.2,1.6],[10.8,2.4],[15.6,2.6],[16.2,6.6]];
+const SCONCES = [["x",3.8,42,6],["x",12.6,38,3],["y",9.2,44,8],["y",15.2,48,9]];
+const lampOn = k => world.lit ? 1 : (world.lightT < 0 ? 0 : clamp((world.lightT - k*90)/220, 0, 1));
+function drawSconces(){
+  for (const [w,c,z,k] of SCONCES){
+    const p = w === "x" ? P(0,c,z) : P(c,0,z), on = lampOn(k);
+    px(p.x-1,p.y+2,3,2,"#3a3f5e"); px(p.x-1,p.y,3,2, on > 0.5 ? "#ffe7a3" : "#4a4f6e");
+    if (on > 0.5) glow({ x:p.x, y:p.y+1 }, "#ffe7a3", 10, .35*on);
+  }
+}
+const dk = document.createElement("canvas"); dk.width = W; dk.height = H; const dkg = dk.getContext("2d");
+function drawDark(){
+  if (world.lit) return;
+  const t = Math.max(0, world.lightT), fade = world.lightT < 0 ? 0 : clamp((t-650)/600, 0, 1);
+  dkg.globalCompositeOperation = "source-over"; dkg.clearRect(0,0,W,H);
+  dkg.fillStyle = `rgba(5,6,14,${(0.84*(1-fade)).toFixed(3)})`; dkg.fillRect(0,0,W,H);
+  if (world.lightT >= 0){
+    dkg.globalCompositeOperation = "destination-out";
+    LAMPS.forEach((l,k) => { const a = lampOn(k); if (!a) return; const p = P(l[0],l[1],8);
+      const gr = dkg.createRadialGradient(p.x,p.y,0,p.x,p.y,78); gr.addColorStop(0,`rgba(0,0,0,${a})`); gr.addColorStop(1,"rgba(0,0,0,0)");
+      dkg.fillStyle = gr; dkg.fillRect(p.x-78,p.y-78,156,156); });
+  }
+  g.drawImage(dk,0,0);
+}
+
+/* sprite: i mobili fermi si disegnano una volta e poi si copiano; dal vivo solo ciò che si muove o lavora */
+const SPR = new Map(), tmp = document.createElement("canvas"); tmp.width = W; tmp.height = H;
+const tg = tmp.getContext("2d", { willReadFrequently:true });
+function spr(key, fn){
+  let s = SPR.get(key);
+  if (!s){
+    tg.clearRect(0,0,W,H); G = tg; fn(); G = g;
+    const d = new Uint32Array(tg.getImageData(0,0,W,H).data.buffer);
+    let x0 = W, y0 = H, x1 = -1, y1 = -1;
+    for (let y=0;y<H;y++){ const o = y*W; for (let x=0;x<W;x++) if (d[o+x]){ if (x<x0) x0=x; if (x>x1) x1=x; if (y<y0) y0=y; if (y>y1) y1=y; } }
+    s = { c:null, x:x0, y:y0 };
+    if (x1 >= 0){ const c = document.createElement("canvas"); c.width = x1-x0+1; c.height = y1-y0+1; c.getContext("2d").drawImage(tmp,x0,y0,c.width,c.height,0,0,c.width,c.height); s.c = c; }
+    SPR.set(key, s);
+  }
+  if (s.c) g.drawImage(s.c, s.x, s.y);
+}
 function render(){
-  drawFloorWalls();
+  g.drawImage(bg,0,0);
+  if (world.boardFlash) foreplayCards(true);
+  if (world.lit) spr("sconces", drawSconces); else drawSconces();
+  if (world.machineRun) drawRenderStrip(); else spr("rstrip", drawRenderStrip);
+  if (world.police){ drawPoliceStrip(); } else spr("pstrip", drawPoliceStrip);
   const items = [];
   const add = (d, fn) => items.push({ d, fn });
-  for (let i=0;i<6;i++){ const s = SHELF(i); add(s.x+0.5+0.3, () => drawShelf(i)); }
-  add(8.1+0.5, () => { box(7.6,0.1,1.0,0.7,36,"#5b6a8a"); for (let r=0;r<3;r++) faceY(7.7,8.5,0.8,6+r*10,13+r*10,"#6d7ea3"); if (world.archOpen){ box(7.7,0.8,0.8,0.45,7,"#f07470",17); } });
-  add(10.75+1.6+0.6, () => { box(9.0,1.2,3.6,0.8,12,"#6f7896"); faceY(9.1,12.5,2.0,2,10,"#565e7a"); });
-  robots.forEach(r => add(r.x+r.y, () => drawRobot(r)));
+  if (world.archOpen) add(8.1+0.5, () => spr("drawer", () => box(7.7,0.8,0.8,0.45,7,"#f07470",17)));
+  add(11.0, () => world.police ? drawPoliceBench() : spr("bench", drawPoliceBench));
+  robots.forEach(r => add((r.y < 1.15 && r.x > 8.9 && r.x < 12.7) ? 5 : r.x+r.y, () => drawRobot(r)));
+  POLICE_POSTS.forEach((q,k) => add(q[0]+q[1], () => spr("pp"+k, () => post(q))));
   // sala render: pareti di vetro a segmenti
-  for (let j=0;j<5;j++) add(13+j+0.5-0.2, () => faceX(13,j,j+1,0,26,"rgba(150,190,230,.16)"));
-  for (const [a,b] of [[13,14.5],[15.7,18]]) for (let i=a;i<b;i+=1){ const e = Math.min(b,i+1); add(i+5+(e-i)/2+0.1, () => faceY(i,e,5,0,26,"rgba(150,190,230,.16)")); }
-  add(13.5+1.25+1.0, () => drawMachine(13.5, world.engine === "openai", world.machineRun && world.engine === "openai", "#9fb3d9"));
-  add(15.9+1.25+1.0, () => drawMachine(15.9, world.engine === "higgsfield", world.machineRun && world.engine === "higgsfield", "#eba862"));
-  add(18.5, drawFrames);
+  for (let j=0;j<5;j++) add(13+j+0.5-0.2, () => spr("gx"+j, () => faceX(13,j,j+1,0,26,"rgba(150,190,230,.16)")));
+  for (const [a,b] of [[13,14.5],[15.7,18]]) for (let i=a;i<b;i+=1){ const e = Math.min(b,i+1); add(i+5+(e-i)/2+0.1, () => spr("gy"+i, () => faceY(i,e,5,0,26,"rgba(150,190,230,.16)"))); }
+  const mach = (x, on, run, col) => run ? drawMachine(x, on, run, col) : spr(`m${x}${on}`, () => drawMachine(x, on, false, col));
+  add(13.5+1.25+1.0, () => mach(13.5, world.engine === "openai", world.machineRun && world.engine === "openai", "#9fb3d9"));
+  add(15.9+1.25+1.0, () => mach(15.9, world.engine === "higgsfield", world.machineRun && world.engine === "higgsfield", "#eba862"));
+  RENDER_POSTS.forEach((q,k) => add(q[0]+q[1], () => spr("rp"+k, () => post(q))));
+  if (world.frames) add(21.5, () => spr("fr"+world.frames, drawFrames));
+  add(renderBot.x+renderBot.y, () => drawRobot(Object.assign(renderBot, { state: world.machineRun ? "run" : (world.frames ? "ok" : "idle") })));
   // ufficio di Davide
-  for (let j=8;j<14;j+=1){ const a=j, b=j+1; if (b <= 9.6 || a >= 10.8) add(13+(a+b)/2-0.2, () => faceX(13,a,b,0,30,"rgba(240,116,112,.14)")); else { if (a < 9.6) add(13+(a+9.6)/2-0.2, () => faceX(13,a,9.6,0,30,"rgba(240,116,112,.14)")); if (b > 10.8) add(13+(10.8+b)/2-0.2, () => faceX(13,10.8,b,0,30,"rgba(240,116,112,.14)")); } }
-  for (let i=13;i<18;i++) add(i+0.5+8-0.3, () => faceY(i,i+1,8,0,30,"rgba(240,116,112,.14)"));
-  add(15.2+0.75+10.45+0.45, () => { box(15.2,10.45,1.5,0.9,14, world.davLit ? "#c98a5c" : "#a27a52"); box(16.3,10.55,0.36,0.14,10,"#2c2f44",14); box(15.4,10.8,0.3,0.25,4,"#f07470",14); });
+  for (let j=8;j<14;j+=1){ const a=j, b=j+1; const gl = (y0,y1) => add(13+(y0+y1)/2-0.2, () => spr("dg"+y0, () => faceX(13,y0,y1,0,30,"rgba(240,116,112,.14)")));
+    if (b <= 9.6 || a >= 10.8) gl(a,b); else { if (a < 9.6) gl(a,9.6); if (b > 10.8) gl(10.8,b); } }
+  for (let i=13;i<18;i++) add(i+0.5+8-0.3, () => spr("dh"+i, () => faceY(i,i+1,8,0,30,"rgba(240,116,112,.14)")));
+  add(15.85+10.2-0.3, () => spr("dchair", () => { box(15.65,9.72,0.4,0.36,5,"#3b3f58"); box(15.63,9.68,0.44,0.09,15,"#464b69"); }));
+  add(15.2+0.75+10.45+0.45, () => spr("ddesk"+world.davLit, () => { box(15.2,10.45,1.5,0.9,10, world.davLit ? "#c98a5c" : "#a27a52"); box(15.4,10.75,0.3,0.25,4,"#f07470",10); monitorBack(16.15,11.1,10,"#f07470",world.davLit); }));
   // regia
-  add(7.1+1.2+6.35+0.55, () => {
-    box(7.1,6.35,2.4,1.1,15,"#b58a5e");
-    for (let k=0;k<3;k++){ box(7.35+k*0.72,6.4,0.55,0.14,12,"#2c2f44",15); faceY(7.39+k*0.72,7.86+k*0.72,6.54,17,26, ["#5ec4c8","#b892e6","#eba862"][k]); }
+  add(8.2+6.15-0.3, () => spr("rchair", () => { chairSeat("regia"); chairBack("regia"); }));
+  add(7.1+1.2+6.35+0.55, () => spr("rdesk", () => {
+    box(7.1,6.35,2.4,1.1,10,"#b58a5e");
+    for (let k=0;k<3;k++) monitorBack(7.3+k*0.72, 7.15, 10, ["#5ec4c8","#b892e6","#eba862"][k], true);
+  }));
+  ["ascolto","scout","stratega","copy","italiano","ad"].forEach(id => {
+    const d = deskOf(id), o = PEOPLE[id], [hx,hy] = o.home;
+    add(d.x+d.w/2+d.y+d.d/2, () => people[id].working ? drawDesk(id) : spr("desk"+id, () => drawDesk(id)));
+    if (!o.stand){ add(hx+hy-0.35, () => spr("cs"+id, () => chairSeat(id))); add(o.back ? hx+hy+0.3 : hx+hy-0.4, () => spr("cb"+id, () => chairBack(id))); }
   });
-  ["ascolto","scout","stratega","copy","italiano","ad"].forEach(id => { const d = deskOf(id); add(d.x+d.w/2+d.y+d.d/2, () => drawDesk(id)); });
-  add(4.7+11.6+0.4, () => { box(4.7,11.5,0.12,0.9,30,"#e8e2d2"); faceY(4.72,4.8,12.4,14,28,"#f8f6f0"); });
-  add(0.8+13.0, () => plant(0.6,12.9)); add(12.3+7.1, () => plant(12.2,6.9)); add(17.4+13.4, () => plant(17.3,13.3));
+  add(WB.x0+WB.x1-WB.x0+WB.y-1.2, () => (world.wb < world.wbTarget && people.stratega.working && !RM) ? drawWhiteboard() : spr("wb"+world.wb.toFixed(3), drawWhiteboard));
+  add(GLOBE.x+GLOBE.y, drawGlobe);
+  add(11.9+13.85, () => spr("jl", () => doorJamb(11.66))); add(13.0+13.85, () => spr("jr", () => doorJamb(12.98))); add(12.4+13.95, () => spr("lin", doorLintel));
+  add(0.8+13.0, () => spr("pl1", () => plant(0.6,12.9))); add(17.4+13.4, () => spr("pl2", () => plant(17.3,13.3)));
   Object.values(people).forEach(p => add(p.x+p.y, () => drawPerson(p)));
   items.sort((a,b) => a.d - b.d).forEach(it => it.fn());
   // libri e fogli in volo
   for (const pt of particles){
     const t = pt.t, e = t < .5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
     const x = pt.from.x+(pt.to.x-pt.from.x)*e, y = pt.from.y+(pt.to.y-pt.from.y)*e - Math.sin(Math.PI*t)*34;
-    g.fillStyle = "rgba(0,0,0,.25)"; g.fillRect(Math.round(x)-3, Math.round(pt.from.y+(pt.to.y-pt.from.y)*e)+2, 6, 1);
-    g.fillStyle = pt.col; g.fillRect(Math.round(x)-3,Math.round(y)-3,7,5);
-    g.fillStyle = "#fbf7ee"; g.fillRect(Math.round(x)-2,Math.round(y)-2,5,1);
-    g.fillStyle = shade(pt.col,.6); g.fillRect(Math.round(x)-3,Math.round(y)-3,1,5);
+    px(x-3, pt.from.y+(pt.to.y-pt.from.y)*e+2, 6, 1, "rgba(0,0,0,.25)");
+    px(x-3,y-3,7,5,pt.col); px(x-2,y-2,5,1,"#fbf7ee"); px(x-3,y-3,1,5,shade(pt.col,.6));
   }
+  drawDark();
 }
 
 /* ---------- ciclo ---------- */
@@ -975,9 +1351,9 @@ function update(dt){
   if (paused) return;
   const k = dt*speed;
   if (waiters.length){ const done = []; waiters.forEach(w => { w.left -= k; if (w.left <= 0) done.push(w); }); waiters = waiters.filter(w => !done.includes(w)); done.forEach(w => w.res()); }
-  for (const p of Object.values(people)){
+  for (const p of MOVERS){
     if (!p.path.length) continue;
-    let step = k*0.0034;
+    let step = k*0.0034*(p.sp||1);
     while (step > 0 && p.path.length){
       const tg = p.path[0], dx = tg.x-p.x, dy = tg.y-p.y, dist = Math.hypot(dx,dy);
       if (dist <= step){ p.x = tg.x; p.y = tg.y; p.path.shift(); step -= dist; }
@@ -986,20 +1362,22 @@ function update(dt){
     if (!p.path.length && p.arr){ const a = p.arr; p.arr = null; a.res(); }
   }
   if (particles.length){ const done = []; particles.forEach(pt => { pt.t += k/850; if (pt.t >= 1) done.push(pt); }); particles = particles.filter(pt => !done.includes(pt)); done.forEach(pt => pt.res()); }
+  if (!world.lit && world.lightT >= 0){ world.lightT += k; if (world.lightT > 1300) world.lit = true; }
+  if (people.stratega.working && world.wb < world.wbTarget) world.wb = Math.min(world.wbTarget, world.wb + k/800);
 }
 let last = performance.now();
 function frame(t){
   const dt = Math.min(64, t-last); last = t;
   if (!paused) NOW += dt*speed;
   update(dt);
-  render();
-  syncBubbles();
-  follow();
+  if (stageVisible){ render(); syncBubbles(); follow(); }
   requestAnimationFrame(frame);
 }
+buildBackground();
 syncEngine(); syncPlay();
 renderStepCard();
-play(0);
+play(0, { intro:!RM });
+render();
 requestAnimationFrame(frame);
 })();
 </script>

@@ -340,10 +340,10 @@ const ROBOTS = [
   { id:"abbina", nome:"abbina-riferimenti.py", cosa:"abbina creativa e riferimento, motivando coi numeri" },
   { id:"valida", nome:"valida-copy.mjs + slop-lint.py", cosa:"promessa verificata sulla landing e segni da IA" },
   { id:"guard",  nome:"guardrail.py", cosa:"parole vietate del cliente" },
-  { id:"prompt", nome:"valida-prompt.mjs", cosa:"prompt validato: testo uguale al copy, OVVIA e ANCORA sulle libere" },
+  { id:"prompt", nome:"valida-prompt.mjs", cosa:"prompt validato: testo uguale al copy, senza errori morfologici, righe CORRETTEZZA e DESIGN (chiaro, concreto, converte), OVVIA e ANCORA sulle libere" },
   { id:"ocr",    nome:"controlla-testo.py", cosa:"legge il testo sull'immagine con l'OCR" },
   { id:"logo",   nome:"incolla-logo.py", cosa:"logo vero ed export 1440×1800" },
-  { id:"check",  nome:"controlla-logo + controlla-impaginazione", cosa:"grandezza del logo, corpo minimo, livelli, margini" },
+  { id:"check",  nome:"controlla-logo + controlla-impaginazione", cosa:"errori di design, di impaginazione: grandezza del logo, corpo minimo, livelli, margini" },
 ];
 /* back: siede di spalle, rivolto verso chi guida il reparto · stand: lavora in piedi */
 const PEOPLE = {
@@ -373,7 +373,7 @@ const CARDS = {
     rows:[["Modello","Claude Opus"],["Quando","Una volta per set, in una sola passata."],["Scrive","Tutti i testi del set: le 5 Foreplay e le 5 libere."],["Come","Prima i confini, poi l'OVVIA e 8 ingressi su angolo e direzione veri, poi 3 testi per creativa."],["Consegna","2-copy.md · 2-copy-libere.md con la riga IDEA VISIVA."],["Mai","Scegliere concept, font, colori o posizioni."]],
     improve:"Pontoni E1: testi più lunghi di quanto il riferimento regga. Su Nuance Plus W47 una fake story rifatta 3 volte." },
   italiano: { eyebrow:"Passo 7", c:"var(--scrivere)", nome:"Controllo dell'italiano", role:"Editor di lingua italiana",
-    rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post, Foreplay e libere."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, col motivo e la riscrittura."],["Mai","Giudicare il marketing."]],
+    rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post, Foreplay e libere."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, con la categoria (semantica, sintattica, morfologica, lessicale), il motivo e la riscrittura."],["Mai","Giudicare il marketing."]],
     improve:"Una ripetizione di suono («novità… novità») in un testo di Davide è passata senza segnalazione (Nuance Plus W47)." },
   ad: { eyebrow:"Passi 9 e 10 · capo del reparto creativo", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social: stile e contenuto insieme. Lavora in piedi al tavolo luminoso, davanti alla finestra.",
     rows:[["Modello","Claude Fable 5.1"],["Perché Fable","Con tanti refresh a settimana e il copy già validato da Davide, un prompt giusto al primo colpo fa meno rigenerazioni e risparmia crediti. Si misura col registro delle rigenerazioni."],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
@@ -723,14 +723,14 @@ const STEPS = [
       await deliver("copy", "2-copy.md · 2-copy-libere.md");
     } },
   { n:"7", f:"scrivere", t:"Controlli testi", chi:"Polizia dei contenuti e controllo italiano", frase:"ATTENZIONE: Polizia dei contenuti al lavoro!",
-    cosa:"La Polizia dei contenuti verifica promesse, segni da IA e parole vietate; il controllo italiano rilegge ogni riga. Sono la rete di sicurezza: se il copywriter ha lavorato dentro i confini, trovano poco.", entra:"2-copy.md · 2-copy-libere.md", esce:"testi puliti", sk:["anti-slop"],
+    cosa:"La Polizia dei contenuti verifica promesse, segni da IA e parole vietate; il controllo italiano rilegge ogni riga in 4 categorie: semantica, sintattica, morfologica, lessicale. Ogni testo che esce è semanticamente, sintatticamente, morfologicamente, lessicalmente corretto, per tutti i clienti. Sono la rete di sicurezza: se il copywriter ha lavorato dentro i confini, trovano poco.", entra:"2-copy.md · 2-copy-libere.md", esce:"testi puliti", sk:["anti-slop"],
     run: async () => {
       await apre("regia", STEPS[6].frase);
       await robot("valida", "promesse e segni da IA", "7.1 · ogni numero e ogni promessa trovati in landing-source.md");
       await robot("guard", "parole vietate Pontoni", "7.2 · fuori «prova gratuita», «30 giorni», «amplificatori»");
       await convoca("italiano");
-      await read("italiano", [[2,"🔒 controllo italiano, sempre"],[2,"🔒 ordine piano, mai dislocazioni"]]);
-      await work("italiano", "7.3 · si dice così?", 1500);
+      await read("italiano", [[2,"🔒 controllo italiano, sempre"],[2,"🔒 ordine piano, mai dislocazioni"],[2,"🔒 corretti e professionali, tutti i clienti"]]);
+      await work("italiano", "7.3 · si dice così? semantica · sintattica · morfologica · lessicale", 1700);
       await deliver("italiano", "verdetti riga per riga");
     } },
   { n:"8", f:"scrivere", t:"Validazione testi", chi:"Davide", dav:true, frase:"Human-in-the-loop: controllo con criterio i testi e il riferimento creativo validato",
@@ -754,16 +754,17 @@ const STEPS = [
       log("9 · 5 libere progettate: formati nativi diversi fra loro e dalle Foreplay");
     } },
   { n:"10", f:"disegnare", t:"Art director", chi:"Art director", frase:"Disegnando immagini d'impatto",
-    cosa:"Poi le 5 creative da Foreplay: prende la composizione dal riferimento e la rende nostra con impaginazione, colori e color correction, coerenti col messaggio. Ogni prompt arriva alla generazione già validato.", entra:"testi validati · riferimenti", esce:"concept-doc.md · prompt validati", sk:["design-gate"],
+    cosa:"Poi le 5 creative da Foreplay: prende la composizione dal riferimento e la rende nostra con impaginazione, colori e color correction, coerenti col messaggio. Ogni prompt arriva alla generazione già validato: semanticamente, sintatticamente, morfologicamente, lessicalmente corretto, con design professionali, non per forza difficili o complicati, ma ben chiari, concreti e che convertano.", entra:"testi validati · riferimenti", esce:"concept-doc.md · prompt validati", sk:["design-gate"],
     run: async () => {
       await apre("ad", STEPS[9].frase);
       await read("ad", [[4,"🔒 mai grazie, sempre sans"],[2,"logo PNG reale, mai disegnato"],["arch","Nuance Black Friday: senza logo"]]);
       await work("ad", "composizione dal riferimento, colori e color correction miei", 1900);
       await deliver("ad", "concept-doc.md · 10 prompt");
-      await robot("prompt", "prompt = testo validato", "10.3 · testo del prompt uguale al copy validato, OVVIA e ANCORA sulle libere");
+      await robot("prompt", "prompt corretto e professionale", "10.3 · testo uguale al copy validato · CORRETTEZZA: semantica, sintattica, morfologica, lessicale · DESIGN: chiaro, concreto, converte");
+      await work("italiano", "10.3 · controllo italiano sul testo dei prompt composti", 1400);
     } },
   { n:"11", f:"consegnare", t:"Produzione", chi:"Sala render e Polizia dei contenuti", frase:"Creatività in produzione",
-    cosa:"Il set intero in un solo giro. Poi i controlli a macchina: testo letto con l'OCR, foto e logo reali, impaginazione. Una creativa che non passa non si rigenera: va a Davide con il motivo.", entra:"prompt validati · reference reali", esce:"10 PNG 1440×1800", sk:["design-gate"],
+    cosa:"Il set intero in un solo giro. Poi i controlli a macchina: testo letto con l'OCR, foto e logo reali, impaginazione: nessun errore di design, di impaginazione. Una creativa che non passa non si rigenera: va a Davide con il motivo.", entra:"prompt validati · reference reali", esce:"10 PNG 1440×1800", sk:["design-gate"],
     run: async () => {
       await apre("regia", STEPS[10].frase);
       R().carry = true; R().carryCol = "#eba862";
@@ -785,7 +786,7 @@ const STEPS = [
       await robot("ocr", "OCR contro il testo", "11.2 · testo sull'immagine uguale al validato");
       log("11.2 · C07 da guardare: va a Davide col motivo, non si rigenera da sola", "stop");
       await robot("logo", "foto e logo reali", "11.3 · foto reali incollate, export 1440×1800");
-      await robot("check", "logo e impaginazione", "11.4 · Black Friday senza logo: AVVISO previsto · corpo minimo, livelli e margini OK");
+      await robot("check", "logo e impaginazione", "11.4 · errori di design, di impaginazione: nessuno · Black Friday senza logo: AVVISO previsto · corpo minimo, livelli e margini OK");
     } },
   { n:"12", f:"consegnare", t:"Consegna", chi:"Regia e Davide", frase:"Rinominando e consegnando il lavoro finito",
     cosa:"Nome inserzione e cartella del set. Davide valida in cartella e decide lui le rigenerazioni; prima di ognuna, una riga nel registro delle rigenerazioni con la causa: prompt, motore o gusto. Poi Canva, foglio dei testi, regole nuove e Drive del cliente.", entra:"il set finito", esce:"output/W49 · Canva · foglio testi · Drive", sk:[],

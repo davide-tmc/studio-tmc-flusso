@@ -290,6 +290,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <h3>Due Fable nel flusso</h3>
       <p>Lo <b>stratega</b> decide cosa colpire nel <b>passo 4</b>: persona, angolo e direzione, cioè problema, soluzione o problema con la sua soluzione.<button class="go-step" type="button" data-step="4">guardalo ▸</button></p>
       <p>L'<b>art director</b> decide com'è fatta ogni immagine nei <b>passi 9 e 10</b>. La direzione gli dà l'aura: il problema chiede una luce, la soluzione un'altra.<button class="go-step" type="button" data-step="10">guardalo ▸</button></p>
+      <p>Perché Fable sui prompt: un prompt giusto al primo colpo vuol dire meno rigenerazioni. Il registro delle rigenerazioni lo misura, set dopo set.</p>
     </div>
     <div class="card w4" style="--c:var(--capire)">
       <span class="ord">04</span>
@@ -366,7 +367,7 @@ const CARDS = {
     rows:[["Modello","Claude Opus"],["Quando","A ogni set, prima dello stratega."],["Riceve","Solo il numero di creative da Foreplay. Niente strategia, così pesca lontano."],["Consegna","0-riferimenti.md: le 5 ads più diverse fra loro, parole contate una per una."],["Guarda","Solo il design: lunghezza del testo, spazio, impaginazione, famiglia."],["Mai","Cercare per settore. Decidere quale riferimento va a quale creativa."]],
     improve:"Zero errori registrati: è la stanza più stabile." },
   stratega: { eyebrow:"Passo 4", c:"var(--decidere)", nome:"Stratega", role:"Head of strategy a risposta diretta. Scrive la griglia sulla lavagna della sua stanza.",
-    rows:[["Modello","Claude Fable"],["Quando","A ogni set, dopo lo scout."],["Riceve","Brief completo, esiti del giro prima, archivio, riferimenti già scelti, voce dei clienti."],["Decide","Persona, angolo e DIREZIONE di ogni creativa: problema, soluzione o problema → soluzione. E il riferimento da cui prendere ispirazione, con le parole ±30%."],["Consegna","0-griglia.md a 12 colonne, il contratto per tutti."],["Mai","Scrivere il copy, pescare riferimenti, scegliere la grafica."]],
+    rows:[["Modello","Claude Fable"],["Quando","A ogni set, dopo lo scout."],["Riceve","Brief completo, esiti del giro prima, archivio, riferimenti già scelti, voce dei clienti."],["Decide","Persona, angolo e DIREZIONE di ogni creativa: problema, soluzione o problema → soluzione. E il riferimento da cui prendere ispirazione, con le parole ±30%."],["Porta","Per ogni angle sceglie la porta d'ingresso fra le 8 del metodo di base: intenzione, dato mancante, costo dell'inerzia, calendario, decisione successiva, paura, falso dilemma, spesa laterale. Almeno 4 porte in un set. Dalla porta discende tutto il contenuto: scena, prova, offerta, CTA."],["Consegna","0-griglia.md a 12 colonne, il contratto per tutti."],["Mai","Scrivere il copy, pescare riferimenti, scegliere la grafica."]],
     improve:"Su Nuance Plus W47 ha proposto un angolo assente dalla landing («linee morbide e femminili»)." },
   copy: { eyebrow:"Passo 6 · reparto creativo", c:"var(--scrivere)", nome:"Copywriter", role:"Senior copywriter italiano a risposta diretta. Siede davanti all'art director, rivolto verso di lui.",
     rows:[["Modello","Claude Opus"],["Quando","Una volta per set, in una sola passata."],["Scrive","Tutti i testi del set: le 5 Foreplay e le 5 libere."],["Come","Prima i confini, poi l'OVVIA e 8 ingressi su angolo e direzione veri, poi 3 testi per creativa."],["Consegna","2-copy.md · 2-copy-libere.md con la riga IDEA VISIVA."],["Mai","Scegliere concept, font, colori o posizioni."]],
@@ -375,7 +376,7 @@ const CARDS = {
     rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post, Foreplay e libere."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, col motivo e la riscrittura."],["Mai","Giudicare il marketing."]],
     improve:"Una ripetizione di suono («novità… novità») in un testo di Davide è passata senza segnalazione (Nuance Plus W47)." },
   ad: { eyebrow:"Passi 9 e 10 · capo del reparto creativo", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social: stile e contenuto insieme. Lavora in piedi al tavolo luminoso, davanti alla finestra.",
-    rows:[["Modello","Claude Fable"],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
+    rows:[["Modello","Claude Fable 5.1"],["Perché Fable","Con tanti refresh a settimana e il copy già validato da Davide, un prompt giusto al primo colpo fa meno rigenerazioni e risparmia crediti. Si misura col registro delle rigenerazioni."],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
     improve:"Troppi elementi e livelli in una colonna stretta (EDPI W47). Colori cupi e testo bianco su fondo scuro (Musei W47)." },
   officina: { eyebrow:"Senza AI", c:"var(--scrivere)", nome:"Polizia dei contenuti", role:"Controlli a macchina: misurano in pochi secondi, a costo zero. Quando viene chiamata si accendono le sue luci rosse e blu.",
     rows:[["Chi","37 script Python e Node"],["Passi","2, 5, 7, 10, 11"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
@@ -676,7 +677,7 @@ const STEPS = [
       log("3.5 · Regia controlla la pesca: link veri, lunghezze varie, 2 che non sembrano ads");
     } },
   { n:"4", f:"decidere", t:"Stratega", chi:"Stratega", frase:"Stiamo preparando i contenuti su misura per te",
-    cosa:"Lo stratega parte dal brief e dal refresh precedente, consulta persone e angoli, e decide per ogni creativa persona, angolo, DIREZIONE (problema, soluzione o problema → soluzione) e il riferimento da cui prendere ispirazione. La griglia prende forma sulla lavagna.", entra:"brief · esiti · archivio · riferimenti", esce:"0-griglia.md · 12 colonne", sk:[],
+    cosa:"Lo stratega parte dal brief e dal refresh precedente, consulta persone e angoli, e decide per ogni creativa persona, angolo, PORTA D'INGRESSO (il momento in cui il lettore si riconosce, fra le 8 del metodo di base), DIREZIONE (problema, soluzione o problema → soluzione) e il riferimento da cui prendere ispirazione. Dalla porta discende tutto il contenuto della creativa. La griglia prende forma sulla lavagna.", entra:"brief · esiti · archivio · riferimenti", esce:"0-griglia.md · 12 colonne", sk:[],
     run: async () => {
       await convoca("stratega");
       await apre("stratega", STEPS[3].frase);
@@ -693,6 +694,8 @@ const STEPS = [
       log("4.4 · Ascolto: voce dei clienti di Pontoni ancora fresca, nessuna ricerca nuova");
       walk(a, [[7.6,10.2], [7.6,CORR], [4.1,CORR], visitOf("ascolto"), PEOPLE.ascolto.home]).catch(() => {});
       setWho("stratega");
+      await work("stratega", "4.4b · una porta d'ingresso per angle: almeno 4 porte nel set", 1700);
+      log("4.4b · porte scelte: calendario, costo dell'inerzia, paura, falso dilemma · dalla porta discende scena, prova, offerta e CTA");
       world.wbTarget = 4; await work("stratega", "4.5 · un riferimento a creativa: ispirazione, parole ±30%", 1700);
       world.wbTarget = 5; await work("stratega", "4.6 · DIREZIONE: problema, soluzione o problema → soluzione", 1700);
       world.wb = 5;
@@ -785,13 +788,15 @@ const STEPS = [
       await robot("check", "logo e impaginazione", "11.4 · Black Friday senza logo: AVVISO previsto · corpo minimo, livelli e margini OK");
     } },
   { n:"12", f:"consegnare", t:"Consegna", chi:"Regia e Davide", frase:"Rinominando e consegnando il lavoro finito",
-    cosa:"Nome inserzione e cartella del set. Davide valida in cartella e decide lui le rigenerazioni. Poi Canva, foglio dei testi, regole nuove e Drive del cliente.", entra:"il set finito", esce:"output/W49 · Canva · foglio testi · Drive", sk:[],
+    cosa:"Nome inserzione e cartella del set. Davide valida in cartella e decide lui le rigenerazioni; prima di ognuna, una riga nel registro delle rigenerazioni con la causa: prompt, motore o gusto. Poi Canva, foglio dei testi, regole nuove e Drive del cliente.", entra:"il set finito", esce:"output/W49 · Canva · foglio testi · Drive", sk:[],
     run: async () => {
       await apre("regia", STEPS[11].frase);
       await work("regia", "12.1 · W49 - Pontoni - Nuance Black Friday - Coppia - 3", 1800);
       log("12.1 · salvate in pontoni/meta-ads-nuance-audio-black-friday/output/W49/");
       await davideStop("Cartella output/W49", "validate · C07 da rifare in W49-v2", "verdetto in cartella");
       log("12.2 · Davide decide: si rifà solo C07, solo quello che non va, in W49-v2", "stop");
+      await work("regia", "12.2 · registro: C07 · causa? prompt, motore o gusto", 1600);
+      log("12.2 · _rigenerazioni.md: C07 · causa motore (lettere storte) · bilancio a fine set", "rb");
       await work("regia", "12.3 · su Canva le validate, così come sono", 1500);
       log("12.4 · testi approvati nel foglio «Testi creative - PONTONI», correzioni di Davide in memoria", "bk");
       await fly(P(15.85,10.2,20), P(SHELF(5).x+0.5,0.55,32), AREAS[5].col);

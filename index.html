@@ -1,6 +1,7 @@
 <!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex, nofollow"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
 <title>Studio TMC al lavoro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Simulazione in pixel art isometrica dello Studio TMC al lavoro: i 12 passi con cui nasce un set di Meta Ads, dalla richiesta alla consegna. Si guarda il replay, si salta da un passo all'altro e si aprono le tessere di ogni aiutante. Mostra chi fa cosa, in che ordine e perché. Detta anche flusso discovery o bottega.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Atkinson+Hyperlegible:wght@400;700&family=VT323&display=swap">
@@ -201,7 +202,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
       <div class="nums">
         <div class="num" style="--c:var(--consegnare)"><b id="n-passi">12</b><span>passi<br>del flusso</span></div>
         <div class="num" style="--c:var(--davide)"><b id="n-dec">4</b><span>decisioni<br>di Davide</span></div>
-        <div class="num" style="--c:var(--led)"><b>0</b><span>rigenerazioni<br>automatiche</span></div>
+        <div class="num" style="--c:var(--led)"><b>2</b><span>correzioni<br>al massimo</span></div>
       </div>
     </div>
     <div class="controls">
@@ -224,7 +225,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
     <div class="cell"><div class="k">Passo</div><div class="v" id="b-step">1</div><div class="n" id="b-stepn">Richiesta</div></div>
     <div class="cell"><div class="k">Al lavoro</div><div class="v" id="b-who">Regia</div><div class="n" id="b-whon">orchestratore</div></div>
     <div class="cell"><div class="k">Set</div><div class="v">10 creative</div><div class="n"><span class="dot" style="background:var(--decidere)"></span>5 Foreplay · <span class="dot" style="background:var(--consegnare)"></span>5 libere</div></div>
-    <div class="cell"><div class="k">Immagini</div><div class="v" id="b-img">0 / 10</div><div class="n">le rigenera solo Davide</div></div>
+    <div class="cell"><div class="k">Immagini</div><div class="v" id="b-img">0 / 10</div><div class="n">difetti: corretti prima di Davide</div></div>
     <div class="cell"><div class="k">Crediti</div><div class="v" id="b-cr">0</div><div class="n" id="b-crn">3,5 a creativa su Higgsfield</div></div>
     <div class="cell"><div class="k">Controlli a macchina</div><div class="v" id="b-ck">0 / 9</div><div class="n">senza AI, costo zero</div></div>
   </section>
@@ -282,7 +283,7 @@ code{font-family:var(--f-mono);font-size:16px;background:var(--panel2);padding:0
         <li><b>10 a set</b>: Davide dice il numero all'inizio.</li>
         <li><b>5 da Foreplay</b>: le 5 ads più diverse, pescate dallo scout nel <b>passo 3</b>.<button class="go-step" type="button" data-step="3">guardalo ▸</button></li>
         <li><b>5 libere</b>: immagine dell'art director senza riferimento, nel <b>passo 9</b>.<button class="go-step" type="button" data-step="9">guardalo ▸</button></li>
-        <li>Un solo giro di immagini nel <b>passo 11</b>, nessuna rigenerazione in autonomia.<button class="go-step" type="button" data-step="11">guardalo ▸</button></li>
+        <li>Un solo giro di immagini nel <b>passo 11</b>, poi si correggono solo i difetti oggettivi.<button class="go-step" type="button" data-step="11">guardalo ▸</button></li>
       </ul>
     </div>
     <div class="card w2" style="--c:var(--decidere)">
@@ -340,7 +341,7 @@ const ROBOTS = [
   { id:"abbina", nome:"abbina-riferimenti.py", cosa:"abbina creativa e riferimento, motivando coi numeri" },
   { id:"valida", nome:"valida-copy.mjs + slop-lint.py", cosa:"promessa verificata sulla landing e segni da IA" },
   { id:"guard",  nome:"guardrail.py", cosa:"parole vietate del cliente" },
-  { id:"prompt", nome:"valida-prompt.mjs", cosa:"prompt validato: testo uguale al copy, senza errori morfologici, righe CORRETTEZZA e DESIGN (chiaro, concreto, converte), OVVIA e ANCORA sulle libere" },
+  { id:"prompt", nome:"valida-prompt.mjs", cosa:"prompt validato: testo uguale al copy, senza errori morfologici, righe CORRETTEZZA e DESIGN (chiaro, concreto, converte), OVVIA e ANCORA sulle libere. Nella scena: ogni persona coi suoi vestiti, nessuno del colore del fondo" },
   { id:"ocr",    nome:"controlla-testo.py", cosa:"legge il testo sull'immagine con l'OCR" },
   { id:"logo",   nome:"incolla-logo.py", cosa:"logo vero ed export 1440×1800" },
   { id:"check",  nome:"controlla-logo + controlla-allineamento + controlla-impaginazione", cosa:"errori di design, di impaginazione: logo allineato alla CTA, grandezza del logo, corpo minimo, livelli, margini" },
@@ -358,7 +359,7 @@ const PEOPLE = {
 };
 const CARDS = {
   regia: { eyebrow:"Direzione di produzione", c:"var(--consegnare)", nome:"Regia", role:"Orchestratore: creative strategist lead e responsabile di produzione",
-    rows:[["Modello","Claude Opus"],["Passi","2, 5, 7, 11, 12"],["Quando","Sempre: parte al via di Davide, convoca, controlla e chiude."],["Riceve","La richiesta di Davide, la scheda del cliente, la landing, gli esiti."],["Consegna","Il brief completo, le convocazioni, i controlli dei prompt, il set finito col nome inserzione."],["Mai","Partire senza il via di Davide. Fare il lavoro degli altri aiutanti. Generare prima che Davide validi i testi. Rigenerare immagini da sola."],["Memoria","È l'unica a vederla intera."]],
+    rows:[["Modello","Claude Opus"],["Passi","2, 5, 7, 11, 12"],["Quando","Sempre: parte al via di Davide, convoca, controlla e chiude."],["Riceve","La richiesta di Davide, la scheda del cliente, la landing, gli esiti."],["Consegna","Il brief completo, le convocazioni, i controlli dei prompt, il set finito col nome inserzione."],["Mai","Partire senza il via di Davide. Fare il lavoro degli altri aiutanti. Generare prima che Davide validi i testi. Rifare immagini per gusto o toccare quelle che Davide ha già visto: da sola corregge solo i difetti oggettivi."],["Memoria","È l'unica a vederla intera."]],
     improve:"Su Nuance Plus W47 l'art director ha iniziato a lavorare prima che la Regia leggesse il PDF compilato da Davide: i testi validati passano dal ritorno del PDF prima di convocarlo." },
   ascolto: { eyebrow:"Passo 4, solo quando serve", c:"var(--capire)", nome:"Ascolto del mercato", role:"Ricercatore di mercato e social listening. Lavora accanto al mappamondo, nella stanza dello stratega.",
     rows:[["Modello","Claude Sonnet"],["Quando","Al primo set di una campagna, poi ogni due mesi circa o dopo due refresh senza vincenti. Negli altri set controlla che la voce dei clienti sia ancora fresca."],["Riceve","Brief, landing, documenti del cliente."],["Consegna","voce-dei-clienti.md: solo frasi vere, ognuna con la sua fonte."],["Mai","Riassumere a parole sue. Scrivere copy o strategia."],["Tetti","12 ricerche, 10 pagine: costa poco."]],
@@ -376,17 +377,20 @@ const CARDS = {
     rows:[["Modello","Claude Sonnet"],["Quando","Su ogni testo, prima che Davide lo veda."],["Riceve","Le stringhe che vanno sull'immagine e nel post, Foreplay e libere."],["Consegna","Un verdetto per riga: OK oppure SBAGLIATA, con la categoria (semantica, sintattica, morfologica, lessicale), il motivo e la riscrittura."],["Mai","Giudicare il marketing."]],
     improve:"Una ripetizione di suono («novità… novità») in un testo di Davide è passata senza segnalazione (Nuance Plus W47)." },
   ad: { eyebrow:"Passi 9 e 10 · capo del reparto creativo", c:"var(--disegnare)", nome:"Art director", role:"Senior art director social: stile e contenuto insieme. Lavora in piedi al tavolo luminoso, davanti alla finestra.",
-    rows:[["Modello","Claude Fable 5.1"],["Perché Fable","Con tanti refresh a settimana e il copy già validato da Davide, un prompt giusto al primo colpo fa meno rigenerazioni e risparmia crediti. Si misura col registro delle rigenerazioni."],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
+    rows:[["Modello","Claude Fable 5.1"],["Perché Fable","Con tanti refresh a settimana e il copy già validato da Davide, un prompt giusto al primo colpo fa meno rigenerazioni e risparmia crediti. Si misura col registro delle rigenerazioni."],["Quando","Solo dopo che Davide ha validato i testi. Una chiamata: prima le libere, poi le Foreplay."],["Libere","Nessun riferimento: OVVIA + 8 ingressi sull'immagine, ancorati ad angolo, direzione e prodotto."],["Foreplay","Prende la composizione dal riferimento e la rende nostra: impaginazione, colori, color correction."],["Aura","La direzione gli dà il tono: il problema chiede una luce, la soluzione un'altra."],["Persone","Le descrive una per una: capo, tessuto, colore, espressione, sguardo e posa. Vestiti diversi fra loro e diversi dal fondo."],["Mai","Toccare le parole validate. Mandare in generazione un prompt non validato."]],
     improve:"Troppi elementi e livelli in una colonna stretta (EDPI W47). Colori cupi e testo bianco su fondo scuro (Musei W47)." },
   officina: { eyebrow:"Senza AI", c:"var(--scrivere)", nome:"Polizia dei contenuti", role:"Controlli a macchina: misurano in pochi secondi, a costo zero. Quando viene chiamata si accendono le sue luci rosse e blu.",
     rows:[["Chi","37 script Python e Node"],["Passi","2, 5, 7, 10, 11"],["Consegna","OK, AVVISO o NON PASSA, con i numeri."],["Mai","Giudicare il gusto: resta a Davide."]],
     list: ROBOTS.map(r => `<code>${r.nome}</code> ${r.cosa}`),
     improve:"Con «cut out» nel prompt il motore ha restituito PNG trasparenti e l'OCR non leggeva il testo (Nuance BF W48). Regola: un errore misurabile diventa uno script già alla prima volta." },
+  occhio: { eyebrow:"Passo 11, due volte", c:"var(--disegnare)", nome:"Controllo immagine", role:"Guarda ogni immagine ingrandita, a piena risoluzione. Non ha scritto il prompt e non lo riceve, così vede quello che c'è davvero.",
+    rows:[["Modello","Claude Sonnet"],["Quando","Sulla scena appena generata, prima di montare testi e logo, e di nuovo sulla creativa finita."],["Guarda","10 voci: vestiti, volti, mani, oggetti, colori, luogo, testo e immagine, originali, regole del cliente, errori già fatti."],["Consegna","PASSA o NON PASSA: il difetto, il punto esatto, la correzione."],["Se non passa","Si scrive l'errore nel registro, si riscrive il prompt e si rifà solo quella cosa. Massimo 2 volte, poi va a Davide con «da guardare»."],["Mai","Giudicare il gusto. Nel dubbio segnala e decide Davide."]],
+    improve:"Nasce da un errore vero: giacche quasi uguali e verdi come il muro, arrivate fino a Davide." },
   motore: { eyebrow:"Passo 11", c:"var(--disegnare)", nome:"Sala render", role:"GPT Image 2.6 · 1536×1920 · qualità xhigh. Il nastro di LED gialli scorre quando la produzione lavora.",
-    rows:[["Oggi","Higgsfield via MCP: 3,5 crediti a creativa, lotti fino a 12 in parallelo."],["Prima","API OpenAI, fino al 26/11/2026."],["Riceve","Solo prompt già validati e le reference reali."],["Consegna","Il set intero, in un solo giro."],["Mai","Rigenerare da sola: le rigenerazioni le decide Davide. Qualità media."]],
+    rows:[["Oggi","Higgsfield via MCP: 3,5 crediti a creativa, lotti fino a 12 in parallelo."],["Prima","API OpenAI, fino al 26/11/2026."],["Riceve","Solo prompt già validati e le reference reali."],["Consegna","Il set intero, in un solo giro. Poi solo le correzioni dei difetti, una cosa alla volta."],["Mai","Rifare una scena da zero o per gusto: lo decide Davide. Qualità media."]],
     improve:"Su Higgsfield mancano ancora i ritocchi a riquadro (markup e complexity): si prova la maschera." },
   davide: { eyebrow:"Chi decide", c:"var(--davide)", nome:"Davide", role:"Direttore creativo",
-    rows:[["Passi","1 (richiesta e via), 2 (esiti), 8 e 12 (stop)"],["Riceve","Il PDF dei testi diviso in due e la cartella del set finito."],["Consegna","Il via, poi ✓, ✗ o la sua riscrittura. Le rigenerazioni le decide solo lui."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
+    rows:[["Passi","1 (richiesta e via), 2 (esiti), 8 e 12 (stop)"],["Riceve","Il PDF dei testi diviso in due e la cartella del set finito."],["Consegna","Il via, poi ✓, ✗ o la sua riscrittura. Gusto, scene nuove e immagini già viste: decide solo lui."],["Poi","Le sue parole diventano regole: memoria, scheda cliente o script."]],
     improve:"Fa partire il set e lo ferma due volte: tutto il resto lo fanno gli aiutanti." },
   brain: { eyebrow:"Second brain", c:"var(--decidere)", nome:"La memoria", role:"Oltre 230 file in 6 aree. Ogni file tiene solo la regola attuale; le 🔒 non si cancellano mai.",
     list: AREAS.map(a => `<b style="color:${a.col}">${a.nome}</b> · ${a.n}. ${a.cosa} <span style="color:var(--muted)">Legge: ${a.chi}.</span>`),
@@ -461,7 +465,7 @@ function log(text, cls=""){
 }
 function say(who, text, ms=1800, cls="", z=0){ who.bubble = { text, until: NOW + ms, cls, z }; }
 const $ = id => document.getElementById(id);
-const OTHER = { officina:["Polizia dei contenuti","senza AI"], motore:["Sala render","GPT Image 2.6"] };
+const OTHER = { officina:["Polizia dei contenuti","senza AI"], motore:["Sala render","GPT Image 2.6"], occhio:["Controllo immagine","Sonnet"] };
 /* sul telefono la bottega si scorre di lato e la vista segue chi sta lavorando */
 const scroller = $("scroller");
 let focusId = "regia", userPan = -1e9;
@@ -470,7 +474,7 @@ function follow(){
   const max = scroller.scrollWidth - scroller.clientWidth;
   if (max <= 2 || performance.now() - userPan < 4000) return;
   const a = people[focusId];
-  const p = a ? P(a.x, a.y, 16) : focusId === "officina" ? P(10.9,1.7) : focusId === "motore" ? P(15.6,1.0) : P(8.2,6.2);
+  const p = a ? P(a.x, a.y, 16) : focusId === "officina" ? P(10.9,1.7) : (focusId === "motore" || focusId === "occhio") ? P(15.6,1.0) : P(8.2,6.2);
   const target = Math.max(0, Math.min(max, p.x / W * scroller.scrollWidth - scroller.clientWidth / 2));
   const d = target - scroller.scrollLeft;
   if (Math.abs(d) > 1) scroller.scrollLeft += RM ? d : d * 0.08;
@@ -754,17 +758,17 @@ const STEPS = [
       log("9 · 5 libere progettate: formati nativi diversi fra loro e dalle Foreplay");
     } },
   { n:"10", f:"disegnare", t:"Art director", chi:"Art director", frase:"Disegnando immagini d'impatto",
-    cosa:"Poi le 5 creative da Foreplay: prende la composizione dal riferimento e la rende nostra con impaginazione, colori e color correction, coerenti col messaggio. Ogni prompt arriva alla generazione già validato: semanticamente, sintatticamente, morfologicamente, lessicalmente corretto, con design professionali, non per forza difficili o complicati, ma ben chiari, concreti e che convertano.", entra:"testi validati · riferimenti", esce:"concept-doc.md · prompt validati", sk:["design-gate"],
+    cosa:"Poi le 5 creative da Foreplay: prende la composizione dal riferimento e la rende nostra con impaginazione, colori e color correction, coerenti col messaggio. Ogni prompt arriva alla generazione già validato: semanticamente, sintatticamente, morfologicamente, lessicalmente corretto, con design professionali, non per forza difficili o complicati, ma ben chiari, concreti e che convertano. Se nella scena ci sono persone, il prompt le descrive una per una: vestiti diversi fra loro e diversi dal fondo, espressioni diverse.", entra:"testi validati · riferimenti", esce:"concept-doc.md · prompt validati", sk:["design-gate"],
     run: async () => {
       await apre("ad", STEPS[9].frase);
       await read("ad", [[4,"🔒 mai grazie, sempre sans"],[2,"logo PNG reale, mai disegnato"],["arch","Nuance Black Friday: senza logo"]]);
       await work("ad", "composizione dal riferimento, colori e color correction miei", 1900);
       await deliver("ad", "concept-doc.md · 10 prompt");
-      await robot("prompt", "prompt corretto e professionale", "10.3 · testo uguale al copy validato · CORRETTEZZA: semantica, sintattica, morfologica, lessicale · DESIGN: chiaro, concreto, converte");
+      await robot("prompt", "prompt corretto e professionale", "10.3 · testo uguale al copy validato · CORRETTEZZA: semantica, sintattica, morfologica, lessicale · DESIGN: chiaro, concreto, converte · SCENA: vestiti diversi, nessuno del colore del fondo");
       await work("italiano", "10.3 · controllo italiano sul testo dei prompt composti", 1400);
     } },
-  { n:"11", f:"consegnare", t:"Produzione", chi:"Sala render e Polizia dei contenuti", frase:"Creatività in produzione",
-    cosa:"Il set intero in un solo giro. Poi i controlli a macchina: testo letto con l'OCR, foto e logo reali, impaginazione: nessun errore di design, di impaginazione. Una creativa che non passa non si rigenera: va a Davide con il motivo.", entra:"prompt validati · reference reali", esce:"10 PNG 1440×1800", sk:["design-gate"],
+  { n:"11", f:"consegnare", t:"Produzione", chi:"Sala render, controllo immagine e Polizia dei contenuti", frase:"Creatività in produzione",
+    cosa:"Il set intero in un solo giro. Poi il controllo immagine guarda ogni scena ingrandita. Se trova un difetto oggettivo si corregge solo quello, massimo 2 volte, prima che Davide veda il set. Seguono i controlli a macchina: testo letto con l'OCR, foto e logo reali, impaginazione. Alla fine un secondo sguardo sulla creativa finita. Gusto e scene nuove restano a Davide.", entra:"prompt validati · reference reali", esce:"10 PNG 1440×1800", sk:["design-gate"],
     run: async () => {
       await apre("regia", STEPS[10].frase);
       R().carry = true; R().carryCol = "#eba862";
@@ -783,21 +787,34 @@ const STEPS = [
       }
       world.machineRun = false;
       walk(R(), [[15.1,6.15], EXIT, PEOPLE.regia.home]).catch(() => {});
+      setWho("occhio");
+      log("11.1b · Controllo immagine: 10 scene guardate a piena risoluzione, 10 voci ciascuna", "fr");
+      await work("regia", "11.1b · controllo immagine: vestiti, volti, mani, oggetti", 1900);
+      log("11.1b · C04 NON PASSA: giacca dello stesso colore del muro", "stop");
+      await work("regia", "11.1c · C04: errore nel registro, prompt riscritto", 1700);
+      setWho("motore"); world.machineRun = true;
+      log("11.1c · C04: si rifà solo la giacca, il resto resta identico · correzione 1 di 2", "mo");
+      await sleep(1500);
+      world.machineRun = false;
+      setWho("occhio"); log("11.1b · C04 riguardata: PASSA", "fr");
+      await sleep(700);
       await robot("ocr", "OCR contro il testo", "11.2 · testo sull'immagine uguale al validato");
-      log("11.2 · C07 da guardare: va a Davide col motivo, non si rigenera da sola", "stop");
       await robot("logo", "foto e logo reali", "11.3 · foto reali incollate, export 1440×1800");
       await robot("check", "logo e impaginazione", "11.4 · errori di design, di impaginazione: nessuno · logo sulla riga della CTA · Black Friday senza logo: AVVISO previsto · corpo minimo, livelli e margini OK");
+      setWho("occhio");
+      await work("regia", "11.5 · secondo sguardo sulla creativa finita", 1700);
+      log("11.5 · Controllo immagine: 10 su 10 PASSA, il set può andare a Davide", "fr");
     } },
   { n:"12", f:"consegnare", t:"Consegna", chi:"Regia e Davide", frase:"Rinominando e consegnando il lavoro finito",
-    cosa:"Nome inserzione e cartella del set. Davide valida in cartella e decide lui le rigenerazioni; prima di ognuna, una riga nel registro delle rigenerazioni con la causa: prompt, motore o gusto. Poi Canva, foglio dei testi, regole nuove e Drive del cliente.", entra:"il set finito", esce:"output/W49 · Canva · foglio testi · Drive", sk:[],
+    cosa:"Nome inserzione e cartella del set. Davide valida in cartella: da qui in poi decide solo lui cosa rifare. Prima di ogni rigenerazione, una riga nel registro delle rigenerazioni con la causa: prompt, motore o gusto. Poi Canva, foglio dei testi, regole nuove e Drive del cliente.", entra:"il set finito", esce:"output/W49 · Canva · foglio testi · Drive", sk:[],
     run: async () => {
       await apre("regia", STEPS[11].frase);
       await work("regia", "12.1 · W49 - Pontoni - Nuance Black Friday - Coppia - 3", 1800);
       log("12.1 · salvate in pontoni/meta-ads-nuance-audio-black-friday/output/W49/");
       await davideStop("Cartella output/W49", "validate · C07 da rifare in W49-v2", "verdetto in cartella");
-      log("12.2 · Davide decide: si rifà solo C07, solo quello che non va, in W49-v2", "stop");
+      log("12.2 · Davide decide: C07 vuole un'altra scena, si rifà solo quella, in W49-v2", "stop");
       await work("regia", "12.2 · registro: C07 · causa? prompt, motore o gusto", 1600);
-      log("12.2 · _rigenerazioni.md: C07 · causa motore (lettere storte) · bilancio a fine set", "rb");
+      log("12.2 · _rigenerazioni.md: C07 · causa gusto (altra scena) · bilancio a fine set", "rb");
       await work("regia", "12.3 · su Canva le validate, così come sono", 1500);
       log("12.4 · testi approvati nel foglio «Testi creative - PONTONI», correzioni di Davide in memoria", "bk");
       await fly(P(15.85,10.2,20), P(SHELF(5).x+0.5,0.55,32), AREAS[5].col);
@@ -914,7 +931,7 @@ function syncSkills(s){
 }
 
 /* tessere (anche per tastiera e telefono) */
-const OPS = [["regia","Regia","#5ec4c8"],["ascolto","Ascolto","#6fa8dc"],["scout","Scout","#b892e6"],["stratega","Stratega","#9b7fd8"],["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"],["ad","Art director","#eba862"],["officina","Polizia dei contenuti","#7cc79c"],["motore","Sala render","#eba862"],["davide","Davide","#f07470"],["brain","Second brain","#b892e6"],["archivio","Cassetto Pontoni","#f07470"],["foreplay","Foreplay","#b892e6"]];
+const OPS = [["regia","Regia","#5ec4c8"],["ascolto","Ascolto","#6fa8dc"],["scout","Scout","#b892e6"],["stratega","Stratega","#9b7fd8"],["copy","Copywriter","#7cc79c"],["italiano","Controllo italiano","#a5d6b8"],["ad","Art director","#eba862"],["officina","Polizia dei contenuti","#7cc79c"],["motore","Sala render","#eba862"],["occhio","Controllo immagine","#eba862"],["davide","Davide","#f07470"],["brain","Second brain","#b892e6"],["archivio","Cassetto Pontoni","#f07470"],["foreplay","Foreplay","#b892e6"]];
 const opsEl = $("ops");
 OPS.forEach(([id,n,c]) => { const b = document.createElement("button"); b.type = "button"; b.className = "op"; b.style.setProperty("--c", c); b.innerHTML = `<i></i>${n}`; b.addEventListener("click", () => openCard(id)); opsEl.appendChild(b); });
 
